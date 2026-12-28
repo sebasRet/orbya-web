@@ -84,6 +84,7 @@
     }
     .pill.ok { color: var(--ok); border-color: rgba(48,209,88,0.4); }
     .pill.warn { color: var(--busy); border-color: rgba(255,179,64,0.4); }
+    .pill.pink { color: #ff8dc4; border-color: rgba(255,45,139,0.45); }
 
     .btn {
       width: 100%;
@@ -151,7 +152,7 @@
     }
     .sub-tab.active { background: linear-gradient(135deg, var(--purple), var(--pink)); color: #fff; border-color: transparent; }
 
-    /* Popular 2-col Full-Photo Cards (like video) */
+    /* Popular 2-col Full-Photo Cards */
     .popular-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -167,187 +168,134 @@
       border: 1px solid rgba(255,255,255,0.14);
       cursor: pointer;
     }
-    .p-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .p-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .p-initial {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 58px;
-      font-weight: 800;
-      color: rgba(255,255,255,0.82);
-      text-transform: uppercase;
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 58px; font-weight: 800; color: rgba(255,255,255,0.82); text-transform: uppercase;
     }
     .p-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.82) 100%);
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.84) 100%);
       pointer-events: none;
     }
     .p-status {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(0,0,0,0.58);
-      backdrop-filter: blur(6px);
+      position: absolute; top: 8px; left: 8px;
+      padding: 3px 8px; border-radius: 999px;
+      font-size: 10px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(0,0,0,0.58); backdrop-filter: blur(6px);
     }
     .p-status .dot { width: 6px; height: 6px; border-radius: 50%; background: #8e8e93; }
     .p-status.online .dot { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
     .p-status.busy .dot { background: var(--busy); box-shadow: 0 0 6px var(--busy); }
     .p-tag {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      padding: 3px 7px;
-      border-radius: 999px;
-      font-size: 9px;
-      font-weight: 800;
-      text-transform: uppercase;
-      background: linear-gradient(135deg, #29b6f6, #0288d1);
-      color: #fff;
+      position: absolute; top: 8px; right: 8px;
+      padding: 3px 7px; border-radius: 999px;
+      font-size: 9px; font-weight: 800; text-transform: uppercase;
+      background: linear-gradient(135deg, #29b6f6, #0288d1); color: #fff;
     }
     .p-tag.hot { background: linear-gradient(135deg, #ff7043, #ff2d8b); }
-    .p-bottom {
-      position: absolute;
-      left: 10px;
-      right: 54px;
-      bottom: 10px;
-      z-index: 2;
-    }
+    .p-bottom { position: absolute; left: 10px; right: 54px; bottom: 10px; z-index: 2; }
     .p-country { font-size: 11px; color: #e2d8f5; opacity: 0.92; }
     .p-name {
-      font-size: 15px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 15px; font-weight: 800;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       text-shadow: 0 1px 4px rgba(0,0,0,0.6);
     }
+    .p-rate { font-size: 10px; color: #ffd6f0; font-weight: 700; margin-top: 2px; }
     .p-fab {
-      position: absolute;
-      right: 9px;
-      bottom: 9px;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
+      position: absolute; right: 9px; bottom: 9px;
+      width: 40px; height: 40px; border-radius: 50%;
       border: 1.5px solid rgba(255,255,255,0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      cursor: pointer;
-      z-index: 3;
-      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; cursor: pointer; z-index: 3; color: #fff;
       box-shadow: 0 4px 14px rgba(0,0,0,0.45);
     }
     .p-fab.call { background: linear-gradient(135deg, #ff2d8b, #8b3dff); }
     .p-fab.chat { background: linear-gradient(135deg, #6d5dfc, #9b6bff); }
 
-    /* Match Screen (like video 00:07) */
-    .match-box {
+    /* Stats row (Seguidos / Seguidores / Amigos) */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
       text-align: center;
-      padding: 28px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
     }
-    .match-vs {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      margin: 10px 0;
+    .stat-box {
+      padding: 10px 6px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      cursor: pointer;
     }
+    .stat-box .num { font-size: 18px; font-weight: 800; }
+    .stat-box .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Public Profile Photos Grid */
+    .up-photos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .up-photo-cell {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.06);
+    }
+    .up-photo-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .up-photo-lock {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.45); backdrop-filter: blur(4px);
+      font-size: 18px;
+    }
+
+    /* Match Screen */
+    .match-box { text-align: center; padding: 28px 18px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .match-vs { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 10px 0; }
     .match-circle {
-      width: 104px;
-      height: 104px;
-      border-radius: 50%;
+      width: 104px; height: 104px; border-radius: 50%;
       border: 2px solid rgba(255,255,255,0.28);
       background: linear-gradient(135deg, rgba(139,61,255,0.35), rgba(255,45,139,0.3));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 40px;
-      font-weight: 800;
-      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 40px; font-weight: 800; overflow: hidden;
     }
     .match-circle img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Profile (like video 00:00) */
-    .prof-tiles {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
+    /* Profile */
+    .prof-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
     .prof-tile {
-      padding: 14px;
-      border-radius: 18px;
-      border: 1px solid var(--border);
+      padding: 14px; border-radius: 18px; border: 1px solid var(--border);
       background: linear-gradient(135deg, rgba(139,61,255,0.22), rgba(255,45,139,0.16));
     }
-    .prof-tile.gold {
-      background: linear-gradient(135deg, rgba(255,179,64,0.24), rgba(139,61,255,0.18));
-    }
+    .prof-tile.gold { background: linear-gradient(135deg, rgba(255,179,64,0.24), rgba(139,61,255,0.18)); }
     .menu-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 4px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      font-size: 14px;
-      cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 4px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 14px; cursor: pointer;
     }
     .menu-row:last-child { border-bottom: none; }
     .switch {
-      position: relative;
-      width: 44px;
-      height: 24px;
-      background: rgba(255,255,255,0.18);
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.2s;
+      position: relative; width: 44px; height: 24px;
+      background: rgba(255,255,255,0.18); border-radius: 999px; cursor: pointer; transition: background 0.2s;
     }
     .switch::after {
-      content: "";
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #fff;
-      transition: transform 0.2s;
+      content: ""; position: absolute; top: 3px; left: 3px;
+      width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform 0.2s;
     }
     .switch.on { background: var(--pink); }
     .switch.on::after { transform: translateX(20px); }
 
     .avatar-lg {
-      width: 66px;
-      height: 66px;
-      border-radius: 50%;
+      width: 66px; height: 66px; border-radius: 50%;
       background: linear-gradient(135deg, var(--purple), var(--pink));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      font-weight: 800;
-      overflow: hidden;
-      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: 800; overflow: hidden; flex-shrink: 0;
       border: 2px solid rgba(255,255,255,0.28);
     }
     .avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
@@ -356,38 +304,22 @@
     .media-img { width: 100%; border-radius: 14px; margin-top: 10px; max-height: 360px; object-fit: cover; background: #111; }
     .locked-box { position: relative; border-radius: 14px; overflow: hidden; margin-top: 10px; }
     .locked-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: rgba(0,0,0,0.48);
-      backdrop-filter: blur(6px);
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      background: rgba(0,0,0,0.48); backdrop-filter: blur(6px);
     }
 
     /* Chat */
     .conv-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      margin-bottom: 6px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px; border-radius: 14px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      cursor: pointer; margin-bottom: 6px;
     }
     .msg-list { max-height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 6px 0; }
     .msg {
-      max-width: 82%;
-      padding: 9px 13px;
-      border-radius: 16px;
-      font-size: 14px;
-      background: var(--glass-strong);
-      align-self: flex-start;
-      word-break: break-word;
+      max-width: 82%; padding: 9px 13px; border-radius: 16px; font-size: 14px;
+      background: var(--glass-strong); align-self: flex-start; word-break: break-word;
     }
     .msg .sender { display: block; font-size: 11px; color: #e3b8ff; margin-bottom: 2px; font-weight: 700; }
     .msg.me { background: linear-gradient(135deg, var(--purple), var(--pink)); align-self: flex-end; }
@@ -403,63 +335,32 @@
     .selfie-box { border: 1px dashed var(--border); border-radius: 14px; padding: 8px; text-align: center; font-size: 12px; color: var(--muted); }
     .selfie-box img { width: 100%; border-radius: 10px; margin-top: 6px; max-height: 120px; object-fit: cover; }
 
-    /* Bottom nav (5 clean icons like video) */
+    /* Bottom nav */
     .bottom-nav {
-      position: fixed;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 20px);
-      max-width: 456px;
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 4px;
-      background: rgba(18, 8, 32, 0.88);
-      backdrop-filter: blur(22px);
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 26px;
-      z-index: 30;
+      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 20px); max-width: 456px;
+      display: flex; justify-content: space-around; padding: 8px 4px;
+      background: rgba(18, 8, 32, 0.88); backdrop-filter: blur(22px);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 26px; z-index: 30;
     }
     .nav-btn {
-      background: transparent;
-      border: none;
-      color: #8f84a8;
-      font-size: 10px;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
-      padding: 4px 10px;
-      border-radius: 14px;
+      background: transparent; border: none; color: #8f84a8;
+      font-size: 10px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      cursor: pointer; padding: 4px 10px; border-radius: 14px;
     }
     .nav-btn .ico { font-size: 19px; }
     .nav-btn.active { color: var(--pink); }
 
     .toast {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(20, 10, 34, 0.96);
-      border: 1px solid var(--border);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      z-index: 120;
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      background: rgba(20, 10, 34, 0.96); border: 1px solid var(--border);
+      padding: 10px 16px; border-radius: 999px; font-size: 13px; z-index: 120;
     }
 
     .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.78);
-      backdrop-filter: blur(10px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 60;
     }
     .modal { width: 100%; max-width: 430px; max-height: 90vh; overflow-y: auto; padding: 18px; }
 
@@ -531,11 +432,12 @@
       </div>
     </header>
 
-    <!-- 1. POPULAR (2-col vertical photo cards like video) -->
+    <!-- 1. POPULAR -->
     <section id="viewPopular">
       <div class="sub-tabs">
         <button class="sub-tab active" data-filter="all">Recomendado</button>
         <button class="sub-tab" data-filter="online">En línea</button>
+        <button class="sub-tab" data-filter="friends">Amigos</button>
         <button class="sub-tab" data-filter="verified">Verificadas 18+</button>
       </div>
       <div id="popularGrid" class="popular-grid"></div>
@@ -565,7 +467,7 @@
       <div id="feedList"></div>
     </section>
 
-    <!-- 3. MATCH (like video 00:07) -->
+    <!-- 3. MATCH -->
     <section id="viewMatch" class="hidden">
       <div class="glass card match-box">
         <h3>Emparejamiento</h3>
@@ -606,15 +508,30 @@
       </div>
     </section>
 
-    <!-- 5. PERFIL (like video 00:00) -->
+    <!-- 5. PERFIL -->
     <section id="viewProfile" class="hidden">
       <div class="glass card">
         <div class="row" style="gap:12px;">
           <div id="profAvatarWrap" class="avatar-lg">?</div>
           <div style="overflow:hidden;">
             <h3 id="profName">Usuario</h3>
-            <p class="muted" id="profCountryText">🌍 Sin país</p>
+            <p class="muted" id="profMetaText">🌍 Sin país</p>
             <p class="muted" style="font-size:11px;margin-top:2px;">UID: <code id="profUid"></code></p>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box" id="statFollowingBtn">
+            <div class="num" id="statFollowing">0</div>
+            <div class="lbl">Siguiendo</div>
+          </div>
+          <div class="stat-box" id="statFollowersBtn">
+            <div class="num" id="statFollowers">0</div>
+            <div class="lbl">Seguidores</div>
+          </div>
+          <div class="stat-box" id="statFriendsBtn">
+            <div class="num" id="statFriends">0</div>
+            <div class="lbl">Amigos</div>
           </div>
         </div>
 
@@ -651,6 +568,10 @@
         <input id="profPhotoInput" type="file" accept="image/*" class="input" style="padding:8px;" />
         <label>País</label>
         <input id="profCountryInput" class="input" placeholder="Ej. Perú, Colombia..." />
+        <label>Fecha de nacimiento (para mostrar tu edad)</label>
+        <input id="profDobInput" type="date" class="input" />
+        <label>Cobro por minuto en videollamada (💎/min, 0 = Gratis)</label>
+        <input id="profPriceInput" type="number" min="0" max="5000" class="input" placeholder="Ej. 30" />
         <label>Bio</label>
         <textarea id="profBioInput" rows="2" placeholder="Cuéntales algo breve..."></textarea>
         <button id="saveProfileBtn" class="btn primary mt-12">Guardar cambios</button>
@@ -709,7 +630,7 @@
       </div>
     </section>
 
-    <!-- BOTTOM NAV (5 icons like video) -->
+    <!-- BOTTOM NAV -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="viewPopular"><span class="ico">🏠</span>Popular</button>
       <button class="nav-btn" data-tab="viewFeed"><span class="ico">🔥</span>Momentos</button>
@@ -724,17 +645,47 @@
     <div class="glass modal" style="text-align:center;">
       <div id="upAvatar" class="avatar-lg" style="margin:0 auto;width:96px;height:96px;font-size:38px;"></div>
       <h3 id="upName" class="mt-12"></h3>
-      <p id="upCountry" class="muted mt-8"></p>
-      <div class="row mt-8" style="justify-content:center;">
+      <p id="upMeta" class="muted mt-8"></p>
+      <div class="row mt-8" style="justify-content:center;flex-wrap:wrap;">
         <span id="upStatusPill" class="pill">● Off</span>
+        <span id="upRatePill" class="pill pink">💎 Gratis</span>
         <span id="upVerifyPill" class="pill ok hidden">✅ 18+</span>
+        <span id="upFriendPill" class="pill ok hidden">🤝 Amigos</span>
       </div>
-      <p id="upBio" class="muted mt-12"></p>
+
+      <div class="row mt-8" style="justify-content:center;font-size:12px;color:var(--muted);">
+        <span><strong id="upFollowersCount" style="color:var(--text);">0</strong> seguidores</span>
+        <span>·</span>
+        <span><strong id="upFollowingCount" style="color:var(--text);">0</strong> siguiendo</span>
+      </div>
+
+      <p id="upBio" class="muted mt-8"></p>
+
       <div class="row mt-12">
+        <button id="upFollowBtn" class="btn">+ Seguir</button>
+      </div>
+      <div class="row mt-8">
         <button id="upChatBtn" class="btn primary">💬 Chatear</button>
         <button id="upCallBtn" class="btn ok">📹 Llamar</button>
       </div>
-      <button id="closeUpModalBtn" class="btn mt-8">Cerrar</button>
+
+      <div style="text-align:left;margin-top:16px;">
+        <strong style="font-size:13px;">Fotos publicadas</strong>
+        <div id="upPhotosGrid" class="up-photos-grid"></div>
+      </div>
+
+      <button id="closeUpModalBtn" class="btn mt-12">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- SOCIAL LIST MODAL (Siguiendo / Seguidores / Amigos) -->
+  <div id="socialListModal" class="modal-bg hidden">
+    <div class="glass modal">
+      <div class="row-between">
+        <strong id="socialListTitle">Lista</strong>
+        <button id="closeSocialListBtn" class="btn sm">Cerrar</button>
+      </div>
+      <div id="socialListBody" class="mt-12"></div>
     </div>
   </div>
 
@@ -863,11 +814,14 @@
     let userData = null;
     let isRegisterMode = false;
     let allUsers = [];
+    let allMedia = [];
+    let allFollows = []; // { id, followerId, targetId }
     let currentFilter = "all";
     let activeConvId = "global";
     let activePeer = null;
     let unsubMsgs = null;
     let unsubUsers = null;
+    let unsubFollows = null;
     let unsubIncoming = null;
     let unsubCallDoc = null;
     let unsubIce = null;
@@ -890,13 +844,40 @@
     function isBusy(u) {
       return Boolean(u && (u.inCall || u.dnd));
     }
+    function calcAge(dobStr) {
+      if (!dobStr) return null;
+      const dob = new Date(dobStr);
+      if (isNaN(dob)) return null;
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+      return age >= 0 ? age : null;
+    }
+    function isFollowing(fromUid, toUid) {
+      return allFollows.some((f) => f.followerId === fromUid && f.targetId === toUid);
+    }
+    function getFollowingIds(uid) {
+      return allFollows.filter((f) => f.followerId === uid).map((f) => f.targetId);
+    }
+    function getFollowerIds(uid) {
+      return allFollows.filter((f) => f.targetId === uid).map((f) => f.followerId);
+    }
+    function getFriendIds(uid) {
+      const fSet = new Set(getFollowingIds(uid));
+      return getFollowerIds(uid).filter((id) => fSet.has(id));
+    }
+    function rateLabel(u) {
+      const p = Number(u?.pricePerMin || 0);
+      return p > 0 ? `💎 ${p}/min` : "💎 Gratis";
+    }
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, (c) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       })[c]);
     }
 
-    // Navigation helper
+    // Navigation
     function showView(viewId, activeNavId = null) {
       ["viewPopular", "viewFeed", "viewMatch", "viewChat", "viewProfile", "viewVerify", "viewAdmin"].forEach((id) => {
         $(id).classList.toggle("hidden", id !== viewId);
@@ -937,13 +918,8 @@
     };
 
     function isAdult(dobStr) {
-      if (!dobStr) return false;
-      const dob = new Date(dobStr);
-      const today = new Date();
-      let age = today.getFullYear() - dob.getFullYear();
-      const m = today.getMonth() - dob.getMonth();
-      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
-      return age >= 18;
+      const age = calcAge(dobStr);
+      return age !== null && age >= 18;
     }
 
     async function ensureUserDoc(user, extra = {}) {
@@ -958,6 +934,7 @@
           dob: extra.dob || "",
           bio: "",
           photoURL: "",
+          pricePerMin: 0,
           role: "user",
           diamonds: 0,
           ageVerified: false,
@@ -1010,13 +987,27 @@
       signOut(auth);
     };
 
+    function updateMySocialStats() {
+      if (!currentUser) return;
+      $("statFollowing").textContent = getFollowingIds(currentUser.uid).length;
+      $("statFollowers").textContent = getFollowerIds(currentUser.uid).length;
+      $("statFriends").textContent = getFriendIds(currentUser.uid).length;
+    }
+
     function renderOwnProfile() {
       $("profName").textContent = userData.name || "Usuario";
-      $("profCountryText").textContent = userData.country ? `🌍 ${userData.country}` : "🌍 Sin país";
+      const age = calcAge(userData.dob);
+      const parts = [];
+      if (userData.country) parts.push(`🌍 ${userData.country}`);
+      if (age !== null) parts.push(`${age} años`);
+      parts.push(rateLabel(userData));
+      $("profMetaText").textContent = parts.join(" · ");
       $("profUid").textContent = currentUser.uid;
       $("profDiamonds").textContent = userData.diamonds || 0;
       $("diamondBadge").textContent = `💎 ${userData.diamonds || 0}`;
       $("profCountryInput").value = userData.country || "";
+      $("profDobInput").value = userData.dob || "";
+      $("profPriceInput").value = Number(userData.pricePerMin || 0);
       $("profBioInput").value = userData.bio || "";
       $("dndSwitch").classList.toggle("on", Boolean(userData.dnd));
 
@@ -1038,6 +1029,7 @@
         wrap.textContent = init;
         mWrap.textContent = init;
       }
+      updateMySocialStats();
     }
 
     $("dndSwitch").onclick = async () => {
@@ -1053,6 +1045,7 @@
       if (!user) {
         if (presenceTimer) clearInterval(presenceTimer);
         if (unsubUsers) unsubUsers();
+        if (unsubFollows) unsubFollows();
         if (unsubIncoming) unsubIncoming();
         $("authScreen").classList.remove("hidden");
         $("mainApp").classList.add("hidden");
@@ -1071,16 +1064,19 @@
       presenceTimer = setInterval(sendHeartbeat, 25000);
       loadFeed();
       listenUsers();
+      listenFollows();
       listenIncomingCalls();
       openConversation("global", null, "Global");
     });
 
     $("saveProfileBtn").onclick = async () => {
       const country = $("profCountryInput").value.trim().slice(0, 32);
+      const dob = $("profDobInput").value;
+      const pricePerMin = Math.max(0, Math.min(5000, Number($("profPriceInput").value || 0)));
       const bio = $("profBioInput").value.trim().slice(0, 140);
       const file = $("profPhotoInput").files[0];
       try {
-        const update = { country, bio };
+        const update = { country, dob, pricePerMin, bio };
         if (file) update.photoURL = await fileToCompressedDataUrl(file, false, 360);
         await updateDoc(doc(db, "users", currentUser.uid), update);
         userData = { ...userData, ...update };
@@ -1089,6 +1085,74 @@
         showToast("Perfil actualizado.");
       } catch (err) { showToast("Error: " + err.message); }
     };
+
+    // Follows listener & toggle
+    function listenFollows() {
+      if (unsubFollows) unsubFollows();
+      unsubFollows = onSnapshot(collection(db, "follows"), (snap) => {
+        allFollows = [];
+        snap.forEach((d) => allFollows.push({ id: d.id, ...d.data() }));
+        updateMySocialStats();
+        renderPopularGrid();
+        if (selectedUser && !$("userProfileModal").classList.contains("hidden")) {
+          updateSelectedUserSocialUI();
+        }
+      });
+    }
+
+    async function toggleFollow(targetUid) {
+      if (!currentUser || !targetUid || targetUid === currentUser.uid) return;
+      const docId = `${currentUser.uid}_${targetUid}`;
+      try {
+        if (isFollowing(currentUser.uid, targetUid)) {
+          await deleteDoc(doc(db, "follows", docId));
+          showToast("Dejaste de seguir.");
+        } else {
+          await setDoc(doc(db, "follows", docId), {
+            followerId: currentUser.uid,
+            targetId: targetUid,
+            createdAt: serverTimestamp()
+          });
+          showToast("Ahora sigues a este usuario.");
+        }
+      } catch (err) {
+        showToast("No se pudo actualizar: " + err.message);
+      }
+    }
+
+    // Social list modal (Siguiendo / Seguidores / Amigos)
+    function openSocialList(title, uids) {
+      $("socialListTitle").textContent = title;
+      const body = $("socialListBody");
+      body.innerHTML = "";
+      if (!uids.length) {
+        body.innerHTML = `<p class="muted">Todavía no hay usuarios en esta lista.</p>`;
+      } else {
+        uids.forEach((uid) => {
+          const u = allUsers.find((x) => x.id === uid);
+          if (!u) return;
+          const row = document.createElement("div");
+          row.className = "conv-item";
+          row.innerHTML = `
+            <div class="row">
+              <strong>${escapeHtml(u.name || "Usuario")}</strong>
+              <span class="muted" style="font-size:11px;">${escapeHtml(u.country || "")}</span>
+            </div>
+            <span class="muted">Ver ›</span>
+          `;
+          row.onclick = () => {
+            $("socialListModal").classList.add("hidden");
+            openUserProfileModal(u);
+          };
+          body.appendChild(row);
+        });
+      }
+      $("socialListModal").classList.remove("hidden");
+    }
+    $("closeSocialListBtn").onclick = () => $("socialListModal").classList.add("hidden");
+    $("statFollowingBtn").onclick = () => openSocialList("Siguiendo", getFollowingIds(currentUser.uid));
+    $("statFollowersBtn").onclick = () => openSocialList("Seguidores", getFollowerIds(currentUser.uid));
+    $("statFriendsBtn").onclick = () => openSocialList("Amigos (se siguen ambos)", getFriendIds(currentUser.uid));
 
     // Sub-tabs Popular
     document.querySelectorAll(".sub-tab").forEach((b) => {
@@ -1109,15 +1173,13 @@
           if (d.id === currentUser.uid || u.status === "suspended") return;
           allUsers.push({ id: d.id, ...u });
         });
-        // Sort: En línea libre first, Ocupada second, Off last
         allUsers.sort((a, b) => {
           const score = (x) => (isOnline(x) && !isBusy(x) ? 2 : isBusy(x) || isOnline(x) ? 1 : 0);
           return score(b) - score(a);
         });
         renderPopularGrid();
         renderQuickConvList();
-        const avail = allUsers.filter((u) => isOnline(u) && !isBusy(u)).length;
-        $("matchOnlineCount").textContent = avail;
+        $("matchOnlineCount").textContent = allUsers.filter((u) => isOnline(u) && !isBusy(u)).length;
       });
     }
 
@@ -1126,10 +1188,14 @@
       grid.innerHTML = "";
       let list = [...allUsers];
       if (currentFilter === "online") list = list.filter((u) => isOnline(u) && !isBusy(u));
+      if (currentFilter === "friends") {
+        const friendIds = new Set(getFriendIds(currentUser?.uid));
+        list = list.filter((u) => friendIds.has(u.id));
+      }
       if (currentFilter === "verified") list = list.filter((u) => u.ageVerified);
 
       if (!list.length) {
-        grid.innerHTML = `<div class="glass card muted" style="grid-column:1/-1;text-align:center;">Aún no hay usuarios aquí. ¡Comparte tu link!</div>`;
+        grid.innerHTML = `<div class="glass card muted" style="grid-column:1/-1;text-align:center;">Aún no hay usuarios aquí.</div>`;
         return;
       }
 
@@ -1145,9 +1211,10 @@
           ? `<img src="${u.photoURL}" alt="" />`
           : `<div class="p-initial">${escapeHtml((u.name || "U")[0])}</div>`;
 
-        // Single floating circular action button: chat if busy, camera if free
         const fabClass = busy ? "chat" : "call";
         const fabIcon = busy ? "💬" : "📹";
+        const age = calcAge(u.dob);
+        const nameAge = age !== null ? `${u.name || "Usuario"}, ${age}` : (u.name || "Usuario");
 
         const card = document.createElement("div");
         card.className = "p-card";
@@ -1158,7 +1225,8 @@
           ${tagHtml}
           <div class="p-bottom">
             <div class="p-country">${u.country ? "🌍 " + escapeHtml(u.country) : ""}</div>
-            <div class="p-name">${escapeHtml(u.name || "Usuario")}</div>
+            <div class="p-name">${escapeHtml(nameAge)}</div>
+            <div class="p-rate">${rateLabel(u)}</div>
           </div>
           <button class="p-fab ${fabClass}" title="${busy ? "Chatear" : "Llamar"}">${fabIcon}</button>
         `;
@@ -1202,17 +1270,26 @@
       });
     }
 
-    // Match button
     $("startMatchBtn").onclick = () => {
       const pool = allUsers.filter((u) => isOnline(u) && !isBusy(u));
-      if (!pool.length) {
-        return showToast("No hay nadie libre ahora. ¡Entra a la sala Global!");
-      }
-      const picked = pool[Math.floor(Math.random() * pool.length)];
-      openUserProfileModal(picked);
+      if (!pool.length) return showToast("No hay nadie libre ahora. ¡Entra a la sala Global!");
+      openUserProfileModal(pool[Math.floor(Math.random() * pool.length)]);
     };
 
-    // Public profile modal
+    function updateSelectedUserSocialUI() {
+      if (!selectedUser) return;
+      const iFollow = isFollowing(currentUser.uid, selectedUser.id);
+      const followsMe = isFollowing(selectedUser.id, currentUser.uid);
+      const mutual = iFollow && followsMe;
+
+      $("upFollowersCount").textContent = getFollowerIds(selectedUser.id).length;
+      $("upFollowingCount").textContent = getFollowingIds(selectedUser.id).length;
+      $("upFriendPill").classList.toggle("hidden", !mutual);
+      $("upFollowBtn").textContent = iFollow ? "✓ Siguiendo" : "+ Seguir";
+      $("upFollowBtn").className = iFollow ? "btn ok" : "btn";
+    }
+
+    // Public profile modal (with age, country, rate/min, follow, and photos)
     function openUserProfileModal(u) {
       selectedUser = u;
       const busy = isBusy(u);
@@ -1220,13 +1297,40 @@
       const av = $("upAvatar");
       av.innerHTML = u.photoURL ? `<img src="${u.photoURL}" />` : escapeHtml((u.name || "U")[0].toUpperCase());
       $("upName").textContent = u.name || "Usuario";
-      $("upCountry").textContent = u.country ? `🌍 ${u.country}` : "";
+
+      const metaParts = [];
+      if (u.country) metaParts.push(`🌍 ${u.country}`);
+      const age = calcAge(u.dob);
+      if (age !== null) metaParts.push(`${age} años`);
+      $("upMeta").textContent = metaParts.join(" · ") || "Sin país ni edad";
+
       $("upStatusPill").textContent = busy ? "● Ocupada" : online ? "● En línea" : "● Off";
       $("upStatusPill").className = "pill " + (busy ? "warn" : online ? "ok" : "");
+      $("upRatePill").textContent = rateLabel(u);
       $("upVerifyPill").classList.toggle("hidden", !u.ageVerified);
       $("upBio").textContent = u.bio || "Sin bio todavía.";
+
+      updateSelectedUserSocialUI();
+
+      // Render user's photos (Momentos)
+      const pGrid = $("upPhotosGrid");
+      pGrid.innerHTML = "";
+      const userPhotos = allMedia.filter((m) => m.ownerId === u.id && m.imageUrl);
+      if (!userPhotos.length) {
+        pGrid.innerHTML = `<span class="muted" style="grid-column:1/-1;font-size:12px;">Aún no ha subido fotos.</span>`;
+      } else {
+        userPhotos.forEach((p) => {
+          const cell = document.createElement("div");
+          cell.className = "up-photo-cell";
+          cell.innerHTML = `<img src="${p.imageUrl}" />${p.isLocked ? `<div class="up-photo-lock">🔒</div>` : ""}`;
+          pGrid.appendChild(cell);
+        });
+      }
+
       $("userProfileModal").classList.remove("hidden");
     }
+
+    $("upFollowBtn").onclick = () => { if (selectedUser) toggleFollow(selectedUser.id); };
     $("closeUpModalBtn").onclick = () => $("userProfileModal").classList.add("hidden");
     $("upChatBtn").onclick = () => {
       if (!selectedUser) return;
@@ -1303,8 +1407,9 @@
     };
 
     function loadFeed() {
-      const q = query(collection(db, "media"), orderBy("createdAt", "desc"), limit(30));
+      const q = query(collection(db, "media"), orderBy("createdAt", "desc"), limit(50));
       onSnapshot(q, (snap) => {
+        allMedia = [];
         const list = $("feedList");
         list.innerHTML = "";
         if (snap.empty) {
@@ -1313,6 +1418,7 @@
         }
         snap.forEach((docSnap) => {
           const m = docSnap.data();
+          allMedia.push({ id: docSnap.id, ...m });
           const card = document.createElement("div");
           card.className = "glass card";
           let mediaHtml = "";
@@ -1436,7 +1542,7 @@
     $("sendMsgBtn").onclick = () => sendMessage();
     $("msgInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); sendMessage(); } });
 
-    // WebRTC Calls (sets inCall: true so others see "Ocupada"!)
+    // WebRTC Calls
     async function setupMedia() {
       localStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: true });
       $("localVideo").srcObject = localStream;
