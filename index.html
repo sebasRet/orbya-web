@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ORBYA ENCUENTROS 18+</title>
+  <title>ORBYA ENCUENTROS +18</title>
   <style>
     :root {
       --bg-1: #090412;
@@ -33,6 +33,35 @@
       min-height: 100vh;
       overflow-x: hidden;
     }
+
+    /* PANTALLA DE CARGA / SPLASH SCREEN */
+    #splashScreen {
+      position: fixed; inset: 0; background: #080310; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s;
+    }
+    #splashScreen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-logo {
+      width: 210px; height: 210px; object-fit: contain;
+      filter: drop-shadow(0 0 16px rgba(255, 45, 139, 0.65));
+      animation: pulseLogo 2.5s infinite alternate ease-in-out;
+    }
+    .splash-title {
+      font-size: 32px; font-weight: 900; letter-spacing: 6px; margin-top: 18px;
+      background: linear-gradient(90deg, #fff, #ff8dc4, #c084fc);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: 0 0 12px rgba(255,45,139,0.4);
+    }
+    .splash-spinner {
+      margin-top: 24px; width: 32px; height: 32px; border: 3px solid rgba(255,255,255,0.12);
+      border-top-color: var(--pink); border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes pulseLogo {
+      0% { transform: scale(0.96); filter: drop-shadow(0 0 12px rgba(255,45,139,0.5)); }
+      100% { transform: scale(1.04); filter: drop-shadow(0 0 24px rgba(139,61,255,0.85)); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     .glass {
       background: var(--glass);
@@ -289,6 +318,13 @@
   </style>
 </head>
 <body>
+  <!-- PANTALLA DE CARGA (SPLASH SCREEN) -->
+  <div id="splashScreen">
+    <img src="id-1b99-1-image.jpg" class="splash-logo" alt="ORBYA Neon Logo" />
+    <div class="splash-title">ORBYA</div>
+    <div class="splash-spinner"></div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <!-- AUTH SCREEN -->
@@ -538,19 +574,10 @@
 
         <label>2. Método de pago</label>
         <select id="rechargeMethodSelect" class="input">
-          <option value="bank">Transferencia Bancaria (Directo al banco)</option>
           <option value="binance">Binance Pay (Internacional / Crypto)</option>
         </select>
 
-        <div id="payBankBox" class="copy-box">
-          <div style="font-size:12px;line-height:1.45;">
-            <div class="muted" style="font-size:10px;">Cuenta bancaria oficial ORBYA</div>
-            <div id="ownerBankText"></div>
-          </div>
-          <button id="copyBankBtn" class="btn sm primary">Copiar</button>
-        </div>
-
-        <div id="payBinanceBox" class="copy-box hidden">
+        <div id="payBinanceBox" class="copy-box">
           <div>
             <div class="muted" style="font-size:10px;">Binance Pay / UID oficial ORBYA</div>
             <strong id="binanceIdText" style="font-size:16px;letter-spacing:1px;">1305721778</strong>
@@ -558,7 +585,7 @@
           <button id="copyBinanceBtn" class="btn sm primary">Copiar</button>
         </div>
 
-        <label>3. Número de operación / comprobante</label>
+        <label>3. Número de operación / comprobante de Binance</label>
         <input id="rechargeRefInput" class="input" placeholder="Ej. 00458291 o ID de orden Binance" />
         <button id="submitRechargeBtn" class="btn ok mt-12">Enviar solicitud de recarga</button>
         <p class="muted mt-8" style="font-size:11px;">El admin confirma la llegada del pago y acredita tus diamantes al instante.</p>
@@ -760,6 +787,19 @@
     </div>
   </div>
 
+  <!-- CONFIRM HANGUP MODAL -->
+  <div id="confirmHangupModal" class="modal-bg hidden" style="z-index: 200;">
+    <div class="glass modal" style="text-align:center;">
+      <div style="font-size:40px;">☎️</div>
+      <h3 class="mt-12">¿Seguro que quieres colgar?</h3>
+      <p class="muted mt-8">Se finalizará la videollamada y se detendrá el cobro de diamantes.</p>
+      <div class="row mt-12" style="justify-content:center;">
+        <button id="cancelHangupBtn" class="btn">Seguir hablando</button>
+        <button id="confirmHangupBtn" class="btn danger">Sí, colgar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- GIFTS MODAL -->
   <div id="giftsModal" class="modal-bg hidden">
     <div class="glass modal">
@@ -802,20 +842,11 @@
       collection, query, where, orderBy, limit, onSnapshot, getDocs, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-    // === TUS DATOS DE BANCO Y BINANCE (RELLENA TUS DATOS REALES AQUÍ) ===
     const BINANCE_PAY_ID = "1305721778";
-    const OWNER_BANK = {
-      bank: "BCP / Interbank (Perú)", // Cambia por tu banco
-      account: "", // Tu número de cuenta
-      cci: "", // Tu CCI (opcional)
-      holder: "Brayan Sebastian Zevallos Retamozo" // Titular
-    };
-
-    // === CONFIGURACIÓN DE PRECIOS Y REPARTO ===
-    const CREATOR_SHARE = 0.60; // 60% para la creadora / 40% comisión ORBYA
-    const DEFAULT_RATE_PER_MIN = 30; // 30 diamantes por minuto iniciado
-    const DIAMOND_BASE_USD = 1 / 140; // $1 USD (S/ 3.50) = 140 diamantes
-    const MIN_WITHDRAW_DIAMONDS = 700; // Mínimo 700 diamantes ($5.00 total -> $3.00 / S/ 10.50 para ella)
+    const CREATOR_SHARE = 0.60;
+    const DEFAULT_RATE_PER_MIN = 30;
+    const DIAMOND_BASE_USD = 1 / 140;
+    const MIN_WITHDRAW_DIAMONDS = 700;
 
     const CURRENCY_RATES = {
       USD: { symbol: "$", rate: 1, decimals: 2 },
@@ -825,7 +856,6 @@
     };
     let activeCurrency = "USD";
 
-    // Si creas links fijos de PayPal / Mercado Pago / dLocal Go, pégalos en payUrl
     const RECHARGE_PACKS = [
       { id: "p140", diamonds: 140, priceUsd: 1, payUrl: "" },
       { id: "p700", diamonds: 700, priceUsd: 5, payUrl: "" },
@@ -852,73 +882,116 @@
     const $ = (id) => document.getElementById(id);
     const showToast = (msg) => {
       const t = $("toast");
-      t.textContent = msg;
+      t.textContent = translateText(msg);
       t.classList.remove("hidden");
       setTimeout(() => t.classList.add("hidden"), 3200);
     };
+
+    // === SISTEMA DE TRADUCCIÓN AUTOMÁTICA ===
+    let userLang = (navigator.language || navigator.userLanguage || "es").substring(0, 2).toLowerCase();
+    const TRANSLATIONS = {
+      en: {
+        "Iniciar sesión": "Log In", "Crear cuenta": "Create Account", "Nombre o alias": "Name or Alias",
+        "Género (define a quién ves en ORBYA)": "Gender (defines who you see on ORBYA)",
+        "Hombre (veré solo mujeres)": "Male (I will see only women)", "Mujer (veré solo hombres)": "Female (I will see only men)",
+        "País": "Country", "Fecha de nacimiento (obligatorio 18+)": "Date of Birth (18+ required)",
+        "Correo electrónico": "Email address", "Contraseña": "Password", "Mínimo 6 caracteres": "Minimum 6 characters",
+        "Confirmo que soy mayor de 18 años. Cero tolerancia a menores.": "I confirm I am 18+ years old. Zero tolerance for minors.",
+        "Entrar": "Sign In", "Crear cuenta 18+": "Create 18+ Account", "Continuar con Google": "Continue with Google",
+        "Videollamadas y chat social estrictamente 18+": "Video calls & social chat strictly 18+",
+        "Popular": "Popular", "Momentos": "Moments", "Match": "Match", "Chat": "Chat", "Perfil": "Profile",
+        "Recomendado": "Recommended", "En línea": "Online", "Amigos": "Friends", "Verificadas 18+": "Verified 18+",
+        "Publicar Momento": "Post Moment", "Público o con diamantes": "Public or with diamonds",
+        "Comparte algo con la comunidad 18+...": "Share something with the 18+ community...",
+        "Gratis (público)": "Free (public)", "Bloqueado": "Locked", "Publicar": "Post",
+        "Emparejamiento": "Matching", "Actualmente hay": "Currently there are", "personas disponibles.": "people available.",
+        "Empezar a Match": "Start Matching", "Te conecta con alguien compatible que esté En línea y libre.": "Connects you with an available compatible person.",
+        "Mensajes": "Messages", "Sala activa:": "Active room:", "Por favor ingresa un mensaje...": "Please enter a message...",
+        "Enviar": "Send", "Regalos Virtuales": "Virtual Gifts", "Rosa": "Rose", "Café": "Coffee", "Beso": "Kiss",
+        "Cóctel": "Cocktail", "Destello": "Flash", "Osito": "Teddy Bear", "Diamante": "Diamond", "Fuego": "Fire",
+        "Corona": "Crown", "Deportivo": "Sports Car", "Cohete": "Rocket", "Siguiendo": "Following", "Seguidores": "Followers",
+        "Diamantes (Toca para recargar)": "Diamonds (Tap to recharge)", "Estado 18+": "18+ Status", "Pendiente": "Pending",
+        "Recargar diamantes": "Recharge diamonds", "Retirar ganancias (mín. 700 💎)": "Withdraw earnings (min. 700 💎)",
+        "No molestar (salir como Ocupada)": "Do not disturb (appear as Busy)", "Verificación 18+ (Dual-Selfie)": "18+ Verification (Dual-Selfie)",
+        "Editar perfil": "Edit Profile", "Cobro por minuto en videollamada (💎/min, recomendado 30)": "Video call rate per min (💎/min, recommended 30)",
+        "Guardar cambios": "Save Changes", "Cerrar sesión": "Log Out", "Tu moneda local": "Your local currency",
+        "Elige un paquete (30 💎 = 1 minuto iniciado):": "Choose a pack (30 💎 = 1 started minute):",
+        "Pagar ahora con 1 clic": "Pay now in 1 click", "Método de pago": "Payment method",
+        "Número de operación / comprobante de Binance": "Binance transaction / order ID",
+        "Enviar solicitud de recarga": "Submit recharge request", "El admin confirma la llegada del pago y acredita tus diamantes al instante.": "Admin verifies payment and credits diamonds instantly.",
+        "Retirar ganancias": "Withdraw earnings", "Tu saldo actual:": "Your current balance:",
+        "Recibes el 60% del valor (40% comisión de ORBYA). Mínimo: 700 💎.": "You receive 60% of the value (40% ORBYA commission). Min: 700 💎.",
+        "Moneda en la que deseas ver tu retiro": "Currency to view your withdrawal in",
+        "Cantidad de diamantes a retirar": "Amount of diamonds to withdraw", "Estimado a recibir (60%):": "Estimated payout (60%):",
+        "Cuenta bancaria": "Bank account", "País y Banco": "Country & Bank", "Número de cuenta / CCI": "Account / CCI number",
+        "Nombre completo del titular": "Full account holder name", "Tu Binance Pay ID o correo de Binance": "Your Binance Pay ID or email",
+        "Solicitar retiro": "Request withdrawal", "Captura dos selfies en vivo (frente y perfil izquierdo) para revisión manual.": "Capture two live selfies (front & left profile) for manual review.",
+        "Activar cámara": "Turn camera on", "Apagar": "Turn off", "1. Frente": "1. Front", "2. Perfil izquierdo": "2. Left profile",
+        "Capturar": "Capture", "Enviar verificación 18+": "Submit 18+ verification", "Cerrar": "Close",
+        "Videollamada entrante": "Incoming video call", "Rechazar": "Decline", "Contestar": "Answer",
+        "¿Seguro que quieres colgar?": "Are you sure you want to hang up?", "Se finalizará la videollamada y se detendrá el cobro de diamantes.": "The video call will end and diamond charges will stop.",
+        "Seguir hablando": "Keep talking", "Sí, colgar": "Yes, hang up", "Reportar contenido": "Report Content",
+        "Motivo": "Reason", "Detalle opcional": "Optional details", "Cancelar": "Cancel", "Enviar reporte": "Submit report",
+        "Llamando...": "Calling...", "Conectando...": "Connecting...", "Conectado": "Connected", "En vivo": "Live",
+        "Minuto iniciado: -30 💎": "Minute started: -30 💎", "Saldo insuficiente. Recarga para continuar la videollamada.": "Insufficient balance. Recharge to continue video call.",
+        "Dejaste de seguir.": "Unfollowed.", "Ahora sigues a este usuario.": "You are now following this user.",
+        "Solicitud enviada. El admin verificará y acreditará tus 💎.": "Request sent. Admin will verify and credit your 💎.",
+        "Solicitud de retiro enviada.": "Withdrawal request sent."
+      }
+    };
+
+    function translateText(str) {
+      if (!str) return "";
+      if (userLang !== "es" && TRANSLATIONS[userLang] && TRANSLATIONS[userLang][str]) {
+        return TRANSLATIONS[userLang][str];
+      }
+      return str;
+    }
+
+    function translateDOM() {
+      if (userLang === "es") return;
+      document.querySelectorAll("button, label, strong, span, p, h3, option").forEach((el) => {
+        const txt = el.textContent.trim();
+        if (TRANSLATIONS[userLang] && TRANSLATIONS[userLang][txt]) {
+          el.textContent = TRANSLATIONS[userLang][txt];
+        }
+      });
+      document.querySelectorAll("input, textarea").forEach((el) => {
+        const ph = el.getAttribute("placeholder");
+        if (ph && TRANSLATIONS[userLang] && TRANSLATIONS[userLang][ph]) {
+          el.setAttribute("placeholder", TRANSLATIONS[userLang][ph]);
+        }
+      });
+    }
+
+    // MANEJO DEL SPLASH SCREEN (PANTALLA DE CARGA)
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        const splash = $("splashScreen");
+        if (splash) {
+          splash.classList.add("fade-out");
+          setTimeout(() => splash.remove(), 650);
+        }
+      }, 2200);
+      translateDOM();
+    });
 
     function formatMoney(usdAmount, currCode = activeCurrency) {
       const c = CURRENCY_RATES[currCode] || CURRENCY_RATES.USD;
       return `${c.symbol} ${(usdAmount * c.rate).toFixed(c.decimals)}`;
     }
 
-    const GIFTS = [
-      { emoji: "🌹", name: "Rosa", price: 10 },
-      { emoji: "☕", name: "Café", price: 15 },
-      { emoji: "💋", name: "Beso", price: 25 },
-      { emoji: "🍸", name: "Cóctel", price: 40 },
-      { emoji: "✨", name: "Destello", price: 60 },
-      { emoji: "🐻", name: "Osito", price: 80 },
-      { emoji: "💎", name: "Diamante", price: 120 },
-      { emoji: "🔥", name: "Fuego", price: 150 },
-      { emoji: "👑", name: "Corona", price: 300 },
-      { emoji: "🏎️", name: "Deportivo", price: 500 },
-      { emoji: "🚀", name: "Cohete", price: 1000 }
-    ];
-
-    const PRESET_GREETINGS = [
-      "¡Hola! ¿Cómo va tu noche?",
-      "¿De qué país te conectas?",
-      "¿Hacemos videollamada?",
-      "Me encantó tu perfil ✨"
-    ];
-
-    const RTC_CONFIG = {
-      iceServers: [{ urls: ["stun:stun1.l.google.com:19302", "stun:stun2.l.google.com:19302"] }]
+    // Confirmación al colgar
+    $("hangupCallBtn").onclick = () => {
+      $("confirmHangupModal").classList.remove("hidden");
     };
-
-    const ONLINE_WINDOW_MS = 75000;
-    let currentUser = null;
-    let userData = null;
-    let isRegisterMode = false;
-    let allUsers = [];
-    let allMedia = [];
-    let allFollows = [];
-    let currentFilter = "all";
-    let selectedPack = RECHARGE_PACKS[0];
-    let activeConvId = "global";
-    let activePeer = null;
-    let unsubMsgs = null;
-    let unsubUsers = null;
-    let unsubFollows = null;
-    let unsubIncoming = null;
-    let unsubCallDoc = null;
-    let unsubIce = null;
-    let unsubMe = null;
-    let presenceTimer = null;
-    let billingTimer = null;
-    let billingStarted = false;
-    let pendingReportMediaId = null;
-    let camStream = null;
-    let selfieFrontData = "";
-    let selfieLeftData = "";
-    let selectedUser = null;
-    let pc = null;
-    let localStream = null;
-    let activeCallId = null;
-    let incomingCall = null;
-    let micEnabled = true;
-    let camEnabled = true;
+    $("cancelHangupBtn").onclick = () => {
+      $("confirmHangupModal").classList.add("hidden");
+    };
+    $("confirmHangupBtn").onclick = () => {
+      $("confirmHangupModal").classList.add("hidden");
+      endCall(true);
+    };
 
     function isOnline(u) {
       return u && typeof u.lastSeenMs === "number" && (Date.now() - u.lastSeenMs) < ONLINE_WINDOW_MS;
@@ -959,7 +1032,9 @@
       })[c]);
     }
 
-    // Automatic per-minute billing (bills full minute at second 1, then every 60s)
+    let billingTimer = null;
+    let billingStarted = false;
+
     function stopBilling() {
       if (billingTimer) {
         clearInterval(billingTimer);
@@ -995,7 +1070,6 @@
       }, 60000);
     }
 
-    // Navigation
     const ALL_VIEWS = ["viewPopular", "viewFeed", "viewMatch", "viewChat", "viewProfile", "viewRecharge", "viewWithdraw", "viewVerify", "viewAdmin"];
     function showView(viewId, activeNavId = null) {
       ALL_VIEWS.forEach((id) => $(id).classList.toggle("hidden", id !== viewId));
@@ -1022,21 +1096,8 @@
     $("openAdminRow").onclick = () => showView("viewAdmin", "viewProfile");
     $("backFromAdminBtn").onclick = () => showView("viewProfile", "viewProfile");
 
-    // Recharge UI
     $("binanceIdText").textContent = BINANCE_PAY_ID;
-    const bankLines = [
-      `<strong>${escapeHtml(OWNER_BANK.bank)}</strong>`,
-      OWNER_BANK.account ? `Cuenta: <code>${escapeHtml(OWNER_BANK.account)}</code>` : `Cuenta: <em>(Configura OWNER_BANK.account en index.html)</em>`,
-      OWNER_BANK.cci ? `CCI: <code>${escapeHtml(OWNER_BANK.cci)}</code>` : "",
-      `Titular: ${escapeHtml(OWNER_BANK.holder)}`
-    ].filter(Boolean).join("<br>");
-    $("ownerBankText").innerHTML = bankLines;
 
-    $("copyBankBtn").onclick = async () => {
-      const txt = [OWNER_BANK.bank, OWNER_BANK.account && `Cuenta: ${OWNER_BANK.account}`, OWNER_BANK.cci && `CCI: ${OWNER_BANK.cci}`, `Titular: ${OWNER_BANK.holder}`].filter(Boolean).join(" | ");
-      try { await navigator.clipboard.writeText(txt); showToast("Datos bancarios copiados."); }
-      catch { showToast("Copia los datos manualmente."); }
-    };
     $("copyBinanceBtn").onclick = async () => {
       try { await navigator.clipboard.writeText(BINANCE_PAY_ID); showToast("ID de Binance copiado: " + BINANCE_PAY_ID); }
       catch { showToast("Copia manualmente: " + BINANCE_PAY_ID); }
@@ -1045,11 +1106,6 @@
     $("currencySelect").onchange = () => {
       activeCurrency = $("currencySelect").value;
       renderPacks();
-    };
-    $("rechargeMethodSelect").onchange = () => {
-      const isBank = $("rechargeMethodSelect").value === "bank";
-      $("payBankBox").classList.toggle("hidden", !isBank);
-      $("payBinanceBox").classList.toggle("hidden", isBank);
     };
 
     function renderPacks() {
@@ -1080,7 +1136,6 @@
 
     $("submitRechargeBtn").onclick = async () => {
       const ref = $("rechargeRefInput").value.trim();
-      const method = $("rechargeMethodSelect").value;
       if (!ref) return showToast("Ingresa el número de operación o comprobante.");
       try {
         await addDoc(collection(db, "recharges"), {
@@ -1090,7 +1145,7 @@
           diamonds: selectedPack.diamonds,
           priceUsd: selectedPack.priceUsd,
           currency: activeCurrency,
-          method,
+          method: "binance",
           paymentRef: ref,
           status: "pending",
           createdAt: serverTimestamp()
@@ -1101,7 +1156,6 @@
       } catch (err) { showToast("Error: " + err.message); }
     };
 
-    // Withdraw UI
     function updateWdEstimate() {
       const amt = Math.max(0, Number($("wdAmountInput").value || 0));
       const curr = $("wdCurrencySelect").value;
@@ -1157,7 +1211,6 @@
       } catch (err) { showToast("Error: " + err.message); }
     };
 
-    // Auth Tabs
     $("tabLogin").onclick = () => {
       isRegisterMode = false;
       $("tabLogin").classList.add("active");
@@ -1362,7 +1415,6 @@
       } catch (err) { showToast("Error: " + err.message); }
     };
 
-    // Follows
     function listenFollows() {
       if (unsubFollows) unsubFollows();
       unsubFollows = onSnapshot(collection(db, "follows"), (snap) => {
@@ -1412,7 +1464,6 @@
     $("statFollowersBtn").onclick = () => openSocialList("Seguidores", getFollowerIds(currentUser.uid));
     $("statFriendsBtn").onclick = () => openSocialList("Amigos (se siguen ambos)", getFriendIds(currentUser.uid));
 
-    // Sub-tabs Popular
     document.querySelectorAll(".sub-tab").forEach((b) => {
       b.onclick = () => {
         document.querySelectorAll(".sub-tab").forEach((x) => x.classList.remove("active"));
@@ -1603,7 +1654,6 @@
       });
     }
 
-    // Momentos
     $("publishBtn").onclick = async () => {
       const text = $("postText").value.trim();
       const file = $("postFile").files[0];
@@ -1664,7 +1714,6 @@
       });
     }
 
-    // Reports
     $("cancelReportBtn").onclick = () => $("reportModal").classList.add("hidden");
     $("confirmReportBtn").onclick = async () => {
       if (!pendingReportMediaId) return;
@@ -1679,7 +1728,6 @@
       } catch (err) { showToast("Error: " + err.message); }
     };
 
-    // Chat & Gifts
     PRESET_GREETINGS.forEach((txt) => {
       const b = document.createElement("button");
       b.className = "chip"; b.textContent = txt; b.onclick = () => sendMessage(txt);
@@ -1739,7 +1787,6 @@
     $("sendMsgBtn").onclick = () => sendMessage();
     $("msgInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); sendMessage(); } });
 
-    // WebRTC Calls with automatic per-minute billing
     async function setupMedia() {
       localStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: true });
       $("localVideo").srcObject = localStream;
@@ -1849,7 +1896,7 @@
       camEnabled = !camEnabled; localStream.getVideoTracks().forEach((t) => (t.enabled = camEnabled));
       $("toggleCamBtn").classList.toggle("off", !camEnabled);
     };
-    $("hangupCallBtn").onclick = () => endCall(true);
+
     async function endCall(notifyRemote = true) {
       stopBilling();
       if (notifyRemote && activeCallId) await updateDoc(doc(db, "calls", activeCallId), { status: "ended" }).catch(() => {});
@@ -1861,7 +1908,6 @@
       activeCallId = null; $("callOverlay").classList.add("hidden");
     }
 
-    // 18+ Verification
     $("startCamBtn").onclick = async () => {
       try {
         camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
@@ -1900,7 +1946,6 @@
       } catch (err) { showToast("Error: " + err.message); }
     };
 
-    // Admin
     $("refreshAdminBtn").onclick = loadAdmin;
     async function loadAdmin() {
       const rcWrap = $("adminRecharges");
