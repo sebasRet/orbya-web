@@ -191,9 +191,27 @@
     }
     .selfie-box img { width: 100%; border-radius: 10px; margin-top: 6px; max-height: 120px; object-fit: cover; }
 
-    /* Chat */
+    /* Chat & Users */
+    .user-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 170px;
+      overflow-y: auto;
+      margin-top: 8px;
+    }
+    .user-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      gap: 8px;
+    }
     .msg-list {
-      max-height: 320px;
+      max-height: 300px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -207,6 +225,14 @@
       font-size: 14px;
       background: var(--glass-strong);
       align-self: flex-start;
+      word-break: break-word;
+    }
+    .msg .sender {
+      display: block;
+      font-size: 11px;
+      color: #a8d0ff;
+      margin-bottom: 2px;
+      font-weight: 600;
     }
     .msg.me {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -385,18 +411,20 @@
     <section id="viewChat" class="hidden">
       <div class="glass card">
         <div class="row-between">
-          <strong>Chat en tiempo real</strong>
-          <button id="openGiftsBtn" class="btn sm">🎁 Regalos (11)</button>
+          <strong>Comunidad y Chats</strong>
+          <div class="row">
+            <button id="joinGlobalBtn" class="btn sm primary">🌍 Global</button>
+            <button id="refreshUsersBtn" class="btn sm">↻</button>
+          </div>
         </div>
-        <p class="muted mt-8">Inicia una conversación pegando el UID de un usuario o entra a tu sala global.</p>
-        <div class="row mt-8">
-          <input id="chatPeerUid" class="input" placeholder="UID del otro usuario (o 'global')" value="global" />
-          <button id="joinChatBtn" class="btn sm primary">Abrir</button>
-        </div>
+        <div id="userList" class="user-list"></div>
       </div>
 
       <div class="glass card">
-        <div id="chatHeader" class="muted">Sala activa: <strong>global</strong></div>
+        <div class="row-between">
+          <div id="chatHeader" class="muted">Sala activa: <strong>Global</strong></div>
+          <button id="openGiftsBtn" class="btn sm">🎁 Regalos</button>
+        </div>
         <div id="msgList" class="msg-list mt-8"></div>
         <div class="chips" id="presetChips"></div>
         <div class="row mt-8">
@@ -689,7 +717,8 @@
       }
 
       loadFeed();
-      openConversation("global");
+      loadUsers();
+      openConversation("global", null, "Global");
     });
 
     // --- Navigation ---
@@ -701,6 +730,7 @@
         ["viewFeed", "viewChat", "viewVerify", "viewAdmin", "viewProfile"].forEach((id) => {
           $(id).classList.toggle("hidden", id !== target);
         });
+        if (target === "viewChat") loadUsers();
         if (target === "viewAdmin" && userData?.role === "admin") loadAdmin();
       };
     });
@@ -842,7 +872,7 @@
       }
     };
 
-    // --- Chat & Gifts ---
+    // --- Users List, Chat & Gifts ---
     const chipsWrap = $("presetChips");
     PRESET_GREETINGS.forEach((txt) => {
       const b = document.createElement("button");
@@ -866,17 +896,47 @@
 
     $("openGiftsBtn").onclick = () => $("giftsModal").classList.remove("hidden");
     $("closeGiftsBtn").onclick = () => $("giftsModal").classList.add("hidden");
+    $("joinGlobalBtn").onclick = () => openConversation("global", null, "Global");
+    $("refreshUsersBtn").onclick = loadUsers;
 
-    $("joinChatBtn").onclick = () => {
-      const peer = $("chatPeerUid").value.trim() || "global";
-      if (peer === "global") return openConversation("global");
-      const convId = [currentUser.uid, peer].sort().join("_");
-      openConversation(convId, peer);
-    };
+    async function loadUsers() {
+      const wrap = $("userList");
+      wrap.innerHTML = `<span class="muted">Cargando usuarios...</span>`;
+      try {
+        const snap = await getDocs(collection(db, "users"));
+        wrap.innerHTML = "";
+        let count = 0;
+        snap.forEach((d) => {
+          const u = d.data();
+          if (d.id === currentUser.uid || u.status === "suspended") return;
+          count++;
+          const row = document.createElement("div");
+          row.className = "user-row";
+          const vBadge = u.ageVerified ? `<span class="badge ok">18+</span>` : "";
+          row.innerHTML = `
+            <div class="row" style="overflow:hidden;">
+              <strong style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(u.name || "Usuario")}</strong>
+              ${vBadge}
+            </div>
+            <button class="btn sm primary">Chatear</button>
+          `;
+          row.querySelector("button").onclick = () => {
+            const convId = [currentUser.uid, d.id].sort().join("_");
+            openConversation(convId, d.id, u.name || "Usuario");
+          };
+          wrap.appendChild(row);
+        });
+        if (!count) {
+          wrap.innerHTML = `<span class="muted">Aún eres el único aquí. ¡Usa la sala Global o invita amigos!</span>`;
+        }
+      } catch (err) {
+        wrap.innerHTML = `<span class="muted">No se pudo cargar la lista: ${escapeHtml(err.message)}</span>`;
+      }
+    }
 
-    async function openConversation(convId, peerUid = null) {
+    async function openConversation(convId, peerUid = null, title = "Global") {
       activeConvId = convId;
-      $("chatHeader").innerHTML = `Sala activa: <strong>${escapeHtml(convId === "global" ? "Global" : convId)}</strong>`;
+      $("chatHeader").innerHTML = `Sala activa: <strong>${escapeHtml(title)}</strong>`;
       if (unsubMsgs) unsubMsgs();
       if (convId !== "global" && peerUid) {
         const ref = doc(db, "conversations", convId);
@@ -885,19 +945,28 @@
           await setDoc(ref, { participants: [currentUser.uid, peerUid], updatedAt: serverTimestamp() });
         }
       }
-      if (convId === "global") {
-        $("msgList").innerHTML = `<div class="muted">Ingresa el UID de un usuario arriba para chatear 1 a 1 en tiempo real.</div>`;
-        return;
-      }
       const q = query(collection(db, "conversations", convId, "messages"), orderBy("createdAt", "asc"), limit(60));
       unsubMsgs = onSnapshot(q, (snap) => {
         const box = $("msgList");
         box.innerHTML = "";
+        if (snap.empty) {
+          box.innerHTML = `<div class="muted">Todavía no hay mensajes en ${escapeHtml(title)}. ¡Rompe el hielo!</div>`;
+          return;
+        }
         snap.forEach((d) => {
           const m = d.data();
+          const isMe = m.senderId === currentUser.uid;
           const div = document.createElement("div");
-          div.className = "msg" + (m.senderId === currentUser.uid ? " me" : "");
-          div.textContent = m.text;
+          div.className = "msg" + (isMe ? " me" : "");
+          if (!isMe && convId === "global" && m.senderName) {
+            const s = document.createElement("span");
+            s.className = "sender";
+            s.textContent = m.senderName;
+            div.appendChild(s);
+          }
+          const txt = document.createElement("span");
+          txt.textContent = m.text;
+          div.appendChild(txt);
           box.appendChild(div);
         });
         box.scrollTop = box.scrollHeight;
@@ -907,12 +976,10 @@
     async function sendMessage(text) {
       const clean = (text || $("msgInput").value).trim();
       if (!clean) return;
-      if (activeConvId === "global") {
-        return showToast("Primero abre un chat con el UID de otro usuario.");
-      }
       try {
         await addDoc(collection(db, "conversations", activeConvId, "messages"), {
           senderId: currentUser.uid,
+          senderName: userData.name || "Usuario",
           text: clean,
           createdAt: serverTimestamp()
         });
@@ -922,6 +989,9 @@
       }
     }
     $("sendMsgBtn").onclick = () => sendMessage();
+    $("msgInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); sendMessage(); }
+    });
 
     // --- 18+ Dual Selfie Camera Verification ---
     $("startCamBtn").onclick = async () => {
