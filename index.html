@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ORBYA ENCUENTROS +18</title>
+  <title>ORBYA</title>
   <style>
     :root {
       --bg-1: #090412;
@@ -530,6 +530,8 @@
 
       <div class="glass card">
         <strong>Editar perfil</strong>
+        <label>Nombre o alias</label>
+        <input id="profNameInput" class="input" type="text" placeholder="Tu nuevo nombre" />
         <label>Género (obligatorio para filtrar)</label>
         <select id="profGenderInput" class="input">
           <option value="">Selecciona...</option>
@@ -946,7 +948,8 @@
         "Diamantes (Toca para recargar)": "Diamonds (Tap to recharge)", "Estado 18+": "18+ Status", "Pendiente": "Pending",
         "Recargar diamantes": "Recharge diamonds", "Retirar ganancias (mín. 700 💎)": "Withdraw earnings (min. 700 💎)",
         "No molestar (salir como Ocupada)": "Do not disturb (appear as Busy)", "Verificación 18+ (Dual-Selfie)": "18+ Verification (Dual-Selfie)",
-        "Editar perfil": "Edit Profile", "Cobro por minuto en videollamada (💎/min, recomendado 30)": "Video call rate per min (💎/min, recommended 30)",
+        "Editar perfil": "Edit Profile", "Tu nuevo nombre": "Your new name",
+        "Cobro por minuto en videollamada (💎/min, recomendado 30)": "Video call rate per min (💎/min, recommended 30)",
         "Guardar cambios": "Save Changes", "Cerrar sesión": "Log Out", "Tu moneda local": "Your local currency",
         "Elige un paquete (30 💎 = 1 minuto iniciado):": "Choose a pack (30 💎 = 1 started minute):",
         "Pagar ahora con 1 clic": "Pay now in 1 click", "Método de pago": "Payment method",
@@ -1376,6 +1379,7 @@
 
     function renderOwnProfile() {
       $("profName").textContent = userData.name || "Usuario";
+      $("profNameInput").value = userData.name || "";
       const age = calcAge(userData.dob);
       const parts = [];
       if (userData.gender === "male") parts.push("Hombre");
@@ -1466,6 +1470,7 @@
     });
 
     $("saveProfileBtn").onclick = async () => {
+      const name = $("profNameInput").value.trim().slice(0, 32) || userData.name || "Usuario";
       const gender = $("profGenderInput").value;
       const country = $("profCountryInput").value.trim().slice(0, 32);
       const dob = $("profDobInput").value;
@@ -1473,7 +1478,7 @@
       const bio = $("profBioInput").value.trim().slice(0, 140);
       const file = $("profPhotoInput").files[0];
       try {
-        const update = { gender, country, dob, pricePerMin, bio };
+        const update = { name, gender, country, dob, pricePerMin, bio };
         if (file) update.photoURL = await fileToCompressedDataUrl(file, false, 360);
         await updateDoc(doc(db, "users", currentUser.uid), update);
         $("profPhotoInput").value = "";
