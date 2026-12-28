@@ -865,6 +865,39 @@
       { id: "p12600", diamonds: 12600, priceUsd: 90, payUrl: "" }
     ];
 
+    // === VARIABLES GLOBALES Y CONSTANTES ===
+    const ONLINE_WINDOW_MS = 60000;
+    const PRESET_GREETINGS = ["Hola 👋", "¿De dónde eres?", "¿Sale videollamada?", "Me gustó tu perfil ✨"];
+    const GIFTS = [
+      { emoji: "🌹", name: "Rosa", price: 10 },
+      { emoji: "☕", name: "Café", price: 20 },
+      { emoji: "💋", name: "Beso", price: 30 },
+      { emoji: "🍸", name: "Cóctel", price: 50 },
+      { emoji: "🧸", name: "Osito", price: 100 },
+      { emoji: "👑", name: "Corona", price: 500 }
+    ];
+    const RTC_CONFIG = {
+      iceServers: [
+        { urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }
+      ]
+    };
+
+    let selectedPack = RECHARGE_PACKS[0];
+    let isRegisterMode = false;
+    let currentUser = null;
+    let userData = null;
+    let presenceTimer = null;
+    let unsubUsers = null, unsubFollows = null, unsubIncoming = null, unsubMe = null;
+    let unsubMsgs = null, unsubCallDoc = null, unsubIce = null;
+    let allUsers = [], allFollows = [], allMedia = [];
+    let currentFilter = "all";
+    let selectedUser = null;
+    let pendingReportMediaId = null;
+    let activeConvId = "global", activePeer = null;
+    let localStream = null, pc = null, micEnabled = true, camEnabled = true;
+    let activeCallId = null, incomingCall = null;
+    let camStream = null, selfieFrontData = "", selfieLeftData = "";
+
     const firebaseConfig = {
       apiKey: "AIzaSyC_H9UVN2P_3QDg1A1XRy7DxJ4p9kKY-xI",
       authDomain: "orbya-web.firebaseapp.com",
@@ -936,7 +969,11 @@
         "Minuto iniciado: -30 💎": "Minute started: -30 💎", "Saldo insuficiente. Recarga para continuar la videollamada.": "Insufficient balance. Recharge to continue video call.",
         "Dejaste de seguir.": "Unfollowed.", "Ahora sigues a este usuario.": "You are now following this user.",
         "Solicitud enviada. El admin verificará y acreditará tus 💎.": "Request sent. Admin will verify and credit your 💎.",
-        "Solicitud de retiro enviada.": "Withdrawal request sent."
+        "Solicitud de retiro enviada.": "Withdrawal request sent.",
+        "Correo o contraseña incorrectos.": "Incorrect email or password.",
+        "No existe una cuenta con ese correo.": "No account exists with that email.",
+        "Ese correo ya está registrado. Inicia sesión.": "That email is already registered. Please log in.",
+        "La contraseña debe tener al menos 6 caracteres.": "Password must be at least 6 characters."
       }
     };
 
@@ -1266,6 +1303,35 @@
       updateDoc(doc(db, "users", currentUser.uid), { lastSeenMs: Date.now() }).catch(() => {});
     }
 
+    function friendlyAuthError(err) {
+      const code = err?.code || "";
+      if (code === "auth/invalid-credential" || code === "auth/wrong-password") {
+        return "Correo o contraseña incorrectos.";
+      }
+      if (code === "auth/user-not-found") {
+        return "No existe una cuenta con ese correo.";
+      }
+      if (code === "auth/email-already-in-use") {
+        return "Ese correo ya está registrado. Inicia sesión.";
+      }
+      if (code === "auth/weak-password") {
+        return "La contraseña debe tener al menos 6 caracteres.";
+      }
+      if (code === "auth/invalid-email") {
+        return "Ingresa un correo electrónico válido.";
+      }
+      if (code === "auth/too-many-requests") {
+        return "Demasiados intentos. Espera un minuto y vuelve a probar.";
+      }
+      if (code === "auth/popup-closed-by-user") {
+        return "Cerraste la ventana de Google antes de entrar.";
+      }
+      if (code === "auth/unauthorized-domain") {
+        return "Dominio no autorizado en Firebase (agrega sebasret.github.io).";
+      }
+      return "Error de acceso: " + (code || err.message);
+    }
+
     $("authForm").onsubmit = async (e) => {
       e.preventDefault();
       const email = $("authEmail").value.trim();
@@ -1285,14 +1351,14 @@
         } else {
           await signInWithEmailAndPassword(auth, email, pass);
         }
-      } catch (err) { showToast(err.message); }
+      } catch (err) { showToast(friendlyAuthError(err)); }
     };
 
     $("googleBtn").onclick = async () => {
       try {
         const cred = await signInWithPopup(auth, googleProvider);
         await ensureUserDoc(cred.user);
-      } catch (err) { showToast("Error Google Auth: " + err.code); }
+      } catch (err) { showToast(friendlyAuthError(err)); }
     };
 
     $("logoutBtn").onclick = async () => {
