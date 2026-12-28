@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ORBYA</title>
+  <title>ORBYA ENCUENTROS +18</title>
   <style>
     :root {
       --bg-1: #090412;
@@ -459,7 +459,9 @@
         </div>
         <div id="msgList" class="msg-list mt-8"></div>
         <div class="chips" id="presetChips"></div>
+        <div class="chips hidden" id="chatEmojiBar"></div>
         <div class="row mt-8">
+          <button id="toggleChatEmojiBtn" class="btn sm" type="button">😊</button>
           <input id="msgInput" class="input" placeholder="Por favor ingresa un mensaje..." />
           <button id="sendMsgBtn" class="btn sm primary">Enviar</button>
         </div>
@@ -532,6 +534,7 @@
         <strong>Editar perfil</strong>
         <label>Nombre o alias</label>
         <input id="profNameInput" class="input" type="text" placeholder="Tu nuevo nombre" />
+        <div class="chips" id="nameEmojiBar"></div>
         <label>Género (obligatorio para filtrar)</label>
         <select id="profGenderInput" class="input">
           <option value="">Selecciona...</option>
@@ -870,6 +873,7 @@
     // === VARIABLES GLOBALES Y CONSTANTES ===
     const ONLINE_WINDOW_MS = 60000;
     const PRESET_GREETINGS = ["Hola 👋", "¿De dónde eres?", "¿Sale videollamada?", "Me gustó tu perfil ✨"];
+    const QUICK_EMOJIS = ["😀","😍","😘","😉","😎","🥰","😂","🔥","💎","👑","💋","🌹","✨","❤️","💜","😈","🎉","🦋","🌙","💯"];
     const GIFTS = [
       { emoji: "🌹", name: "Rosa", price: 10 },
       { emoji: "☕", name: "Café", price: 20 },
@@ -976,7 +980,8 @@
         "Correo o contraseña incorrectos.": "Incorrect email or password.",
         "No existe una cuenta con ese correo.": "No account exists with that email.",
         "Ese correo ya está registrado. Inicia sesión.": "That email is already registered. Please log in.",
-        "La contraseña debe tener al menos 6 caracteres.": "Password must be at least 6 characters."
+        "La contraseña debe tener al menos 6 caracteres.": "Password must be at least 6 characters.",
+        "Perfil actualizado.": "Profile updated."
       }
     };
 
@@ -1070,6 +1075,10 @@
       return String(str).replace(/[&<>"']/g, (c) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       })[c]);
+    }
+    function firstChar(name) {
+      const ch = Array.from((name || "U").trim())[0] || "U";
+      return ch.toUpperCase();
     }
 
     let billingTimer = null;
@@ -1341,7 +1350,7 @@
       const pass = $("authPass").value;
       try {
         if (isRegisterMode) {
-          const name = $("regName").value.trim();
+          const name = Array.from($("regName").value.trim()).slice(0, 32).join("");
           const gender = $("regGender").value;
           const country = $("regCountry").value.trim();
           const dob = $("regDob").value;
@@ -1379,7 +1388,9 @@
 
     function renderOwnProfile() {
       $("profName").textContent = userData.name || "Usuario";
-      $("profNameInput").value = userData.name || "";
+      if (document.activeElement !== $("profNameInput")) {
+        $("profNameInput").value = userData.name || "";
+      }
       const age = calcAge(userData.dob);
       const parts = [];
       if (userData.gender === "male") parts.push("Hombre");
@@ -1391,11 +1402,11 @@
       $("profUid").textContent = currentUser.uid;
       $("profDiamonds").textContent = userData.diamonds || 0;
       $("diamondBadge").textContent = `💎 ${userData.diamonds || 0}`;
-      $("profGenderInput").value = userData.gender || "";
-      $("profCountryInput").value = userData.country || "";
-      $("profDobInput").value = userData.dob || "";
-      $("profPriceInput").value = Number(userData.pricePerMin ?? DEFAULT_RATE_PER_MIN);
-      $("profBioInput").value = userData.bio || "";
+      if (document.activeElement !== $("profGenderInput")) $("profGenderInput").value = userData.gender || "";
+      if (document.activeElement !== $("profCountryInput")) $("profCountryInput").value = userData.country || "";
+      if (document.activeElement !== $("profDobInput")) $("profDobInput").value = userData.dob || "";
+      if (document.activeElement !== $("profPriceInput")) $("profPriceInput").value = Number(userData.pricePerMin ?? DEFAULT_RATE_PER_MIN);
+      if (document.activeElement !== $("profBioInput")) $("profBioInput").value = userData.bio || "";
       $("dndSwitch").classList.toggle("on", Boolean(userData.dnd));
       $("genderBanner").classList.toggle("hidden", Boolean(userData.gender));
 
@@ -1413,7 +1424,7 @@
         wrap.innerHTML = img;
         mWrap.innerHTML = img;
       } else {
-        const init = (userData.name || "U")[0].toUpperCase();
+        const init = firstChar(userData.name);
         wrap.textContent = init;
         mWrap.textContent = init;
       }
@@ -1470,7 +1481,8 @@
     });
 
     $("saveProfileBtn").onclick = async () => {
-      const name = $("profNameInput").value.trim().slice(0, 32) || userData.name || "Usuario";
+      const rawName = $("profNameInput").value.trim();
+      const name = Array.from(rawName).slice(0, 32).join("") || userData.name || "Usuario";
       const gender = $("profGenderInput").value;
       const country = $("profCountryInput").value.trim().slice(0, 32);
       const dob = $("profDobInput").value;
@@ -1481,7 +1493,9 @@
         const update = { name, gender, country, dob, pricePerMin, bio };
         if (file) update.photoURL = await fileToCompressedDataUrl(file, false, 360);
         await updateDoc(doc(db, "users", currentUser.uid), update);
+        userData = { ...userData, ...update };
         $("profPhotoInput").value = "";
+        renderOwnProfile();
         showToast("Perfil actualizado.");
       } catch (err) { showToast("Error: " + err.message); }
     };
@@ -1586,7 +1600,7 @@
         const statusClass = busy ? "busy" : online ? "online" : "";
         const statusText = busy ? "Ocupada" : online ? "En línea" : "Off";
         const tagHtml = u.ageVerified ? `<span class="p-tag hot">Popular</span>` : `<span class="p-tag">Nuevo</span>`;
-        const media = u.photoURL ? `<img src="${u.photoURL}" alt="" />` : `<div class="p-initial">${escapeHtml((u.name || "U")[0])}</div>`;
+        const media = u.photoURL ? `<img src="${u.photoURL}" alt="" />` : `<div class="p-initial">${escapeHtml(firstChar(u.name))}</div>`;
         const fabClass = busy ? "chat" : "call";
         const fabIcon = busy ? "💬" : "📹";
         const age = calcAge(u.dob);
@@ -1659,7 +1673,7 @@
       selectedUser = u;
       const busy = isBusy(u);
       const online = isOnline(u);
-      $("upAvatar").innerHTML = u.photoURL ? `<img src="${u.photoURL}" />` : escapeHtml((u.name || "U")[0].toUpperCase());
+      $("upAvatar").innerHTML = u.photoURL ? `<img src="${u.photoURL}" />` : escapeHtml(firstChar(u.name));
       $("upName").textContent = u.name || "Usuario";
       const metaParts = [];
       if (u.country) metaParts.push(`🌍 ${u.country}`);
@@ -1804,6 +1818,33 @@
       b.className = "chip"; b.textContent = txt; b.onclick = () => sendMessage(txt);
       $("presetChips").appendChild(b);
     });
+    QUICK_EMOJIS.forEach((em) => {
+      const nb = document.createElement("button");
+      nb.type = "button";
+      nb.className = "chip";
+      nb.textContent = em;
+      nb.onclick = () => {
+        const inp = $("profNameInput");
+        inp.value = Array.from(inp.value + em).slice(0, 32).join("");
+        inp.focus();
+      };
+      $("nameEmojiBar").appendChild(nb);
+
+      const cb = document.createElement("button");
+      cb.type = "button";
+      cb.className = "chip";
+      cb.textContent = em;
+      cb.onclick = () => {
+        const inp = $("msgInput");
+        inp.value += em;
+        inp.focus();
+      };
+      $("chatEmojiBar").appendChild(cb);
+    });
+    $("toggleChatEmojiBtn").onclick = () => {
+      $("chatEmojiBar").classList.toggle("hidden");
+    };
+
     GIFTS.forEach((g) => {
       const el = document.createElement("div");
       el.className = "gift-item";
