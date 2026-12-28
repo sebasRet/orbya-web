@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ORBYA — Conexiones 18+</title>
+  <title>ORBYA ENCUENTROS 18+</title>
   <style>
     :root {
       --bg-1: #090412;
@@ -42,83 +42,48 @@
       border-radius: var(--radius);
     }
 
-    .app-wrap {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 12px 12px 92px;
-      min-height: 100vh;
-    }
+    .app-wrap { max-width: 480px; margin: 0 auto; padding: 12px 12px 92px; min-height: 100vh; }
 
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 6px 12px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 6px 12px; position: sticky; top: 0; z-index: 20;
       background: linear-gradient(180deg, rgba(20, 8, 36, 0.92), rgba(20, 8, 36, 0));
       backdrop-filter: blur(10px);
     }
     .brand {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 2px;
+      font-size: 20px; font-weight: 800; letter-spacing: 2px;
       background: linear-gradient(90deg, #fff, #e3b8ff, #ff7eb9);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .top-pills { display: flex; align-items: center; gap: 6px; }
     .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(255,255,255,0.1);
-      border: 1px solid var(--border);
-      color: var(--text);
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(255,255,255,0.1); border: 1px solid var(--border); color: var(--text);
     }
+    .pill.clickable { cursor: pointer; }
     .pill.ok { color: var(--ok); border-color: rgba(48,209,88,0.4); }
     .pill.warn { color: var(--busy); border-color: rgba(255,179,64,0.4); }
     .pill.pink { color: #ff8dc4; border-color: rgba(255,45,139,0.45); }
 
     .btn {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: var(--glass-strong);
-      color: var(--text);
-      padding: 12px 16px;
-      border-radius: 14px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
+      width: 100%; border: 1px solid var(--border); background: var(--glass-strong);
+      color: var(--text); padding: 12px 16px; border-radius: 14px;
+      font-size: 14px; font-weight: 700; cursor: pointer;
     }
     .btn:active { transform: scale(0.98); }
-    .btn.primary {
-      background: linear-gradient(135deg, var(--purple), var(--pink));
-      border: none;
-      color: #fff;
-    }
+    .btn.primary { background: linear-gradient(135deg, var(--purple), var(--pink)); border: none; color: #fff; }
     .btn.white { background: #fff; color: #120820; border: none; }
     .btn.ok { background: rgba(48,209,88,0.2); border-color: rgba(48,209,88,0.5); color: #5ef083; }
     .btn.danger { background: rgba(255,69,58,0.2); border-color: rgba(255,69,58,0.5); color: #ff7c73; }
     .btn.sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; width: auto; }
 
     .input, select, textarea {
-      width: 100%;
-      background: rgba(255,255,255,0.07);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 11px 13px;
-      border-radius: 14px;
-      font-size: 14px;
-      outline: none;
-      font-family: inherit;
+      width: 100%; background: rgba(255,255,255,0.07); border: 1px solid var(--border);
+      color: var(--text); padding: 11px 13px; border-radius: 14px;
+      font-size: 14px; outline: none; font-family: inherit;
     }
+    select option { background: #1a0930; color: #fff; }
     label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
     .card { padding: 14px; margin-bottom: 12px; }
     .row { display: flex; gap: 8px; align-items: center; }
@@ -140,38 +105,22 @@
     .sub-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
     .sub-tabs::-webkit-scrollbar { display: none; }
     .sub-tab {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.05);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
+      padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05); color: var(--muted);
+      font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
     }
     .sub-tab.active { background: linear-gradient(135deg, var(--purple), var(--pink)); color: #fff; border-color: transparent; }
 
     /* Popular 2-col Full-Photo Cards */
-    .popular-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 8px;
-    }
+    .popular-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
     .p-card {
-      position: relative;
-      height: 235px;
-      border-radius: 18px;
-      overflow: hidden;
+      position: relative; height: 235px; border-radius: 18px; overflow: hidden;
       background: linear-gradient(145deg, #2d1252, #120624);
-      border: 1px solid rgba(255,255,255,0.14);
-      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.14); cursor: pointer;
     }
     .p-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .p-initial {
-      width: 100%; height: 100%;
-      display: flex; align-items: center; justify-content: center;
+      width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
       font-size: 58px; font-weight: 800; color: rgba(255,255,255,0.82); text-transform: uppercase;
     }
     .p-overlay {
@@ -180,90 +129,69 @@
       pointer-events: none;
     }
     .p-status {
-      position: absolute; top: 8px; left: 8px;
-      padding: 3px 8px; border-radius: 999px;
-      font-size: 10px; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 4px;
+      position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 999px;
+      font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;
       background: rgba(0,0,0,0.58); backdrop-filter: blur(6px);
     }
     .p-status .dot { width: 6px; height: 6px; border-radius: 50%; background: #8e8e93; }
     .p-status.online .dot { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
     .p-status.busy .dot { background: var(--busy); box-shadow: 0 0 6px var(--busy); }
     .p-tag {
-      position: absolute; top: 8px; right: 8px;
-      padding: 3px 7px; border-radius: 999px;
+      position: absolute; top: 8px; right: 8px; padding: 3px 7px; border-radius: 999px;
       font-size: 9px; font-weight: 800; text-transform: uppercase;
       background: linear-gradient(135deg, #29b6f6, #0288d1); color: #fff;
     }
     .p-tag.hot { background: linear-gradient(135deg, #ff7043, #ff2d8b); }
     .p-bottom { position: absolute; left: 10px; right: 54px; bottom: 10px; z-index: 2; }
     .p-country { font-size: 11px; color: #e2d8f5; opacity: 0.92; }
-    .p-name {
-      font-size: 15px; font-weight: 800;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
-    }
+    .p-name { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
     .p-rate { font-size: 10px; color: #ffd6f0; font-weight: 700; margin-top: 2px; }
     .p-fab {
-      position: absolute; right: 9px; bottom: 9px;
-      width: 40px; height: 40px; border-radius: 50%;
-      border: 1.5px solid rgba(255,255,255,0.45);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px; cursor: pointer; z-index: 3; color: #fff;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+      position: absolute; right: 9px; bottom: 9px; width: 40px; height: 40px; border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.45); display: flex; align-items: center; justify-content: center;
+      font-size: 18px; cursor: pointer; z-index: 3; color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,0.45);
     }
     .p-fab.call { background: linear-gradient(135deg, #ff2d8b, #8b3dff); }
     .p-fab.chat { background: linear-gradient(135deg, #6d5dfc, #9b6bff); }
 
-    /* Stats row (Seguidos / Seguidores / Amigos) */
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-      text-align: center;
-    }
-    .stat-box {
-      padding: 10px 6px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
+    /* Stats row */
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; text-align: center; }
+    .stat-box { padding: 10px 6px; border-radius: 14px; background: rgba(255,255,255,0.06); border: 1px solid var(--border); cursor: pointer; }
     .stat-box .num { font-size: 18px; font-weight: 800; }
     .stat-box .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
+    /* Recharge packs */
+    .packs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .pack-card {
+      padding: 12px; border-radius: 14px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05); text-align: center; cursor: pointer;
+    }
+    .pack-card.active {
+      border-color: var(--pink);
+      background: linear-gradient(135deg, rgba(139,61,255,0.28), rgba(255,45,139,0.24));
+    }
+    .copy-box {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 12px; border-radius: 12px; background: rgba(0,0,0,0.35);
+      border: 1px dashed rgba(255,255,255,0.25); margin-top: 8px;
+    }
+
     /* Public Profile Photos Grid */
-    .up-photos-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-    }
-    .up-photo-cell {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      overflow: hidden;
-      background: rgba(255,255,255,0.06);
-    }
+    .up-photos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+    .up-photo-cell { position: relative; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; background: rgba(255,255,255,0.06); }
     .up-photo-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .up-photo-lock {
-      position: absolute; inset: 0;
-      display: flex; align-items: center; justify-content: center;
-      background: rgba(0,0,0,0.45); backdrop-filter: blur(4px);
-      font-size: 18px;
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.45); backdrop-filter: blur(4px); font-size: 18px;
     }
 
     /* Match Screen */
     .match-box { text-align: center; padding: 28px 18px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
     .match-vs { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 10px 0; }
     .match-circle {
-      width: 104px; height: 104px; border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.28);
+      width: 104px; height: 104px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.28);
       background: linear-gradient(135deg, rgba(139,61,255,0.35), rgba(255,45,139,0.3));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 40px; font-weight: 800; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 800; overflow: hidden;
     }
     .match-circle img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -272,31 +200,24 @@
     .prof-tile {
       padding: 14px; border-radius: 18px; border: 1px solid var(--border);
       background: linear-gradient(135deg, rgba(139,61,255,0.22), rgba(255,45,139,0.16));
+      cursor: pointer;
     }
     .prof-tile.gold { background: linear-gradient(135deg, rgba(255,179,64,0.24), rgba(139,61,255,0.18)); }
     .menu-row {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 13px 4px; border-bottom: 1px solid rgba(255,255,255,0.08);
-      font-size: 14px; cursor: pointer;
+      padding: 13px 4px; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14px; cursor: pointer;
     }
     .menu-row:last-child { border-bottom: none; }
-    .switch {
-      position: relative; width: 44px; height: 24px;
-      background: rgba(255,255,255,0.18); border-radius: 999px; cursor: pointer; transition: background 0.2s;
-    }
-    .switch::after {
-      content: ""; position: absolute; top: 3px; left: 3px;
-      width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform 0.2s;
-    }
+    .switch { position: relative; width: 44px; height: 24px; background: rgba(255,255,255,0.18); border-radius: 999px; cursor: pointer; transition: background 0.2s; }
+    .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
     .switch.on { background: var(--pink); }
     .switch.on::after { transform: translateX(20px); }
 
     .avatar-lg {
       width: 66px; height: 66px; border-radius: 50%;
       background: linear-gradient(135deg, var(--purple), var(--pink));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 26px; font-weight: 800; overflow: hidden; flex-shrink: 0;
-      border: 2px solid rgba(255,255,255,0.28);
+      display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800;
+      overflow: hidden; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.28);
     }
     .avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -304,23 +225,18 @@
     .media-img { width: 100%; border-radius: 14px; margin-top: 10px; max-height: 360px; object-fit: cover; background: #111; }
     .locked-box { position: relative; border-radius: 14px; overflow: hidden; margin-top: 10px; }
     .locked-overlay {
-      position: absolute; inset: 0;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
       background: rgba(0,0,0,0.48); backdrop-filter: blur(6px);
     }
 
     /* Chat */
     .conv-item {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px; border-radius: 14px;
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-      cursor: pointer; margin-bottom: 6px;
+      padding: 10px; border-radius: 14px; background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border); cursor: pointer; margin-bottom: 6px;
     }
     .msg-list { max-height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 6px 0; }
-    .msg {
-      max-width: 82%; padding: 9px 13px; border-radius: 16px; font-size: 14px;
-      background: var(--glass-strong); align-self: flex-start; word-break: break-word;
-    }
+    .msg { max-width: 82%; padding: 9px 13px; border-radius: 16px; font-size: 14px; background: var(--glass-strong); align-self: flex-start; word-break: break-word; }
     .msg .sender { display: block; font-size: 11px; color: #e3b8ff; margin-bottom: 2px; font-weight: 700; }
     .msg.me { background: linear-gradient(135deg, var(--purple), var(--pink)); align-self: flex-end; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
@@ -338,16 +254,13 @@
     /* Bottom nav */
     .bottom-nav {
       position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 20px); max-width: 456px;
-      display: flex; justify-content: space-around; padding: 8px 4px;
+      width: calc(100% - 20px); max-width: 456px; display: flex; justify-content: space-around; padding: 8px 4px;
       background: rgba(18, 8, 32, 0.88); backdrop-filter: blur(22px);
       border: 1px solid rgba(255,255,255,0.14); border-radius: 26px; z-index: 30;
     }
     .nav-btn {
-      background: transparent; border: none; color: #8f84a8;
-      font-size: 10px; font-weight: 700;
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      cursor: pointer; padding: 4px 10px; border-radius: 14px;
+      background: transparent; border: none; color: #8f84a8; font-size: 10px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 4px 10px; border-radius: 14px;
     }
     .nav-btn .ico { font-size: 19px; }
     .nav-btn.active { color: var(--pink); }
@@ -355,7 +268,7 @@
     .toast {
       position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
       background: rgba(20, 10, 34, 0.96); border: 1px solid var(--border);
-      padding: 10px 16px; border-radius: 999px; font-size: 13px; z-index: 120;
+      padding: 10px 16px; border-radius: 999px; font-size: 13px; z-index: 120; text-align: center;
     }
 
     .modal-bg {
@@ -395,8 +308,14 @@
         <div id="registerFields" class="hidden">
           <label>Nombre o alias</label>
           <input id="regName" class="input" type="text" placeholder="Ej. Danna_22" />
+          <label>Género (define a quién ves en ORBYA)</label>
+          <select id="regGender" class="input">
+            <option value="">Selecciona tu género...</option>
+            <option value="male">Hombre (veré solo mujeres)</option>
+            <option value="female">Mujer (veré solo hombres)</option>
+          </select>
           <label>País</label>
-          <input id="regCountry" class="input" type="text" placeholder="Ej. Perú, Colombia, México" />
+          <input id="regCountry" class="input" type="text" placeholder="Ej. Perú, Ecuador, Colombia" />
           <label>Fecha de nacimiento (obligatorio 18+)</label>
           <input id="regDob" class="input" type="date" />
         </div>
@@ -427,13 +346,16 @@
     <header class="topbar">
       <div class="brand">ORBYA</div>
       <div class="top-pills">
-        <span id="diamondBadge" class="pill">💎 0</span>
+        <span id="diamondBadge" class="pill clickable" title="Recargar diamantes">💎 0</span>
         <span id="verifyBadge" class="pill warn">⏳ 18+</span>
       </div>
     </header>
 
     <!-- 1. POPULAR -->
     <section id="viewPopular">
+      <div id="genderBanner" class="glass card muted hidden" style="text-align:center;">
+        Elige tu género (Hombre o Mujer) en <strong>Perfil</strong> para ver perfiles compatibles.
+      </div>
       <div class="sub-tabs">
         <button class="sub-tab active" data-filter="all">Recomendado</button>
         <button class="sub-tab" data-filter="online">En línea</button>
@@ -477,7 +399,7 @@
           <div id="matchMyAvatar" class="match-circle">S</div>
         </div>
         <button id="startMatchBtn" class="btn white" style="max-width:260px;">Empezar a Match</button>
-        <p class="muted" style="font-size:12px;">Te conecta con alguien que esté En línea y libre.</p>
+        <p class="muted" style="font-size:12px;">Te conecta con alguien compatible que esté En línea y libre.</p>
       </div>
     </section>
 
@@ -536,11 +458,11 @@
         </div>
 
         <div class="prof-tiles">
-          <div class="prof-tile">
-            <div class="muted" style="font-size:11px;">Diamantes</div>
+          <div class="prof-tile" id="goRechargeTile">
+            <div class="muted" style="font-size:11px;">Diamantes (Toca para recargar)</div>
             <div style="font-size:22px;font-weight:800;margin-top:4px;" id="profDiamonds">0</div>
           </div>
-          <div class="prof-tile gold" style="cursor:pointer;" id="goVerifyTile">
+          <div class="prof-tile gold" id="goVerifyTile">
             <div class="muted" style="font-size:11px;">Estado 18+</div>
             <div style="font-size:15px;font-weight:800;margin-top:8px;" id="profVerifyTileText">Pendiente</div>
           </div>
@@ -548,6 +470,14 @@
       </div>
 
       <div class="glass card">
+        <div class="menu-row" id="openRechargeRow">
+          <span>💎 Recargar diamantes</span>
+          <span>›</span>
+        </div>
+        <div class="menu-row" id="openWithdrawRow">
+          <span>🏦 Retirar ganancias (mín. 700 💎)</span>
+          <span>›</span>
+        </div>
         <div class="menu-row">
           <span>No molestar (salir como Ocupada)</span>
           <div id="dndSwitch" class="switch"></div>
@@ -564,18 +494,120 @@
 
       <div class="glass card">
         <strong>Editar perfil</strong>
+        <label>Género (obligatorio para filtrar)</label>
+        <select id="profGenderInput" class="input">
+          <option value="">Selecciona...</option>
+          <option value="male">Hombre (veré solo mujeres)</option>
+          <option value="female">Mujer (veré solo hombres)</option>
+        </select>
         <label>Foto de perfil (sale en tu tarjeta)</label>
         <input id="profPhotoInput" type="file" accept="image/*" class="input" style="padding:8px;" />
         <label>País</label>
-        <input id="profCountryInput" class="input" placeholder="Ej. Perú, Colombia..." />
+        <input id="profCountryInput" class="input" placeholder="Ej. Perú, Ecuador..." />
         <label>Fecha de nacimiento (para mostrar tu edad)</label>
         <input id="profDobInput" type="date" class="input" />
-        <label>Cobro por minuto en videollamada (💎/min, 0 = Gratis)</label>
-        <input id="profPriceInput" type="number" min="0" max="5000" class="input" placeholder="Ej. 30" />
+        <label>Cobro por minuto en videollamada (💎/min, recomendado 30)</label>
+        <input id="profPriceInput" type="number" min="0" max="5000" class="input" placeholder="30" />
         <label>Bio</label>
         <textarea id="profBioInput" rows="2" placeholder="Cuéntales algo breve..."></textarea>
         <button id="saveProfileBtn" class="btn primary mt-12">Guardar cambios</button>
         <button id="logoutBtn" class="btn danger mt-8">Cerrar sesión</button>
+      </div>
+    </section>
+
+    <!-- RECARGAR DIAMANTES -->
+    <section id="viewRecharge" class="hidden">
+      <div class="glass card">
+        <div class="row-between">
+          <h3>💎 Recargar diamantes</h3>
+          <button class="btn sm" id="backFromRechargeBtn">Volver</button>
+        </div>
+
+        <label>Tu moneda local</label>
+        <select id="currencySelect" class="input">
+          <option value="USD">USD — Dólares (Ecuador / Internacional)</option>
+          <option value="PEN">PEN — Soles (Perú)</option>
+          <option value="COP">COP — Pesos (Colombia)</option>
+          <option value="MXN">MXN — Pesos (México)</option>
+        </select>
+
+        <p class="muted mt-12">1. Elige un paquete (30 💎 = 1 minuto iniciado):</p>
+        <div id="packsGrid" class="packs-grid"></div>
+
+        <button id="directPayBtn" class="btn primary mt-12 hidden">Pagar ahora con 1 clic</button>
+
+        <label>2. Método de pago</label>
+        <select id="rechargeMethodSelect" class="input">
+          <option value="bank">Transferencia Bancaria (Directo al banco)</option>
+          <option value="binance">Binance Pay (Internacional / Crypto)</option>
+        </select>
+
+        <div id="payBankBox" class="copy-box">
+          <div style="font-size:12px;line-height:1.45;">
+            <div class="muted" style="font-size:10px;">Cuenta bancaria oficial ORBYA</div>
+            <div id="ownerBankText"></div>
+          </div>
+          <button id="copyBankBtn" class="btn sm primary">Copiar</button>
+        </div>
+
+        <div id="payBinanceBox" class="copy-box hidden">
+          <div>
+            <div class="muted" style="font-size:10px;">Binance Pay / UID oficial ORBYA</div>
+            <strong id="binanceIdText" style="font-size:16px;letter-spacing:1px;">1305721778</strong>
+          </div>
+          <button id="copyBinanceBtn" class="btn sm primary">Copiar</button>
+        </div>
+
+        <label>3. Número de operación / comprobante</label>
+        <input id="rechargeRefInput" class="input" placeholder="Ej. 00458291 o ID de orden Binance" />
+        <button id="submitRechargeBtn" class="btn ok mt-12">Enviar solicitud de recarga</button>
+        <p class="muted mt-8" style="font-size:11px;">El admin confirma la llegada del pago y acredita tus diamantes al instante.</p>
+      </div>
+    </section>
+
+    <!-- RETIRAR GANANCIAS -->
+    <section id="viewWithdraw" class="hidden">
+      <div class="glass card">
+        <div class="row-between">
+          <h3>🏦 Retirar ganancias</h3>
+          <button class="btn sm" id="backFromWithdrawBtn">Volver</button>
+        </div>
+        <p class="muted mt-8">Tu saldo actual: <strong id="wdBalanceText" style="color:var(--text);">0 💎</strong></p>
+        <p class="muted" style="font-size:12px;">Recibes el <strong>60%</strong> del valor (40% comisión de ORBYA). Mínimo: <strong>700 💎</strong>.</p>
+
+        <label>Moneda en la que deseas ver tu retiro</label>
+        <select id="wdCurrencySelect" class="input">
+          <option value="USD">USD — Dólares (Ecuador / Int.)</option>
+          <option value="PEN">PEN — Soles (Perú)</option>
+          <option value="COP">COP — Pesos (Colombia)</option>
+          <option value="MXN">MXN — Pesos (México)</option>
+        </select>
+
+        <label>Cantidad de diamantes a retirar</label>
+        <input id="wdAmountInput" class="input" type="number" min="700" placeholder="Ej. 700" />
+        <p class="muted mt-8" id="wdEstimateText" style="font-size:12px;">Estimado a recibir (60%): $0.00 USD</p>
+
+        <label>Método de pago</label>
+        <select id="wdMethodInput" class="input">
+          <option value="bank">Cuenta bancaria</option>
+          <option value="binance">Binance Pay / USDT</option>
+        </select>
+
+        <div id="wdBankFields">
+          <label>País y Banco</label>
+          <input id="wdBankName" class="input" placeholder="Ej. Perú - BCP / Ecuador - Pichincha" />
+          <label>Número de cuenta / CCI</label>
+          <input id="wdAccountNum" class="input" placeholder="Ej. 191-..." />
+          <label>Nombre completo del titular</label>
+          <input id="wdHolderName" class="input" placeholder="Nombre exacto de la cuenta" />
+        </div>
+
+        <div id="wdBinanceFields" class="hidden">
+          <label>Tu Binance Pay ID o correo de Binance</label>
+          <input id="wdBinanceDest" class="input" placeholder="Ej. 1234567890 o tu@correo.com" />
+        </div>
+
+        <button id="submitWithdrawBtn" class="btn primary mt-12">Solicitar retiro</button>
       </div>
     </section>
 
@@ -621,6 +653,14 @@
         </div>
       </div>
       <div class="glass card">
+        <strong>💎 Recargas pendientes</strong>
+        <div id="adminRecharges" class="mt-8"></div>
+      </div>
+      <div class="glass card">
+        <strong>🏦 Retiros pendientes</strong>
+        <div id="adminWithdrawals" class="mt-8"></div>
+      </div>
+      <div class="glass card">
         <strong>Verificaciones pendientes</strong>
         <div id="adminVerifications" class="mt-8"></div>
       </div>
@@ -648,7 +688,7 @@
       <p id="upMeta" class="muted mt-8"></p>
       <div class="row mt-8" style="justify-content:center;flex-wrap:wrap;">
         <span id="upStatusPill" class="pill">● Off</span>
-        <span id="upRatePill" class="pill pink">💎 Gratis</span>
+        <span id="upRatePill" class="pill pink">💎 30/min</span>
         <span id="upVerifyPill" class="pill ok hidden">✅ 18+</span>
         <span id="upFriendPill" class="pill ok hidden">🤝 Amigos</span>
       </div>
@@ -678,7 +718,7 @@
     </div>
   </div>
 
-  <!-- SOCIAL LIST MODAL (Siguiendo / Seguidores / Amigos) -->
+  <!-- SOCIAL LIST MODAL -->
   <div id="socialListModal" class="modal-bg hidden">
     <div class="glass modal">
       <div class="row-between">
@@ -758,9 +798,42 @@
       createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut
     } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
     import {
-      getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc,
+      getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, increment,
       collection, query, where, orderBy, limit, onSnapshot, getDocs, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    // === TUS DATOS DE BANCO Y BINANCE (RELLENA TUS DATOS REALES AQUÍ) ===
+    const BINANCE_PAY_ID = "1305721778";
+    const OWNER_BANK = {
+      bank: "BCP / Interbank (Perú)", // Cambia por tu banco
+      account: "", // Tu número de cuenta
+      cci: "", // Tu CCI (opcional)
+      holder: "Brayan Sebastian Zevallos Retamozo" // Titular
+    };
+
+    // === CONFIGURACIÓN DE PRECIOS Y REPARTO ===
+    const CREATOR_SHARE = 0.60; // 60% para la creadora / 40% comisión ORBYA
+    const DEFAULT_RATE_PER_MIN = 30; // 30 diamantes por minuto iniciado
+    const DIAMOND_BASE_USD = 1 / 140; // $1 USD (S/ 3.50) = 140 diamantes
+    const MIN_WITHDRAW_DIAMONDS = 700; // Mínimo 700 diamantes ($5.00 total -> $3.00 / S/ 10.50 para ella)
+
+    const CURRENCY_RATES = {
+      USD: { symbol: "$", rate: 1, decimals: 2 },
+      PEN: { symbol: "S/", rate: 3.50, decimals: 2 },
+      COP: { symbol: "COP $", rate: 4200, decimals: 0 },
+      MXN: { symbol: "MX$", rate: 20, decimals: 2 }
+    };
+    let activeCurrency = "USD";
+
+    // Si creas links fijos de PayPal / Mercado Pago / dLocal Go, pégalos en payUrl
+    const RECHARGE_PACKS = [
+      { id: "p140", diamonds: 140, priceUsd: 1, payUrl: "" },
+      { id: "p700", diamonds: 700, priceUsd: 5, payUrl: "" },
+      { id: "p1400", diamonds: 1400, priceUsd: 10, payUrl: "" },
+      { id: "p3500", diamonds: 3500, priceUsd: 25, payUrl: "" },
+      { id: "p7000", diamonds: 7000, priceUsd: 50, payUrl: "" },
+      { id: "p12600", diamonds: 12600, priceUsd: 90, payUrl: "" }
+    ];
 
     const firebaseConfig = {
       apiKey: "AIzaSyC_H9UVN2P_3QDg1A1XRy7DxJ4p9kKY-xI",
@@ -781,8 +854,13 @@
       const t = $("toast");
       t.textContent = msg;
       t.classList.remove("hidden");
-      setTimeout(() => t.classList.add("hidden"), 3000);
+      setTimeout(() => t.classList.add("hidden"), 3200);
     };
+
+    function formatMoney(usdAmount, currCode = activeCurrency) {
+      const c = CURRENCY_RATES[currCode] || CURRENCY_RATES.USD;
+      return `${c.symbol} ${(usdAmount * c.rate).toFixed(c.decimals)}`;
+    }
 
     const GIFTS = [
       { emoji: "🌹", name: "Rosa", price: 10 },
@@ -815,8 +893,9 @@
     let isRegisterMode = false;
     let allUsers = [];
     let allMedia = [];
-    let allFollows = []; // { id, followerId, targetId }
+    let allFollows = [];
     let currentFilter = "all";
+    let selectedPack = RECHARGE_PACKS[0];
     let activeConvId = "global";
     let activePeer = null;
     let unsubMsgs = null;
@@ -825,7 +904,10 @@
     let unsubIncoming = null;
     let unsubCallDoc = null;
     let unsubIce = null;
+    let unsubMe = null;
     let presenceTimer = null;
+    let billingTimer = null;
+    let billingStarted = false;
     let pendingReportMediaId = null;
     let camStream = null;
     let selfieFrontData = "";
@@ -841,9 +923,7 @@
     function isOnline(u) {
       return u && typeof u.lastSeenMs === "number" && (Date.now() - u.lastSeenMs) < ONLINE_WINDOW_MS;
     }
-    function isBusy(u) {
-      return Boolean(u && (u.inCall || u.dnd));
-    }
+    function isBusy(u) { return Boolean(u && (u.inCall || u.dnd)); }
     function calcAge(dobStr) {
       if (!dobStr) return null;
       const dob = new Date(dobStr);
@@ -854,21 +934,23 @@
       if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
       return age >= 0 ? age : null;
     }
+    function matchesGender(targetUser) {
+      if (!userData?.gender) return true;
+      if (userData.gender === "male") return targetUser.gender === "female";
+      if (userData.gender === "female") return targetUser.gender === "male";
+      return true;
+    }
     function isFollowing(fromUid, toUid) {
       return allFollows.some((f) => f.followerId === fromUid && f.targetId === toUid);
     }
-    function getFollowingIds(uid) {
-      return allFollows.filter((f) => f.followerId === uid).map((f) => f.targetId);
-    }
-    function getFollowerIds(uid) {
-      return allFollows.filter((f) => f.targetId === uid).map((f) => f.followerId);
-    }
+    function getFollowingIds(uid) { return allFollows.filter((f) => f.followerId === uid).map((f) => f.targetId); }
+    function getFollowerIds(uid) { return allFollows.filter((f) => f.targetId === uid).map((f) => f.followerId); }
     function getFriendIds(uid) {
       const fSet = new Set(getFollowingIds(uid));
       return getFollowerIds(uid).filter((id) => fSet.has(id));
     }
     function rateLabel(u) {
-      const p = Number(u?.pricePerMin || 0);
+      const p = Number(u?.pricePerMin ?? DEFAULT_RATE_PER_MIN);
       return p > 0 ? `💎 ${p}/min` : "💎 Gratis";
     }
     function escapeHtml(str) {
@@ -877,27 +959,203 @@
       })[c]);
     }
 
+    // Automatic per-minute billing (bills full minute at second 1, then every 60s)
+    function stopBilling() {
+      if (billingTimer) {
+        clearInterval(billingTimer);
+        billingTimer = null;
+      }
+      billingStarted = false;
+    }
+
+    async function chargeOneMinute(peerUid, rate) {
+      if (!rate || rate <= 0) return true;
+      const myRef = doc(db, "users", currentUser.uid);
+      const snap = await getDoc(myRef);
+      const bal = Number(snap.data()?.diamonds || 0);
+      if (bal < rate) {
+        showToast("Saldo insuficiente. Recarga para continuar la videollamada.");
+        endCall(true);
+        return false;
+      }
+      await updateDoc(myRef, { diamonds: increment(-rate) });
+      await updateDoc(doc(db, "users", peerUid), { diamonds: increment(rate) });
+      showToast(`Minuto iniciado: -${rate} 💎`);
+      return true;
+    }
+
+    async function startBilling(peerUid, rate) {
+      if (billingStarted) return;
+      billingStarted = true;
+      if (!rate || rate <= 0) return;
+      const ok = await chargeOneMinute(peerUid, rate);
+      if (!ok) return;
+      billingTimer = setInterval(() => {
+        chargeOneMinute(peerUid, rate);
+      }, 60000);
+    }
+
     // Navigation
+    const ALL_VIEWS = ["viewPopular", "viewFeed", "viewMatch", "viewChat", "viewProfile", "viewRecharge", "viewWithdraw", "viewVerify", "viewAdmin"];
     function showView(viewId, activeNavId = null) {
-      ["viewPopular", "viewFeed", "viewMatch", "viewChat", "viewProfile", "viewVerify", "viewAdmin"].forEach((id) => {
-        $(id).classList.toggle("hidden", id !== viewId);
-      });
+      ALL_VIEWS.forEach((id) => $(id).classList.toggle("hidden", id !== viewId));
       if (activeNavId) {
-        document.querySelectorAll(".nav-btn").forEach((b) => {
-          b.classList.toggle("active", b.dataset.tab === activeNavId);
-        });
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === activeNavId));
+      }
+      if (viewId === "viewWithdraw") {
+        $("wdBalanceText").textContent = `${userData?.diamonds || 0} 💎`;
+        updateWdEstimate();
       }
       if (viewId === "viewAdmin" && userData?.role === "admin") loadAdmin();
     }
 
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.onclick = () => showView(btn.dataset.tab, btn.dataset.tab);
-    });
+    document.querySelectorAll(".nav-btn").forEach((btn) => { btn.onclick = () => showView(btn.dataset.tab, btn.dataset.tab); });
+    $("diamondBadge").onclick = () => showView("viewRecharge", "viewProfile");
+    $("goRechargeTile").onclick = () => showView("viewRecharge", "viewProfile");
+    $("openRechargeRow").onclick = () => showView("viewRecharge", "viewProfile");
+    $("backFromRechargeBtn").onclick = () => showView("viewProfile", "viewProfile");
+    $("openWithdrawRow").onclick = () => showView("viewWithdraw", "viewProfile");
+    $("backFromWithdrawBtn").onclick = () => showView("viewProfile", "viewProfile");
     $("openVerifyRow").onclick = () => showView("viewVerify", "viewProfile");
     $("goVerifyTile").onclick = () => showView("viewVerify", "viewProfile");
     $("backFromVerifyBtn").onclick = () => showView("viewProfile", "viewProfile");
     $("openAdminRow").onclick = () => showView("viewAdmin", "viewProfile");
     $("backFromAdminBtn").onclick = () => showView("viewProfile", "viewProfile");
+
+    // Recharge UI
+    $("binanceIdText").textContent = BINANCE_PAY_ID;
+    const bankLines = [
+      `<strong>${escapeHtml(OWNER_BANK.bank)}</strong>`,
+      OWNER_BANK.account ? `Cuenta: <code>${escapeHtml(OWNER_BANK.account)}</code>` : `Cuenta: <em>(Configura OWNER_BANK.account en index.html)</em>`,
+      OWNER_BANK.cci ? `CCI: <code>${escapeHtml(OWNER_BANK.cci)}</code>` : "",
+      `Titular: ${escapeHtml(OWNER_BANK.holder)}`
+    ].filter(Boolean).join("<br>");
+    $("ownerBankText").innerHTML = bankLines;
+
+    $("copyBankBtn").onclick = async () => {
+      const txt = [OWNER_BANK.bank, OWNER_BANK.account && `Cuenta: ${OWNER_BANK.account}`, OWNER_BANK.cci && `CCI: ${OWNER_BANK.cci}`, `Titular: ${OWNER_BANK.holder}`].filter(Boolean).join(" | ");
+      try { await navigator.clipboard.writeText(txt); showToast("Datos bancarios copiados."); }
+      catch { showToast("Copia los datos manualmente."); }
+    };
+    $("copyBinanceBtn").onclick = async () => {
+      try { await navigator.clipboard.writeText(BINANCE_PAY_ID); showToast("ID de Binance copiado: " + BINANCE_PAY_ID); }
+      catch { showToast("Copia manualmente: " + BINANCE_PAY_ID); }
+    };
+
+    $("currencySelect").onchange = () => {
+      activeCurrency = $("currencySelect").value;
+      renderPacks();
+    };
+    $("rechargeMethodSelect").onchange = () => {
+      const isBank = $("rechargeMethodSelect").value === "bank";
+      $("payBankBox").classList.toggle("hidden", !isBank);
+      $("payBinanceBox").classList.toggle("hidden", isBank);
+    };
+
+    function renderPacks() {
+      const grid = $("packsGrid");
+      grid.innerHTML = "";
+      RECHARGE_PACKS.forEach((p) => {
+        const mins = Math.floor(p.diamonds / DEFAULT_RATE_PER_MIN);
+        const el = document.createElement("div");
+        el.className = "pack-card" + (selectedPack.id === p.id ? " active" : "");
+        el.innerHTML = `
+          <div style="font-size:18px;font-weight:800;">💎 ${p.diamonds.toLocaleString()}</div>
+          <div style="font-size:13px;font-weight:700;margin-top:4px;">${formatMoney(p.priceUsd)}</div>
+          <div class="muted" style="font-size:10px;margin-top:2px;">~${mins} min (30 💎/min)</div>
+        `;
+        el.onclick = () => { selectedPack = p; renderPacks(); };
+        grid.appendChild(el);
+      });
+      const payBtn = $("directPayBtn");
+      if (selectedPack.payUrl) {
+        payBtn.classList.remove("hidden");
+        payBtn.textContent = `Pagar ${formatMoney(selectedPack.priceUsd)} ahora`;
+        payBtn.onclick = () => window.open(selectedPack.payUrl, "_blank");
+      } else {
+        payBtn.classList.add("hidden");
+      }
+    }
+    renderPacks();
+
+    $("submitRechargeBtn").onclick = async () => {
+      const ref = $("rechargeRefInput").value.trim();
+      const method = $("rechargeMethodSelect").value;
+      if (!ref) return showToast("Ingresa el número de operación o comprobante.");
+      try {
+        await addDoc(collection(db, "recharges"), {
+          uid: currentUser.uid,
+          userName: userData.name || "Usuario",
+          packId: selectedPack.id,
+          diamonds: selectedPack.diamonds,
+          priceUsd: selectedPack.priceUsd,
+          currency: activeCurrency,
+          method,
+          paymentRef: ref,
+          status: "pending",
+          createdAt: serverTimestamp()
+        });
+        $("rechargeRefInput").value = "";
+        showToast("Solicitud enviada. El admin verificará y acreditará tus 💎.");
+        showView("viewProfile", "viewProfile");
+      } catch (err) { showToast("Error: " + err.message); }
+    };
+
+    // Withdraw UI
+    function updateWdEstimate() {
+      const amt = Math.max(0, Number($("wdAmountInput").value || 0));
+      const curr = $("wdCurrencySelect").value;
+      const netUsd = amt * DIAMOND_BASE_USD * CREATOR_SHARE;
+      $("wdEstimateText").textContent = `Estimado a recibir (60%): ${formatMoney(netUsd, curr)} (${curr})`;
+    }
+    $("wdAmountInput").oninput = updateWdEstimate;
+    $("wdCurrencySelect").onchange = updateWdEstimate;
+    $("wdMethodInput").onchange = () => {
+      const isBank = $("wdMethodInput").value === "bank";
+      $("wdBankFields").classList.toggle("hidden", !isBank);
+      $("wdBinanceFields").classList.toggle("hidden", isBank);
+    };
+
+    $("submitWithdrawBtn").onclick = async () => {
+      const amount = Math.floor(Number($("wdAmountInput").value || 0));
+      const method = $("wdMethodInput").value;
+      const curr = $("wdCurrencySelect").value;
+      if (amount < MIN_WITHDRAW_DIAMONDS) return showToast(`Mínimo ${MIN_WITHDRAW_DIAMONDS} 💎.`);
+      if (amount > (userData.diamonds || 0)) return showToast("No tienes suficientes diamantes.");
+
+      let payoutDetails = "";
+      if (method === "bank") {
+        const b = $("wdBankName").value.trim();
+        const a = $("wdAccountNum").value.trim();
+        const h = $("wdHolderName").value.trim();
+        if (!b || !a || !h) return showToast("Completa todos los datos bancarios.");
+        payoutDetails = `Banco: ${b} | Cuenta: ${a} | Titular: ${h}`;
+      } else {
+        const dest = $("wdBinanceDest").value.trim();
+        if (!dest) return showToast("Ingresa tu Binance Pay ID o correo.");
+        payoutDetails = `Binance: ${dest}`;
+      }
+
+      const usdNet = Number((amount * DIAMOND_BASE_USD * CREATOR_SHARE).toFixed(2));
+      try {
+        await addDoc(collection(db, "withdrawals"), {
+          uid: currentUser.uid,
+          userName: userData.name || "Usuario",
+          diamonds: amount,
+          usdNet,
+          currency: curr,
+          payoutEstimate: formatMoney(usdNet, curr),
+          method,
+          payoutDetails,
+          status: "pending",
+          createdAt: serverTimestamp()
+        });
+        await updateDoc(doc(db, "users", currentUser.uid), { diamonds: increment(-amount) });
+        $("wdAmountInput").value = "";
+        showToast("Solicitud de retiro enviada.");
+        showView("viewProfile", "viewProfile");
+      } catch (err) { showToast("Error: " + err.message); }
+    };
 
     // Auth Tabs
     $("tabLogin").onclick = () => {
@@ -930,11 +1188,12 @@
           uid: user.uid,
           name: extra.name || user.displayName || user.email.split("@")[0],
           email: user.email,
+          gender: extra.gender || "",
           country: extra.country || "",
           dob: extra.dob || "",
           bio: "",
           photoURL: "",
-          pricePerMin: 0,
+          pricePerMin: DEFAULT_RATE_PER_MIN,
           role: "user",
           diamonds: 0,
           ageVerified: false,
@@ -961,12 +1220,14 @@
       try {
         if (isRegisterMode) {
           const name = $("regName").value.trim();
+          const gender = $("regGender").value;
           const country = $("regCountry").value.trim();
           const dob = $("regDob").value;
+          if (!gender) return showToast("Selecciona tu género (Hombre o Mujer).");
           if (!isAdult(dob)) return showToast("Solo mayores de 18 años.");
           if (!$("auth18Check").checked) return showToast("Confirma que eres 18+.");
           const cred = await createUserWithEmailAndPassword(auth, email, pass);
-          await ensureUserDoc(cred.user, { name, country, dob });
+          await ensureUserDoc(cred.user, { name, gender, country, dob });
           showToast("¡Cuenta creada!");
         } else {
           await signInWithEmailAndPassword(auth, email, pass);
@@ -998,6 +1259,8 @@
       $("profName").textContent = userData.name || "Usuario";
       const age = calcAge(userData.dob);
       const parts = [];
+      if (userData.gender === "male") parts.push("Hombre");
+      if (userData.gender === "female") parts.push("Mujer");
       if (userData.country) parts.push(`🌍 ${userData.country}`);
       if (age !== null) parts.push(`${age} años`);
       parts.push(rateLabel(userData));
@@ -1005,11 +1268,13 @@
       $("profUid").textContent = currentUser.uid;
       $("profDiamonds").textContent = userData.diamonds || 0;
       $("diamondBadge").textContent = `💎 ${userData.diamonds || 0}`;
+      $("profGenderInput").value = userData.gender || "";
       $("profCountryInput").value = userData.country || "";
       $("profDobInput").value = userData.dob || "";
-      $("profPriceInput").value = Number(userData.pricePerMin || 0);
+      $("profPriceInput").value = Number(userData.pricePerMin ?? DEFAULT_RATE_PER_MIN);
       $("profBioInput").value = userData.bio || "";
       $("dndSwitch").classList.toggle("on", Boolean(userData.dnd));
+      $("genderBanner").classList.toggle("hidden", Boolean(userData.gender));
 
       const vs = userData.verificationStatus || "unsubmitted";
       $("verifyStatusText").textContent = vs;
@@ -1047,6 +1312,8 @@
         if (unsubUsers) unsubUsers();
         if (unsubFollows) unsubFollows();
         if (unsubIncoming) unsubIncoming();
+        if (unsubMe) unsubMe();
+        stopBilling();
         $("authScreen").classList.remove("hidden");
         $("mainApp").classList.add("hidden");
         return;
@@ -1059,6 +1326,16 @@
       $("authScreen").classList.add("hidden");
       $("mainApp").classList.remove("hidden");
       renderOwnProfile();
+
+      if (unsubMe) unsubMe();
+      unsubMe = onSnapshot(doc(db, "users", user.uid), (snap) => {
+        if (snap.exists()) {
+          userData = snap.data();
+          renderOwnProfile();
+          renderPopularGrid();
+        }
+      });
+
       sendHeartbeat();
       if (presenceTimer) clearInterval(presenceTimer);
       presenceTimer = setInterval(sendHeartbeat, 25000);
@@ -1070,23 +1347,22 @@
     });
 
     $("saveProfileBtn").onclick = async () => {
+      const gender = $("profGenderInput").value;
       const country = $("profCountryInput").value.trim().slice(0, 32);
       const dob = $("profDobInput").value;
       const pricePerMin = Math.max(0, Math.min(5000, Number($("profPriceInput").value || 0)));
       const bio = $("profBioInput").value.trim().slice(0, 140);
       const file = $("profPhotoInput").files[0];
       try {
-        const update = { country, dob, pricePerMin, bio };
+        const update = { gender, country, dob, pricePerMin, bio };
         if (file) update.photoURL = await fileToCompressedDataUrl(file, false, 360);
         await updateDoc(doc(db, "users", currentUser.uid), update);
-        userData = { ...userData, ...update };
-        renderOwnProfile();
         $("profPhotoInput").value = "";
         showToast("Perfil actualizado.");
       } catch (err) { showToast("Error: " + err.message); }
     };
 
-    // Follows listener & toggle
+    // Follows
     function listenFollows() {
       if (unsubFollows) unsubFollows();
       unsubFollows = onSnapshot(collection(db, "follows"), (snap) => {
@@ -1094,9 +1370,7 @@
         snap.forEach((d) => allFollows.push({ id: d.id, ...d.data() }));
         updateMySocialStats();
         renderPopularGrid();
-        if (selectedUser && !$("userProfileModal").classList.contains("hidden")) {
-          updateSelectedUserSocialUI();
-        }
+        if (selectedUser && !$("userProfileModal").classList.contains("hidden")) updateSelectedUserSocialUI();
       });
     }
 
@@ -1108,19 +1382,12 @@
           await deleteDoc(doc(db, "follows", docId));
           showToast("Dejaste de seguir.");
         } else {
-          await setDoc(doc(db, "follows", docId), {
-            followerId: currentUser.uid,
-            targetId: targetUid,
-            createdAt: serverTimestamp()
-          });
+          await setDoc(doc(db, "follows", docId), { followerId: currentUser.uid, targetId: targetUid, createdAt: serverTimestamp() });
           showToast("Ahora sigues a este usuario.");
         }
-      } catch (err) {
-        showToast("No se pudo actualizar: " + err.message);
-      }
+      } catch (err) { showToast("No se pudo actualizar: " + err.message); }
     }
 
-    // Social list modal (Siguiendo / Seguidores / Amigos)
     function openSocialList(title, uids) {
       $("socialListTitle").textContent = title;
       const body = $("socialListBody");
@@ -1133,17 +1400,8 @@
           if (!u) return;
           const row = document.createElement("div");
           row.className = "conv-item";
-          row.innerHTML = `
-            <div class="row">
-              <strong>${escapeHtml(u.name || "Usuario")}</strong>
-              <span class="muted" style="font-size:11px;">${escapeHtml(u.country || "")}</span>
-            </div>
-            <span class="muted">Ver ›</span>
-          `;
-          row.onclick = () => {
-            $("socialListModal").classList.add("hidden");
-            openUserProfileModal(u);
-          };
+          row.innerHTML = `<div class="row"><strong>${escapeHtml(u.name || "Usuario")}</strong><span class="muted" style="font-size:11px;">${escapeHtml(u.country || "")}</span></div><span class="muted">Ver ›</span>`;
+          row.onclick = () => { $("socialListModal").classList.add("hidden"); openUserProfileModal(u); };
           body.appendChild(row);
         });
       }
@@ -1179,14 +1437,15 @@
         });
         renderPopularGrid();
         renderQuickConvList();
-        $("matchOnlineCount").textContent = allUsers.filter((u) => isOnline(u) && !isBusy(u)).length;
       });
     }
 
     function renderPopularGrid() {
       const grid = $("popularGrid");
       grid.innerHTML = "";
-      let list = [...allUsers];
+      let list = allUsers.filter(matchesGender);
+      $("matchOnlineCount").textContent = list.filter((u) => isOnline(u) && !isBusy(u)).length;
+
       if (currentFilter === "online") list = list.filter((u) => isOnline(u) && !isBusy(u));
       if (currentFilter === "friends") {
         const friendIds = new Set(getFriendIds(currentUser?.uid));
@@ -1195,7 +1454,7 @@
       if (currentFilter === "verified") list = list.filter((u) => u.ageVerified);
 
       if (!list.length) {
-        grid.innerHTML = `<div class="glass card muted" style="grid-column:1/-1;text-align:center;">Aún no hay usuarios aquí.</div>`;
+        grid.innerHTML = `<div class="glass card muted" style="grid-column:1/-1;text-align:center;">Aún no hay perfiles compatibles aquí.</div>`;
         return;
       }
 
@@ -1204,13 +1463,8 @@
         const online = isOnline(u);
         const statusClass = busy ? "busy" : online ? "online" : "";
         const statusText = busy ? "Ocupada" : online ? "En línea" : "Off";
-        const tagHtml = u.ageVerified
-          ? `<span class="p-tag hot">Popular</span>`
-          : `<span class="p-tag">Nuevo</span>`;
-        const media = u.photoURL
-          ? `<img src="${u.photoURL}" alt="" />`
-          : `<div class="p-initial">${escapeHtml((u.name || "U")[0])}</div>`;
-
+        const tagHtml = u.ageVerified ? `<span class="p-tag hot">Popular</span>` : `<span class="p-tag">Nuevo</span>`;
+        const media = u.photoURL ? `<img src="${u.photoURL}" alt="" />` : `<div class="p-initial">${escapeHtml((u.name || "U")[0])}</div>`;
         const fabClass = busy ? "chat" : "call";
         const fabIcon = busy ? "💬" : "📹";
         const age = calcAge(u.dob);
@@ -1248,20 +1502,12 @@
     function renderQuickConvList() {
       const wrap = $("convQuickList");
       wrap.innerHTML = "";
-      allUsers.slice(0, 8).forEach((u) => {
+      allUsers.filter(matchesGender).slice(0, 8).forEach((u) => {
         const busy = isBusy(u);
         const online = isOnline(u);
         const row = document.createElement("div");
         row.className = "conv-item";
-        row.innerHTML = `
-          <div class="row">
-            <span class="pill ${busy ? "warn" : online ? "ok" : ""}" style="padding:3px 7px;font-size:10px;">
-              ${busy ? "Ocupada" : online ? "En línea" : "Off"}
-            </span>
-            <strong>${escapeHtml(u.name || "Usuario")}</strong>
-          </div>
-          <span class="muted">Abrir ›</span>
-        `;
+        row.innerHTML = `<div class="row"><span class="pill ${busy ? "warn" : online ? "ok" : ""}" style="padding:3px 7px;font-size:10px;">${busy ? "Ocupada" : online ? "En línea" : "Off"}</span><strong>${escapeHtml(u.name || "Usuario")}</strong></div><span class="muted">Abrir ›</span>`;
         row.onclick = () => {
           const convId = [currentUser.uid, u.id].sort().join("_");
           openConversation(convId, u, u.name || "Usuario");
@@ -1271,8 +1517,8 @@
     }
 
     $("startMatchBtn").onclick = () => {
-      const pool = allUsers.filter((u) => isOnline(u) && !isBusy(u));
-      if (!pool.length) return showToast("No hay nadie libre ahora. ¡Entra a la sala Global!");
+      const pool = allUsers.filter((u) => matchesGender(u) && isOnline(u) && !isBusy(u));
+      if (!pool.length) return showToast("No hay nadie compatible libre ahora.");
       openUserProfileModal(pool[Math.floor(Math.random() * pool.length)]);
     };
 
@@ -1280,39 +1526,31 @@
       if (!selectedUser) return;
       const iFollow = isFollowing(currentUser.uid, selectedUser.id);
       const followsMe = isFollowing(selectedUser.id, currentUser.uid);
-      const mutual = iFollow && followsMe;
-
       $("upFollowersCount").textContent = getFollowerIds(selectedUser.id).length;
       $("upFollowingCount").textContent = getFollowingIds(selectedUser.id).length;
-      $("upFriendPill").classList.toggle("hidden", !mutual);
+      $("upFriendPill").classList.toggle("hidden", !(iFollow && followsMe));
       $("upFollowBtn").textContent = iFollow ? "✓ Siguiendo" : "+ Seguir";
       $("upFollowBtn").className = iFollow ? "btn ok" : "btn";
     }
 
-    // Public profile modal (with age, country, rate/min, follow, and photos)
     function openUserProfileModal(u) {
       selectedUser = u;
       const busy = isBusy(u);
       const online = isOnline(u);
-      const av = $("upAvatar");
-      av.innerHTML = u.photoURL ? `<img src="${u.photoURL}" />` : escapeHtml((u.name || "U")[0].toUpperCase());
+      $("upAvatar").innerHTML = u.photoURL ? `<img src="${u.photoURL}" />` : escapeHtml((u.name || "U")[0].toUpperCase());
       $("upName").textContent = u.name || "Usuario";
-
       const metaParts = [];
       if (u.country) metaParts.push(`🌍 ${u.country}`);
       const age = calcAge(u.dob);
       if (age !== null) metaParts.push(`${age} años`);
       $("upMeta").textContent = metaParts.join(" · ") || "Sin país ni edad";
-
       $("upStatusPill").textContent = busy ? "● Ocupada" : online ? "● En línea" : "● Off";
       $("upStatusPill").className = "pill " + (busy ? "warn" : online ? "ok" : "");
       $("upRatePill").textContent = rateLabel(u);
       $("upVerifyPill").classList.toggle("hidden", !u.ageVerified);
       $("upBio").textContent = u.bio || "Sin bio todavía.";
-
       updateSelectedUserSocialUI();
 
-      // Render user's photos (Momentos)
       const pGrid = $("upPhotosGrid");
       pGrid.innerHTML = "";
       const userPhotos = allMedia.filter((m) => m.ownerId === u.id && m.imageUrl);
@@ -1326,7 +1564,6 @@
           pGrid.appendChild(cell);
         });
       }
-
       $("userProfileModal").classList.remove("hidden");
     }
 
@@ -1345,7 +1582,6 @@
       startVideoCall(selectedUser);
     };
 
-    // Compress image helper
     function fileToCompressedDataUrl(file, blur = false, maxW = 640) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -1385,20 +1621,11 @@
           }
         }
         const ref = await addDoc(collection(db, "media"), {
-          ownerId: currentUser.uid,
-          ownerName: userData.name || "Usuario",
-          text,
-          imageUrl: publicImg,
-          lockPrice,
-          isLocked: lockPrice > 0 && Boolean(file),
-          createdAt: serverTimestamp()
+          ownerId: currentUser.uid, ownerName: userData.name || "Usuario",
+          text, imageUrl: publicImg, lockPrice, isLocked: lockPrice > 0 && Boolean(file), createdAt: serverTimestamp()
         });
         if (privateImg) {
-          await setDoc(doc(db, "media_private", ref.id), {
-            ownerId: currentUser.uid,
-            originalImage: privateImg,
-            createdAt: serverTimestamp()
-          });
+          await setDoc(doc(db, "media_private", ref.id), { ownerId: currentUser.uid, originalImage: privateImg, createdAt: serverTimestamp() });
         }
         $("postText").value = "";
         $("postFile").value = "";
@@ -1428,17 +1655,10 @@
               : `<img class="media-img" src="${m.imageUrl}" />`;
           }
           card.innerHTML = `
-            <div class="row-between">
-              <strong>${escapeHtml(m.ownerName || "Usuario")}</strong>
-              <button class="btn sm danger" data-report="${docSnap.id}">Reportar</button>
-            </div>
-            ${m.text ? `<p class="mt-8">${escapeHtml(m.text)}</p>` : ""}
-            ${mediaHtml}
+            <div class="row-between"><strong>${escapeHtml(m.ownerName || "Usuario")}</strong><button class="btn sm danger" data-report="${docSnap.id}">Reportar</button></div>
+            ${m.text ? `<p class="mt-8">${escapeHtml(m.text)}</p>` : ""}${mediaHtml}
           `;
-          card.querySelector("[data-report]").onclick = () => {
-            pendingReportMediaId = docSnap.id;
-            $("reportModal").classList.remove("hidden");
-          };
+          card.querySelector("[data-report]").onclick = () => { pendingReportMediaId = docSnap.id; $("reportModal").classList.remove("hidden"); };
           list.appendChild(card);
         });
       });
@@ -1450,12 +1670,8 @@
       if (!pendingReportMediaId) return;
       try {
         await addDoc(collection(db, "reports"), {
-          mediaId: pendingReportMediaId,
-          reporterId: currentUser.uid,
-          reason: $("reportReason").value,
-          note: $("reportNote").value.trim(),
-          status: "open",
-          createdAt: serverTimestamp()
+          mediaId: pendingReportMediaId, reporterId: currentUser.uid,
+          reason: $("reportReason").value, note: $("reportNote").value.trim(), status: "open", createdAt: serverTimestamp()
         });
         $("reportModal").classList.add("hidden");
         $("reportNote").value = "";
@@ -1466,19 +1682,14 @@
     // Chat & Gifts
     PRESET_GREETINGS.forEach((txt) => {
       const b = document.createElement("button");
-      b.className = "chip";
-      b.textContent = txt;
-      b.onclick = () => sendMessage(txt);
+      b.className = "chip"; b.textContent = txt; b.onclick = () => sendMessage(txt);
       $("presetChips").appendChild(b);
     });
     GIFTS.forEach((g) => {
       const el = document.createElement("div");
       el.className = "gift-item";
       el.innerHTML = `<span class="emoji">${g.emoji}</span><div>${g.name}</div><div class="muted">💎 ${g.price}</div>`;
-      el.onclick = () => {
-        sendMessage(`${g.emoji} Envió el regalo: ${g.name} (${g.price} diamantes)`);
-        $("giftsModal").classList.add("hidden");
-      };
+      el.onclick = () => { sendMessage(`${g.emoji} Envió el regalo: ${g.name} (${g.price} diamantes)`); $("giftsModal").classList.add("hidden"); };
       $("giftsGrid").appendChild(el);
     });
     $("openGiftsBtn").onclick = () => $("giftsModal").classList.remove("hidden");
@@ -1487,39 +1698,28 @@
     $("callPeerBtn").onclick = () => { if (activePeer) startVideoCall(activePeer); };
 
     async function openConversation(convId, peerObj = null, title = "Global") {
-      activeConvId = convId;
-      activePeer = peerObj;
+      activeConvId = convId; activePeer = peerObj;
       $("chatHeader").innerHTML = `Sala activa: <strong>${escapeHtml(title)}</strong>`;
       $("callPeerBtn").classList.toggle("hidden", !peerObj);
       if (unsubMsgs) unsubMsgs();
       if (convId !== "global" && peerObj) {
         const ref = doc(db, "conversations", convId);
-        if (!(await getDoc(ref)).exists()) {
-          await setDoc(ref, { participants: [currentUser.uid, peerObj.id], updatedAt: serverTimestamp() });
-        }
+        if (!(await getDoc(ref)).exists()) await setDoc(ref, { participants: [currentUser.uid, peerObj.id], updatedAt: serverTimestamp() });
       }
       const q = query(collection(db, "conversations", convId, "messages"), orderBy("createdAt", "asc"), limit(60));
       unsubMsgs = onSnapshot(q, (snap) => {
         const box = $("msgList");
         box.innerHTML = "";
-        if (snap.empty) {
-          box.innerHTML = `<div class="muted">No hay mensajes aún en ${escapeHtml(title)}.</div>`;
-          return;
-        }
+        if (snap.empty) { box.innerHTML = `<div class="muted">No hay mensajes aún en ${escapeHtml(title)}.</div>`; return; }
         snap.forEach((d) => {
           const m = d.data();
           const isMe = m.senderId === currentUser.uid;
           const div = document.createElement("div");
           div.className = "msg" + (isMe ? " me" : "");
           if (!isMe && convId === "global" && m.senderName) {
-            const s = document.createElement("span");
-            s.className = "sender";
-            s.textContent = m.senderName;
-            div.appendChild(s);
+            const s = document.createElement("span"); s.className = "sender"; s.textContent = m.senderName; div.appendChild(s);
           }
-          const txt = document.createElement("span");
-          txt.textContent = m.text;
-          div.appendChild(txt);
+          const txt = document.createElement("span"); txt.textContent = m.text; div.appendChild(txt);
           box.appendChild(div);
         });
         box.scrollTop = box.scrollHeight;
@@ -1531,10 +1731,7 @@
       if (!clean) return;
       try {
         await addDoc(collection(db, "conversations", activeConvId, "messages"), {
-          senderId: currentUser.uid,
-          senderName: userData.name || "Usuario",
-          text: clean,
-          createdAt: serverTimestamp()
+          senderId: currentUser.uid, senderName: userData.name || "Usuario", text: clean, createdAt: serverTimestamp()
         });
         $("msgInput").value = "";
       } catch (err) { showToast("No se pudo enviar: " + err.message); }
@@ -1542,38 +1739,35 @@
     $("sendMsgBtn").onclick = () => sendMessage();
     $("msgInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); sendMessage(); } });
 
-    // WebRTC Calls
+    // WebRTC Calls with automatic per-minute billing
     async function setupMedia() {
       localStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: true });
       $("localVideo").srcObject = localStream;
       micEnabled = true; camEnabled = true;
-      $("toggleMicBtn").classList.remove("off");
-      $("toggleCamBtn").classList.remove("off");
+      $("toggleMicBtn").classList.remove("off"); $("toggleCamBtn").classList.remove("off");
     }
     function createPC() {
       pc = new RTCPeerConnection(RTC_CONFIG);
       const remote = new MediaStream();
       $("remoteVideo").srcObject = remote;
       localStream.getTracks().forEach((t) => pc.addTrack(t, localStream));
-      pc.ontrack = (e) => {
-        e.streams[0].getTracks().forEach((t) => remote.addTrack(t));
-        $("callStatus").textContent = "Conectado";
-      };
-      pc.onconnectionstatechange = () => {
-        if (["disconnected", "failed", "closed"].includes(pc.connectionState)) endCall(false);
-      };
+      pc.ontrack = (e) => { e.streams[0].getTracks().forEach((t) => remote.addTrack(t)); $("callStatus").textContent = "Conectado"; };
+      pc.onconnectionstatechange = () => { if (["disconnected", "failed", "closed"].includes(pc.connectionState)) endCall(false); };
     }
     async function startVideoCall(peer) {
+      const rate = Number(peer.pricePerMin ?? DEFAULT_RATE_PER_MIN);
+      if (rate > 0 && Number(userData?.diamonds || 0) < rate) {
+        showToast(`Necesitas al menos ${rate} 💎 para iniciar esta llamada.`);
+        return showView("viewRecharge", "viewProfile");
+      }
       try {
-        await setupMedia();
-        createPC();
+        await setupMedia(); createPC();
         await updateDoc(doc(db, "users", currentUser.uid), { inCall: true }).catch(() => {});
         const callRef = doc(collection(db, "calls"));
         activeCallId = callRef.id;
         $("callPeerName").textContent = peer.name || "Usuario";
         $("callStatus").textContent = "Llamando...";
         $("callOverlay").classList.remove("hidden");
-
         const offerC = collection(callRef, "offerCandidates");
         const answerC = collection(callRef, "answerCandidates");
         pc.onicecandidate = (e) => { if (e.candidate) addDoc(offerC, e.candidate.toJSON()).catch(() => {}); };
@@ -1582,6 +1776,7 @@
         await setDoc(callRef, {
           callerId: currentUser.uid, callerName: userData.name || "Usuario",
           calleeId: peer.id, calleeName: peer.name || "Usuario",
+          ratePerMin: rate,
           offer: { type: offer.type, sdp: offer.sdp }, status: "ringing", createdAt: serverTimestamp()
         });
         unsubCallDoc = onSnapshot(callRef, (snap) => {
@@ -1592,15 +1787,13 @@
           }
           if (!pc.currentRemoteDescription && d.answer) {
             pc.setRemoteDescription(new RTCSessionDescription(d.answer)).catch(() => {});
+            startBilling(peer.id, rate);
           }
         });
         unsubIce = onSnapshot(answerC, (snap) => {
           snap.docChanges().forEach((c) => { if (c.type === "added") pc.addIceCandidate(new RTCIceCandidate(c.doc.data())).catch(() => {}); });
         });
-      } catch (err) {
-        showToast("Error al llamar: " + err.message);
-        endCall(false);
-      }
+      } catch (err) { showToast("Error al llamar: " + err.message); endCall(false); }
     }
     function listenIncomingCalls() {
       if (unsubIncoming) unsubIncoming();
@@ -1616,16 +1809,14 @@
     }
     $("rejectCallBtn").onclick = async () => {
       if (incomingCall) await updateDoc(doc(db, "calls", incomingCall.id), { status: "rejected" }).catch(() => {});
-      incomingCall = null;
-      $("incomingCallModal").classList.add("hidden");
+      incomingCall = null; $("incomingCallModal").classList.add("hidden");
     };
     $("acceptCallBtn").onclick = async () => {
       if (!incomingCall) return;
       const callData = incomingCall;
       $("incomingCallModal").classList.add("hidden");
       try {
-        await setupMedia();
-        createPC();
+        await setupMedia(); createPC();
         await updateDoc(doc(db, "users", currentUser.uid), { inCall: true }).catch(() => {});
         activeCallId = callData.id;
         $("callPeerName").textContent = callData.callerName || "Usuario";
@@ -1650,26 +1841,24 @@
     };
     $("toggleMicBtn").onclick = () => {
       if (!localStream) return;
-      micEnabled = !micEnabled;
-      localStream.getAudioTracks().forEach((t) => (t.enabled = micEnabled));
+      micEnabled = !micEnabled; localStream.getAudioTracks().forEach((t) => (t.enabled = micEnabled));
       $("toggleMicBtn").classList.toggle("off", !micEnabled);
     };
     $("toggleCamBtn").onclick = () => {
       if (!localStream) return;
-      camEnabled = !camEnabled;
-      localStream.getVideoTracks().forEach((t) => (t.enabled = camEnabled));
+      camEnabled = !camEnabled; localStream.getVideoTracks().forEach((t) => (t.enabled = camEnabled));
       $("toggleCamBtn").classList.toggle("off", !camEnabled);
     };
     $("hangupCallBtn").onclick = () => endCall(true);
     async function endCall(notifyRemote = true) {
+      stopBilling();
       if (notifyRemote && activeCallId) await updateDoc(doc(db, "calls", activeCallId), { status: "ended" }).catch(() => {});
       if (currentUser) await updateDoc(doc(db, "users", currentUser.uid), { inCall: false }).catch(() => {});
       if (unsubCallDoc) { unsubCallDoc(); unsubCallDoc = null; }
       if (unsubIce) { unsubIce(); unsubIce = null; }
       if (pc) { pc.close(); pc = null; }
       if (localStream) { localStream.getTracks().forEach((t) => t.stop()); localStream = null; }
-      activeCallId = null;
-      $("callOverlay").classList.add("hidden");
+      activeCallId = null; $("callOverlay").classList.add("hidden");
     }
 
     // 18+ Verification
@@ -1677,42 +1866,33 @@
       try {
         camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
         $("camVideo").srcObject = camStream;
-        $("camVideo").classList.remove("hidden");
-        $("stopCamBtn").classList.remove("hidden");
-        $("capFrontBtn").disabled = false;
-        $("capLeftBtn").disabled = false;
+        $("camVideo").classList.remove("hidden"); $("stopCamBtn").classList.remove("hidden");
+        $("capFrontBtn").disabled = false; $("capLeftBtn").disabled = false;
       } catch { showToast("Permite el acceso a la cámara."); }
     };
     $("stopCamBtn").onclick = () => {
       if (camStream) camStream.getTracks().forEach((t) => t.stop());
-      $("camVideo").classList.add("hidden");
-      $("stopCamBtn").classList.add("hidden");
+      $("camVideo").classList.add("hidden"); $("stopCamBtn").classList.add("hidden");
     };
     function grabFrame() {
       const v = $("camVideo");
       const c = document.createElement("canvas");
-      c.width = 360;
-      c.height = Math.round(360 * (v.videoHeight / v.videoWidth || 0.75));
+      c.width = 360; c.height = Math.round(360 * (v.videoHeight / v.videoWidth || 0.75));
       c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
       return c.toDataURL("image/jpeg", 0.7);
     }
     $("capFrontBtn").onclick = () => {
-      selfieFrontData = grabFrame();
-      $("selfieFrontImg").src = selfieFrontData;
-      $("selfieFrontImg").classList.remove("hidden");
-      $("submitVerifyBtn").disabled = !(selfieFrontData && selfieLeftData);
+      selfieFrontData = grabFrame(); $("selfieFrontImg").src = selfieFrontData;
+      $("selfieFrontImg").classList.remove("hidden"); $("submitVerifyBtn").disabled = !(selfieFrontData && selfieLeftData);
     };
     $("capLeftBtn").onclick = () => {
-      selfieLeftData = grabFrame();
-      $("selfieLeftImg").src = selfieLeftData;
-      $("selfieLeftImg").classList.remove("hidden");
-      $("submitVerifyBtn").disabled = !(selfieFrontData && selfieLeftData);
+      selfieLeftData = grabFrame(); $("selfieLeftImg").src = selfieLeftData;
+      $("selfieLeftImg").classList.remove("hidden"); $("submitVerifyBtn").disabled = !(selfieFrontData && selfieLeftData);
     };
     $("submitVerifyBtn").onclick = async () => {
       try {
         await setDoc(doc(db, "verifications", currentUser.uid), {
-          uid: currentUser.uid, selfieFront: selfieFrontData, selfieLeft: selfieLeftData,
-          status: "pending", submittedAt: serverTimestamp()
+          uid: currentUser.uid, selfieFront: selfieFrontData, selfieLeft: selfieLeftData, status: "pending", submittedAt: serverTimestamp()
         });
         await updateDoc(doc(db, "users", currentUser.uid), { verificationStatus: "pending" });
         $("verifyStatusText").textContent = "pending";
@@ -1723,10 +1903,69 @@
     // Admin
     $("refreshAdminBtn").onclick = loadAdmin;
     async function loadAdmin() {
+      const rcWrap = $("adminRecharges");
+      const wdWrap = $("adminWithdrawals");
       const vWrap = $("adminVerifications");
       const rWrap = $("adminReports");
-      vWrap.innerHTML = `<span class="muted">Cargando...</span>`;
-      rWrap.innerHTML = `<span class="muted">Cargando...</span>`;
+      rcWrap.innerHTML = wdWrap.innerHTML = vWrap.innerHTML = rWrap.innerHTML = `<span class="muted">Cargando...</span>`;
+
+      const rcSnap = await getDocs(collection(db, "recharges"));
+      rcWrap.innerHTML = "";
+      rcSnap.forEach((d) => {
+        const x = d.data();
+        if (x.status !== "pending") return;
+        const box = document.createElement("div");
+        box.className = "card glass";
+        box.innerHTML = `
+          <div><strong>${escapeHtml(x.userName)}</strong> · 💎 ${x.diamonds} ($${x.priceUsd} USD / ${escapeHtml(x.method || "binance")})</div>
+          <div class="muted" style="font-size:12px;">Operación / Ref: <code>${escapeHtml(x.paymentRef)}</code></div>
+          <div class="row mt-8">
+            <button class="btn sm ok" data-rc-ok="${d.id}">Aprobar (+💎)</button>
+            <button class="btn sm danger" data-rc-no="${d.id}">Rechazar</button>
+          </div>`;
+        box.querySelector("[data-rc-ok]").onclick = async () => {
+          await updateDoc(doc(db, "users", x.uid), { diamonds: increment(x.diamonds) });
+          await updateDoc(doc(db, "recharges", d.id), { status: "approved" });
+          showToast(`Acreditados ${x.diamonds} 💎.`);
+          loadAdmin();
+        };
+        box.querySelector("[data-rc-no]").onclick = async () => {
+          await updateDoc(doc(db, "recharges", d.id), { status: "rejected" });
+          showToast("Recarga rechazada.");
+          loadAdmin();
+        };
+        rcWrap.appendChild(box);
+      });
+      if (!rcWrap.innerHTML) rcWrap.innerHTML = `<span class="muted">Sin recargas pendientes.</span>`;
+
+      const wdSnap = await getDocs(collection(db, "withdrawals"));
+      wdWrap.innerHTML = "";
+      wdSnap.forEach((d) => {
+        const x = d.data();
+        if (x.status !== "pending") return;
+        const box = document.createElement("div");
+        box.className = "card glass";
+        box.innerHTML = `
+          <div><strong>${escapeHtml(x.userName)}</strong> · 💎 ${x.diamonds} → <strong>${escapeHtml(x.payoutEstimate || ("$" + x.usdNet + " USD"))}</strong></div>
+          <div class="muted" style="font-size:12px;">${escapeHtml(x.payoutDetails)}</div>
+          <div class="row mt-8">
+            <button class="btn sm ok" data-wd-ok="${d.id}">Marcar pagado</button>
+            <button class="btn sm danger" data-wd-no="${d.id}">Rechazar (devolver 💎)</button>
+          </div>`;
+        box.querySelector("[data-wd-ok]").onclick = async () => {
+          await updateDoc(doc(db, "withdrawals", d.id), { status: "paid" });
+          showToast("Retiro marcado como pagado.");
+          loadAdmin();
+        };
+        box.querySelector("[data-wd-no]").onclick = async () => {
+          await updateDoc(doc(db, "users", x.uid), { diamonds: increment(x.diamonds) });
+          await updateDoc(doc(db, "withdrawals", d.id), { status: "rejected" });
+          showToast("Retiro rechazado y diamantes devueltos.");
+          loadAdmin();
+        };
+        wdWrap.appendChild(box);
+      });
+      if (!wdWrap.innerHTML) wdWrap.innerHTML = `<span class="muted">Sin retiros pendientes.</span>`;
 
       const vSnap = await getDocs(collection(db, "verifications"));
       vWrap.innerHTML = "";
