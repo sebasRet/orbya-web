@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ORBYA ENCUENTROS +18</title>
+  <title>ORBYA</title>
   <style>
     :root {
       --bg-1: #090412;
@@ -34,7 +34,7 @@
       overflow-x: hidden;
     }
 
-    /* PANTALLA DE CARGA / SPLASH SCREEN */
+    /* SPLASH SCREEN */
     #splashScreen {
       position: fixed; inset: 0; background: #080310; z-index: 9999;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -207,7 +207,7 @@
 
     /* Public Profile Photos Grid */
     .up-photos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-    .up-photo-cell { position: relative; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; background: rgba(255,255,255,0.06); }
+    .up-photo-cell { position: relative; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; background: rgba(255,255,255,0.06); cursor: pointer; }
     .up-photo-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .up-photo-lock {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -251,23 +251,53 @@
     .avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
 
     /* Media Feed */
-    .media-img { width: 100%; border-radius: 14px; margin-top: 10px; max-height: 360px; object-fit: cover; background: #111; }
+    .media-img { width: 100%; border-radius: 14px; margin-top: 10px; max-height: 360px; object-fit: cover; background: #111; cursor: pointer; }
     .locked-box { position: relative; border-radius: 14px; overflow: hidden; margin-top: 10px; }
     .locked-overlay {
       position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
       background: rgba(0,0,0,0.48); backdrop-filter: blur(6px);
     }
 
-    /* Chat */
+    /* Chat WhatsApp / Messenger style */
     .conv-item {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px; border-radius: 14px; background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border); cursor: pointer; margin-bottom: 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 16px; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08); cursor: pointer; margin-bottom: 8px;
     }
-    .msg-list { max-height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 6px 0; }
-    .msg { max-width: 82%; padding: 9px 13px; border-radius: 16px; font-size: 14px; background: var(--glass-strong); align-self: flex-start; word-break: break-word; }
-    .msg .sender { display: block; font-size: 11px; color: #e3b8ff; margin-bottom: 2px; font-weight: 700; }
-    .msg.me { background: linear-gradient(135deg, var(--purple), var(--pink)); align-self: flex-end; }
+    .conv-item:active { background: rgba(255,255,255,0.12); }
+    .conv-avatar {
+      position: relative; width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px;
+      overflow: hidden;
+    }
+    .conv-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .conv-dot {
+      position: absolute; bottom: 2px; right: 2px; width: 12px; height: 12px; border-radius: 50%;
+      background: #8e8e93; border: 2px solid #160928;
+    }
+    .conv-dot.online { background: var(--ok); }
+    .conv-dot.busy { background: var(--busy); }
+    .conv-meta { flex: 1; min-width: 0; }
+    .conv-name { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .conv-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+
+    .chat-header-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .msg-list {
+      min-height: 260px; max-height: 52vh; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 8px; padding: 10px 2px;
+    }
+    .msg {
+      max-width: 80%; padding: 9px 13px; border-radius: 18px 18px 18px 4px;
+      font-size: 14px; background: var(--glass-strong); align-self: flex-start; word-break: break-word;
+    }
+    .msg.me {
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      border-radius: 18px 18px 4px 18px; align-self: flex-end;
+    }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .chip { font-size: 11px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: var(--text); cursor: pointer; }
     .gifts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
@@ -297,7 +327,7 @@
     .toast {
       position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
       background: rgba(20, 10, 34, 0.96); border: 1px solid var(--border);
-      padding: 10px 16px; border-radius: 999px; font-size: 13px; z-index: 120; text-align: center;
+      padding: 10px 16px; border-radius: 999px; font-size: 13px; z-index: 250; text-align: center;
     }
 
     .modal-bg {
@@ -305,6 +335,10 @@
       display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 60;
     }
     .modal { width: 100%; max-width: 430px; max-height: 90vh; overflow-y: auto; padding: 18px; }
+
+    /* Photo Lightbox */
+    #photoLightbox { z-index: 220; background: rgba(0,0,0,0.92); }
+    #photoLightbox img { max-width: 100%; max-height: 82vh; border-radius: 16px; object-fit: contain; }
 
     /* Active Video Call */
     .call-overlay { position: fixed; inset: 0; background: #000; z-index: 100; display: flex; flex-direction: column; justify-content: space-between; }
@@ -318,7 +352,7 @@
   </style>
 </head>
 <body>
-  <!-- PANTALLA DE CARGA (SPLASH SCREEN) -->
+  <!-- SPLASH SCREEN -->
   <div id="splashScreen">
     <img src="id-1b99-1-image.jpg" class="splash-logo" alt="ORBYA Neon Logo" />
     <div class="splash-title">ORBYA</div>
@@ -344,9 +378,9 @@
         <div id="registerFields" class="hidden">
           <label>Nombre o alias</label>
           <input id="regName" class="input" type="text" placeholder="Ej. Danna_22" />
-          <label>Género (define a quién ves en ORBYA)</label>
+          <label>Sexo (obligatorio al registrarte)</label>
           <select id="regGender" class="input">
-            <option value="">Selecciona tu género...</option>
+            <option value="">Selecciona tu sexo...</option>
             <option value="male">Hombre (veré solo mujeres)</option>
             <option value="female">Mujer (veré solo hombres)</option>
           </select>
@@ -377,6 +411,30 @@
     </div>
   </div>
 
+  <!-- ONBOARDING MODAL (OBLIGATORIO SI FALTA SEXO, EJ. AL ENTRAR CON GOOGLE) -->
+  <div id="genderSetupModal" class="modal-bg hidden" style="z-index: 150;">
+    <div class="glass modal">
+      <h3 style="text-align:center;">Completa tu cuenta 18+</h3>
+      <p class="muted mt-8" style="text-align:center;">Antes de entrar, indica tu sexo y confirma tu edad.</p>
+      <label>Sexo (obligatorio)</label>
+      <select id="setupGender" class="input">
+        <option value="">Selecciona tu sexo...</option>
+        <option value="male">Hombre (veré solo mujeres)</option>
+        <option value="female">Mujer (veré solo hombres)</option>
+      </select>
+      <label>País</label>
+      <input id="setupCountry" class="input" type="text" placeholder="Ej. Perú, Ecuador, Colombia" />
+      <label>Fecha de nacimiento (obligatorio 18+)</label>
+      <input id="setupDob" class="input" type="date" />
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);margin-top:12px;">
+        <input id="setup18Check" type="checkbox" style="width:auto;" />
+        Confirmo que soy mayor de 18 años.
+      </label>
+      <button id="saveSetupBtn" class="btn primary mt-12">Continuar a ORBYA</button>
+      <button id="cancelSetupLogoutBtn" class="btn danger mt-8">Cerrar sesión</button>
+    </div>
+  </div>
+
   <!-- MAIN APP -->
   <div id="mainApp" class="app-wrap hidden">
     <header class="topbar">
@@ -389,9 +447,6 @@
 
     <!-- 1. POPULAR -->
     <section id="viewPopular">
-      <div id="genderBanner" class="glass card muted hidden" style="text-align:center;">
-        Elige tu género (Hombre o Mujer) en <strong>Perfil</strong> para ver perfiles compatibles.
-      </div>
       <div class="sub-tabs">
         <button class="sub-tab active" data-filter="all">Recomendado</button>
         <button class="sub-tab" data-filter="online">En línea</button>
@@ -439,30 +494,39 @@
       </div>
     </section>
 
-    <!-- 4. CHAT -->
+    <!-- 4. CHAT (ESTILO WHATSAPP / MESSENGER, 1 A 1) -->
     <section id="viewChat" class="hidden">
-      <div class="glass card">
+      <!-- Lista de chats -->
+      <div id="chatInboxPanel" class="glass card">
         <div class="row-between">
-          <strong>Mensajes</strong>
-          <button id="joinGlobalBtn" class="btn sm primary">🌍 Sala Global</button>
+          <strong style="font-size:16px;">Chats</strong>
+          <span class="muted" style="font-size:12px;">Mensajes privados</span>
         </div>
-        <div id="convQuickList" class="mt-8"></div>
+        <div id="convListWrap" class="mt-12"></div>
       </div>
 
-      <div class="glass card" id="chatCard">
-        <div class="row-between">
-          <div id="chatHeader" class="muted">Sala activa: <strong>Global</strong></div>
+      <!-- Hilo de conversación privada -->
+      <div id="chatThreadPanel" class="glass card hidden">
+        <div class="chat-header-bar">
+          <div class="row" style="min-width:0;flex:1;">
+            <button id="backToInboxBtn" class="btn sm" type="button" style="padding:6px 10px;">←</button>
+            <div id="threadAvatar" class="conv-avatar" style="width:38px;height:38px;font-size:15px;">?</div>
+            <div style="min-width:0;">
+              <div id="threadPeerName" style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Usuario</div>
+              <div id="threadPeerStatus" class="muted" style="font-size:11px;">● Off</div>
+            </div>
+          </div>
           <div class="row">
-            <button id="callPeerBtn" class="btn sm ok hidden">📹</button>
-            <button id="openGiftsBtn" class="btn sm">🎁</button>
+            <button id="callPeerBtn" class="btn sm ok" title="Videollamada">📹</button>
+            <button id="openGiftsBtn" class="btn sm" title="Regalos">🎁</button>
           </div>
         </div>
-        <div id="msgList" class="msg-list mt-8"></div>
+        <div id="msgList" class="msg-list"></div>
         <div class="chips" id="presetChips"></div>
         <div class="chips hidden" id="chatEmojiBar"></div>
         <div class="row mt-8">
           <button id="toggleChatEmojiBtn" class="btn sm" type="button">😊</button>
-          <input id="msgInput" class="input" placeholder="Por favor ingresa un mensaje..." />
+          <input id="msgInput" class="input" placeholder="Escribe un mensaje..." />
           <button id="sendMsgBtn" class="btn sm primary">Enviar</button>
         </div>
       </div>
@@ -472,7 +536,7 @@
     <section id="viewProfile" class="hidden">
       <div class="glass card">
         <div class="row" style="gap:12px;">
-          <div id="profAvatarWrap" class="avatar-lg">?</div>
+          <div id="profAvatarWrap" class="avatar-lg" style="cursor:pointer;">?</div>
           <div style="overflow:hidden;">
             <h3 id="profName">Usuario</h3>
             <p class="muted" id="profMetaText">🌍 Sin país</p>
@@ -535,7 +599,7 @@
         <label>Nombre o alias</label>
         <input id="profNameInput" class="input" type="text" placeholder="Tu nuevo nombre" />
         <div class="chips" id="nameEmojiBar"></div>
-        <label>Género (obligatorio para filtrar)</label>
+        <label>Sexo (define a quién ves)</label>
         <select id="profGenderInput" class="input">
           <option value="">Selecciona...</option>
           <option value="male">Hombre (veré solo mujeres)</option>
@@ -547,7 +611,7 @@
         <input id="profCountryInput" class="input" placeholder="Ej. Perú, Ecuador..." />
         <label>Fecha de nacimiento (para mostrar tu edad)</label>
         <input id="profDobInput" type="date" class="input" />
-        <label>Cobro por minuto en videollamada (💎/min, recomendado 30)</label>
+        <label>Cobro por minuto en videollamada (💎/min, solo pagan hombres)</label>
         <input id="profPriceInput" type="number" min="0" max="5000" class="input" placeholder="30" />
         <label>Bio</label>
         <textarea id="profBioInput" rows="2" placeholder="Cuéntales algo breve..."></textarea>
@@ -715,8 +779,9 @@
   <!-- PUBLIC PROFILE MODAL -->
   <div id="userProfileModal" class="modal-bg hidden">
     <div class="glass modal" style="text-align:center;">
-      <div id="upAvatar" class="avatar-lg" style="margin:0 auto;width:96px;height:96px;font-size:38px;"></div>
-      <h3 id="upName" class="mt-12"></h3>
+      <div id="upAvatar" class="avatar-lg" style="margin:0 auto;width:110px;height:110px;font-size:42px;cursor:pointer;" title="Toca para ver en grande"></div>
+      <p id="upAvatarHint" class="muted" style="font-size:11px;margin-top:4px;"></p>
+      <h3 id="upName" class="mt-8"></h3>
       <p id="upMeta" class="muted mt-8"></p>
       <div class="row mt-8" style="justify-content:center;flex-wrap:wrap;">
         <span id="upStatusPill" class="pill">● Off</span>
@@ -748,6 +813,12 @@
 
       <button id="closeUpModalBtn" class="btn mt-12">Cerrar</button>
     </div>
+  </div>
+
+  <!-- PHOTO LIGHTBOX -->
+  <div id="photoLightbox" class="modal-bg hidden" style="flex-direction:column;gap:12px;">
+    <img id="lightboxImg" src="" alt="Foto" />
+    <button id="closeLightboxBtn" class="btn sm white">Cerrar</button>
   </div>
 
   <!-- SOCIAL LIST MODAL -->
@@ -797,7 +868,7 @@
     <div class="glass modal" style="text-align:center;">
       <div style="font-size:40px;">☎️</div>
       <h3 class="mt-12">¿Seguro que quieres colgar?</h3>
-      <p class="muted mt-8">Se finalizará la videollamada y se detendrá el cobro de diamantes.</p>
+      <p class="muted mt-8">Se finalizará la videollamada.</p>
       <div class="row mt-12" style="justify-content:center;">
         <button id="cancelHangupBtn" class="btn">Seguir hablando</button>
         <button id="confirmHangupBtn" class="btn danger">Sí, colgar</button>
@@ -870,7 +941,6 @@
       { id: "p12600", diamonds: 12600, priceUsd: 90, payUrl: "" }
     ];
 
-    // === VARIABLES GLOBALES Y CONSTANTES ===
     const ONLINE_WINDOW_MS = 60000;
     const PRESET_GREETINGS = ["Hola 👋", "¿De dónde eres?", "¿Sale videollamada?", "Me gustó tu perfil ✨"];
     const QUICK_EMOJIS = ["😀","😍","😘","😉","😎","🥰","😂","🔥","💎","👑","💋","🌹","✨","❤️","💜","😈","🎉","🦋","🌙","💯"];
@@ -893,13 +963,14 @@
     let currentUser = null;
     let userData = null;
     let presenceTimer = null;
-    let unsubUsers = null, unsubFollows = null, unsubIncoming = null, unsubMe = null;
+    let unsubUsers = null, unsubFollows = null, unsubIncoming = null, unsubMe = null, unsubConvs = null;
     let unsubMsgs = null, unsubCallDoc = null, unsubIce = null;
-    let allUsers = [], allFollows = [], allMedia = [];
+    let allUsers = [], allFollows = [], allMedia = [], myConvs = [];
+    const privateImageCache = new Map();
     let currentFilter = "all";
     let selectedUser = null;
     let pendingReportMediaId = null;
-    let activeConvId = "global", activePeer = null;
+    let activeConvId = null, activePeer = null;
     let localStream = null, pc = null, micEnabled = true, camEnabled = true;
     let activeCallId = null, incomingCall = null;
     let camStream = null, selfieFrontData = "", selfieLeftData = "";
@@ -921,95 +992,19 @@
     const $ = (id) => document.getElementById(id);
     const showToast = (msg) => {
       const t = $("toast");
-      t.textContent = translateText(msg);
+      t.textContent = msg;
       t.classList.remove("hidden");
       setTimeout(() => t.classList.add("hidden"), 3200);
     };
 
-    // === SISTEMA DE TRADUCCIÓN AUTOMÁTICA ===
-    let userLang = (navigator.language || navigator.userLanguage || "es").substring(0, 2).toLowerCase();
-    const TRANSLATIONS = {
-      en: {
-        "Iniciar sesión": "Log In", "Crear cuenta": "Create Account", "Nombre o alias": "Name or Alias",
-        "Género (define a quién ves en ORBYA)": "Gender (defines who you see on ORBYA)",
-        "Hombre (veré solo mujeres)": "Male (I will see only women)", "Mujer (veré solo hombres)": "Female (I will see only men)",
-        "País": "Country", "Fecha de nacimiento (obligatorio 18+)": "Date of Birth (18+ required)",
-        "Correo electrónico": "Email address", "Contraseña": "Password", "Mínimo 6 caracteres": "Minimum 6 characters",
-        "Confirmo que soy mayor de 18 años. Cero tolerancia a menores.": "I confirm I am 18+ years old. Zero tolerance for minors.",
-        "Entrar": "Sign In", "Crear cuenta 18+": "Create 18+ Account", "Continuar con Google": "Continue with Google",
-        "Videollamadas y chat social estrictamente 18+": "Video calls & social chat strictly 18+",
-        "Popular": "Popular", "Momentos": "Moments", "Match": "Match", "Chat": "Chat", "Perfil": "Profile",
-        "Recomendado": "Recommended", "En línea": "Online", "Amigos": "Friends", "Verificadas 18+": "Verified 18+",
-        "Publicar Momento": "Post Moment", "Público o con diamantes": "Public or with diamonds",
-        "Comparte algo con la comunidad 18+...": "Share something with the 18+ community...",
-        "Gratis (público)": "Free (public)", "Bloqueado": "Locked", "Publicar": "Post",
-        "Emparejamiento": "Matching", "Actualmente hay": "Currently there are", "personas disponibles.": "people available.",
-        "Empezar a Match": "Start Matching", "Te conecta con alguien compatible que esté En línea y libre.": "Connects you with an available compatible person.",
-        "Mensajes": "Messages", "Sala activa:": "Active room:", "Por favor ingresa un mensaje...": "Please enter a message...",
-        "Enviar": "Send", "Regalos Virtuales": "Virtual Gifts", "Rosa": "Rose", "Café": "Coffee", "Beso": "Kiss",
-        "Cóctel": "Cocktail", "Destello": "Flash", "Osito": "Teddy Bear", "Diamante": "Diamond", "Fuego": "Fire",
-        "Corona": "Crown", "Deportivo": "Sports Car", "Cohete": "Rocket", "Siguiendo": "Following", "Seguidores": "Followers",
-        "Diamantes (Toca para recargar)": "Diamonds (Tap to recharge)", "Estado 18+": "18+ Status", "Pendiente": "Pending",
-        "Recargar diamantes": "Recharge diamonds", "Retirar ganancias (mín. 700 💎)": "Withdraw earnings (min. 700 💎)",
-        "No molestar (salir como Ocupada)": "Do not disturb (appear as Busy)", "Verificación 18+ (Dual-Selfie)": "18+ Verification (Dual-Selfie)",
-        "Editar perfil": "Edit Profile", "Tu nuevo nombre": "Your new name",
-        "Cobro por minuto en videollamada (💎/min, recomendado 30)": "Video call rate per min (💎/min, recommended 30)",
-        "Guardar cambios": "Save Changes", "Cerrar sesión": "Log Out", "Tu moneda local": "Your local currency",
-        "Elige un paquete (30 💎 = 1 minuto iniciado):": "Choose a pack (30 💎 = 1 started minute):",
-        "Pagar ahora con 1 clic": "Pay now in 1 click", "Método de pago": "Payment method",
-        "Número de operación / comprobante de Binance": "Binance transaction / order ID",
-        "Enviar solicitud de recarga": "Submit recharge request", "El admin confirma la llegada del pago y acredita tus diamantes al instante.": "Admin verifies payment and credits diamonds instantly.",
-        "Retirar ganancias": "Withdraw earnings", "Tu saldo actual:": "Your current balance:",
-        "Recibes el 60% del valor (40% comisión de ORBYA). Mínimo: 700 💎.": "You receive 60% of the value (40% ORBYA commission). Min: 700 💎.",
-        "Moneda en la que deseas ver tu retiro": "Currency to view your withdrawal in",
-        "Cantidad de diamantes a retirar": "Amount of diamonds to withdraw", "Estimado a recibir (60%):": "Estimated payout (60%):",
-        "Cuenta bancaria": "Bank account", "País y Banco": "Country & Bank", "Número de cuenta / CCI": "Account / CCI number",
-        "Nombre completo del titular": "Full account holder name", "Tu Binance Pay ID o correo de Binance": "Your Binance Pay ID or email",
-        "Solicitar retiro": "Request withdrawal", "Captura dos selfies en vivo (frente y perfil izquierdo) para revisión manual.": "Capture two live selfies (front & left profile) for manual review.",
-        "Activar cámara": "Turn camera on", "Apagar": "Turn off", "1. Frente": "1. Front", "2. Perfil izquierdo": "2. Left profile",
-        "Capturar": "Capture", "Enviar verificación 18+": "Submit 18+ verification", "Cerrar": "Close",
-        "Videollamada entrante": "Incoming video call", "Rechazar": "Decline", "Contestar": "Answer",
-        "¿Seguro que quieres colgar?": "Are you sure you want to hang up?", "Se finalizará la videollamada y se detendrá el cobro de diamantes.": "The video call will end and diamond charges will stop.",
-        "Seguir hablando": "Keep talking", "Sí, colgar": "Yes, hang up", "Reportar contenido": "Report Content",
-        "Motivo": "Reason", "Detalle opcional": "Optional details", "Cancelar": "Cancel", "Enviar reporte": "Submit report",
-        "Llamando...": "Calling...", "Conectando...": "Connecting...", "Conectado": "Connected", "En vivo": "Live",
-        "Minuto iniciado: -30 💎": "Minute started: -30 💎", "Saldo insuficiente. Recarga para continuar la videollamada.": "Insufficient balance. Recharge to continue video call.",
-        "Dejaste de seguir.": "Unfollowed.", "Ahora sigues a este usuario.": "You are now following this user.",
-        "Solicitud enviada. El admin verificará y acreditará tus 💎.": "Request sent. Admin will verify and credit your 💎.",
-        "Solicitud de retiro enviada.": "Withdrawal request sent.",
-        "Correo o contraseña incorrectos.": "Incorrect email or password.",
-        "No existe una cuenta con ese correo.": "No account exists with that email.",
-        "Ese correo ya está registrado. Inicia sesión.": "That email is already registered. Please log in.",
-        "La contraseña debe tener al menos 6 caracteres.": "Password must be at least 6 characters.",
-        "Perfil actualizado.": "Profile updated."
-      }
-    };
-
-    function translateText(str) {
-      if (!str) return "";
-      if (userLang !== "es" && TRANSLATIONS[userLang] && TRANSLATIONS[userLang][str]) {
-        return TRANSLATIONS[userLang][str];
-      }
-      return str;
+    function openLightbox(src) {
+      if (!src) return;
+      $("lightboxImg").src = src;
+      $("photoLightbox").classList.remove("hidden");
     }
+    $("closeLightboxBtn").onclick = () => $("photoLightbox").classList.add("hidden");
+    $("photoLightbox").onclick = (e) => { if (e.target === $("photoLightbox")) $("photoLightbox").classList.add("hidden"); };
 
-    function translateDOM() {
-      if (userLang === "es") return;
-      document.querySelectorAll("button, label, strong, span, p, h3, option").forEach((el) => {
-        const txt = el.textContent.trim();
-        if (TRANSLATIONS[userLang] && TRANSLATIONS[userLang][txt]) {
-          el.textContent = TRANSLATIONS[userLang][txt];
-        }
-      });
-      document.querySelectorAll("input, textarea").forEach((el) => {
-        const ph = el.getAttribute("placeholder");
-        if (ph && TRANSLATIONS[userLang] && TRANSLATIONS[userLang][ph]) {
-          el.setAttribute("placeholder", TRANSLATIONS[userLang][ph]);
-        }
-      });
-    }
-
-    // MANEJO DEL SPLASH SCREEN (PANTALLA DE CARGA)
     window.addEventListener("load", () => {
       setTimeout(() => {
         const splash = $("splashScreen");
@@ -1018,7 +1013,6 @@
           setTimeout(() => splash.remove(), 650);
         }
       }, 2200);
-      translateDOM();
     });
 
     function formatMoney(usdAmount, currCode = activeCurrency) {
@@ -1026,13 +1020,8 @@
       return `${c.symbol} ${(usdAmount * c.rate).toFixed(c.decimals)}`;
     }
 
-    // Confirmación al colgar
-    $("hangupCallBtn").onclick = () => {
-      $("confirmHangupModal").classList.remove("hidden");
-    };
-    $("cancelHangupBtn").onclick = () => {
-      $("confirmHangupModal").classList.add("hidden");
-    };
+    $("hangupCallBtn").onclick = () => $("confirmHangupModal").classList.remove("hidden");
+    $("cancelHangupBtn").onclick = () => $("confirmHangupModal").classList.add("hidden");
     $("confirmHangupBtn").onclick = () => {
       $("confirmHangupModal").classList.add("hidden");
       endCall(true);
@@ -1068,6 +1057,7 @@
       return getFollowerIds(uid).filter((id) => fSet.has(id));
     }
     function rateLabel(u) {
+      if (userData?.gender === "female") return "Gratis para ti";
       const p = Number(u?.pricePerMin ?? DEFAULT_RATE_PER_MIN);
       return p > 0 ? `💎 ${p}/min` : "💎 Gratis";
     }
@@ -1079,6 +1069,23 @@
     function firstChar(name) {
       const ch = Array.from((name || "U").trim())[0] || "U";
       return ch.toUpperCase();
+    }
+    function canViewUnlockedMedia(m) {
+      if (!m || !m.isLocked) return true;
+      if (!currentUser) return false;
+      return m.ownerId === currentUser.uid || userData?.role === "admin";
+    }
+    async function getPrivateImage(mediaId) {
+      if (privateImageCache.has(mediaId)) return privateImageCache.get(mediaId);
+      try {
+        const snap = await getDoc(doc(db, "media_private", mediaId));
+        if (snap.exists()) {
+          const orig = snap.data().originalImage || "";
+          if (orig) privateImageCache.set(mediaId, orig);
+          return orig;
+        }
+      } catch (_) {}
+      return "";
     }
 
     let billingTimer = null;
@@ -1093,6 +1100,8 @@
     }
 
     async function chargeOneMinute(peerUid, rate) {
+      // Las mujeres NUNCA pagan diamantes al iniciar llamada
+      if (userData?.gender === "female") return true;
       if (!rate || rate <= 0) return true;
       const myRef = doc(db, "users", currentUser.uid);
       const snap = await getDoc(myRef);
@@ -1109,6 +1118,7 @@
     }
 
     async function startBilling(peerUid, rate) {
+      if (userData?.gender === "female") return;
       if (billingStarted) return;
       billingStarted = true;
       if (!rate || rate <= 0) return;
@@ -1125,6 +1135,7 @@
       if (activeNavId) {
         document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === activeNavId));
       }
+      if (viewId === "viewChat" && !activeConvId) showChatInbox();
       if (viewId === "viewWithdraw") {
         $("wdBalanceText").textContent = `${userData?.diamonds || 0} 💎`;
         updateWdEstimate();
@@ -1146,7 +1157,6 @@
     $("backFromAdminBtn").onclick = () => showView("viewProfile", "viewProfile");
 
     $("binanceIdText").textContent = BINANCE_PAY_ID;
-
     $("copyBinanceBtn").onclick = async () => {
       try { await navigator.clipboard.writeText(BINANCE_PAY_ID); showToast("ID de Binance copiado: " + BINANCE_PAY_ID); }
       catch { showToast("Copia manualmente: " + BINANCE_PAY_ID); }
@@ -1317,30 +1327,14 @@
 
     function friendlyAuthError(err) {
       const code = err?.code || "";
-      if (code === "auth/invalid-credential" || code === "auth/wrong-password") {
-        return "Correo o contraseña incorrectos.";
-      }
-      if (code === "auth/user-not-found") {
-        return "No existe una cuenta con ese correo.";
-      }
-      if (code === "auth/email-already-in-use") {
-        return "Ese correo ya está registrado. Inicia sesión.";
-      }
-      if (code === "auth/weak-password") {
-        return "La contraseña debe tener al menos 6 caracteres.";
-      }
-      if (code === "auth/invalid-email") {
-        return "Ingresa un correo electrónico válido.";
-      }
-      if (code === "auth/too-many-requests") {
-        return "Demasiados intentos. Espera un minuto y vuelve a probar.";
-      }
-      if (code === "auth/popup-closed-by-user") {
-        return "Cerraste la ventana de Google antes de entrar.";
-      }
-      if (code === "auth/unauthorized-domain") {
-        return "Dominio no autorizado en Firebase (agrega sebasret.github.io).";
-      }
+      if (code === "auth/invalid-credential" || code === "auth/wrong-password") return "Correo o contraseña incorrectos.";
+      if (code === "auth/user-not-found") return "No existe una cuenta con ese correo.";
+      if (code === "auth/email-already-in-use") return "Ese correo ya está registrado. Inicia sesión.";
+      if (code === "auth/weak-password") return "La contraseña debe tener al menos 6 caracteres.";
+      if (code === "auth/invalid-email") return "Ingresa un correo electrónico válido.";
+      if (code === "auth/too-many-requests") return "Demasiados intentos. Espera un minuto y vuelve a probar.";
+      if (code === "auth/popup-closed-by-user") return "Cerraste la ventana de Google antes de entrar.";
+      if (code === "auth/unauthorized-domain") return "Dominio no autorizado en Firebase (agrega sebasret.github.io).";
       return "Error de acceso: " + (code || err.message);
     }
 
@@ -1354,7 +1348,7 @@
           const gender = $("regGender").value;
           const country = $("regCountry").value.trim();
           const dob = $("regDob").value;
-          if (!gender) return showToast("Selecciona tu género (Hombre o Mujer).");
+          if (!gender) return showToast("Selecciona tu sexo (Hombre o Mujer).");
           if (!isAdult(dob)) return showToast("Solo mayores de 18 años.");
           if (!$("auth18Check").checked) return showToast("Confirma que eres 18+.");
           const cred = await createUserWithEmailAndPassword(auth, email, pass);
@@ -1371,6 +1365,32 @@
         const cred = await signInWithPopup(auth, googleProvider);
         await ensureUserDoc(cred.user);
       } catch (err) { showToast(friendlyAuthError(err)); }
+    };
+
+    $("saveSetupBtn").onclick = async () => {
+      const gender = $("setupGender").value;
+      const country = $("setupCountry").value.trim().slice(0, 32);
+      const dob = $("setupDob").value;
+      if (!gender) return showToast("Selecciona tu sexo (Hombre o Mujer).");
+      if (dob && !isAdult(dob)) return showToast("Debes ser mayor de 18 años.");
+      if (!$("setup18Check").checked) return showToast("Confirma que eres mayor de 18 años.");
+      try {
+        const upd = { gender };
+        if (country) upd.country = country;
+        if (dob) upd.dob = dob;
+        await updateDoc(doc(db, "users", currentUser.uid), upd);
+        userData = { ...userData, ...upd };
+        $("genderSetupModal").classList.add("hidden");
+        renderOwnProfile();
+        renderPopularGrid();
+        renderChatInbox();
+        showToast("¡Bienvenido a ORBYA!");
+      } catch (err) { showToast("Error: " + err.message); }
+    };
+
+    $("cancelSetupLogoutBtn").onclick = () => {
+      $("genderSetupModal").classList.add("hidden");
+      signOut(auth);
     };
 
     $("logoutBtn").onclick = async () => {
@@ -1397,7 +1417,7 @@
       if (userData.gender === "female") parts.push("Mujer");
       if (userData.country) parts.push(`🌍 ${userData.country}`);
       if (age !== null) parts.push(`${age} años`);
-      parts.push(rateLabel(userData));
+      parts.push(userData.gender === "female" ? "Llamadas gratis" : rateLabel(userData));
       $("profMetaText").textContent = parts.join(" · ");
       $("profUid").textContent = currentUser.uid;
       $("profDiamonds").textContent = userData.diamonds || 0;
@@ -1408,7 +1428,6 @@
       if (document.activeElement !== $("profPriceInput")) $("profPriceInput").value = Number(userData.pricePerMin ?? DEFAULT_RATE_PER_MIN);
       if (document.activeElement !== $("profBioInput")) $("profBioInput").value = userData.bio || "";
       $("dndSwitch").classList.toggle("on", Boolean(userData.dnd));
-      $("genderBanner").classList.toggle("hidden", Boolean(userData.gender));
 
       const vs = userData.verificationStatus || "unsubmitted";
       $("verifyStatusText").textContent = vs;
@@ -1422,10 +1441,12 @@
       if (userData.photoURL) {
         const img = `<img src="${userData.photoURL}" />`;
         wrap.innerHTML = img;
+        wrap.onclick = () => openLightbox(userData.photoURL);
         mWrap.innerHTML = img;
       } else {
         const init = firstChar(userData.name);
         wrap.textContent = init;
+        wrap.onclick = null;
         mWrap.textContent = init;
       }
       updateMySocialStats();
@@ -1447,7 +1468,12 @@
         if (unsubFollows) unsubFollows();
         if (unsubIncoming) unsubIncoming();
         if (unsubMe) unsubMe();
+        if (unsubConvs) unsubConvs();
+        if (unsubMsgs) unsubMsgs();
         stopBilling();
+        activeConvId = null;
+        activePeer = null;
+        $("genderSetupModal").classList.add("hidden");
         $("authScreen").classList.remove("hidden");
         $("mainApp").classList.add("hidden");
         return;
@@ -1461,12 +1487,23 @@
       $("mainApp").classList.remove("hidden");
       renderOwnProfile();
 
+      // Si no tiene sexo registrado (por ejemplo, creó cuenta con Google), se lo pide ahí mismo
+      if (!userData.gender) {
+        $("setupCountry").value = userData.country || "";
+        $("setupDob").value = userData.dob || "";
+        $("genderSetupModal").classList.remove("hidden");
+      } else {
+        $("genderSetupModal").classList.add("hidden");
+      }
+
       if (unsubMe) unsubMe();
       unsubMe = onSnapshot(doc(db, "users", user.uid), (snap) => {
         if (snap.exists()) {
+          const prevRole = userData?.role;
           userData = snap.data();
           renderOwnProfile();
           renderPopularGrid();
+          if (prevRole !== userData.role) renderFeedItems();
         }
       });
 
@@ -1476,8 +1513,9 @@
       loadFeed();
       listenUsers();
       listenFollows();
+      listenMyConversations();
       listenIncomingCalls();
-      openConversation("global", null, "Global");
+      showChatInbox();
     });
 
     $("saveProfileBtn").onclick = async () => {
@@ -1496,6 +1534,7 @@
         userData = { ...userData, ...update };
         $("profPhotoInput").value = "";
         renderOwnProfile();
+        renderPopularGrid();
         showToast("Perfil actualizado.");
       } catch (err) { showToast("Error: " + err.message); }
     };
@@ -1572,8 +1611,87 @@
           return score(b) - score(a);
         });
         renderPopularGrid();
-        renderQuickConvList();
+        renderChatInbox();
       });
+    }
+
+    function listenMyConversations() {
+      if (unsubConvs) unsubConvs();
+      const q = query(collection(db, "conversations"), where("participants", "array-contains", currentUser.uid));
+      unsubConvs = onSnapshot(q, (snap) => {
+        myConvs = [];
+        snap.forEach((d) => {
+          if (d.id === "global") return;
+          myConvs.push({ id: d.id, ...d.data() });
+        });
+        myConvs.sort((a, b) => (b.updatedAt?.toMillis?.() || 0) - (a.updatedAt?.toMillis?.() || 0));
+        renderChatInbox();
+      });
+    }
+
+    function showChatInbox() {
+      activeConvId = null;
+      activePeer = null;
+      if (unsubMsgs) { unsubMsgs(); unsubMsgs = null; }
+      $("chatInboxPanel").classList.remove("hidden");
+      $("chatThreadPanel").classList.add("hidden");
+      renderChatInbox();
+    }
+    $("backToInboxBtn").onclick = showChatInbox;
+
+    function renderChatInbox() {
+      const wrap = $("convListWrap");
+      wrap.innerHTML = "";
+      const seenPeers = new Set();
+
+      // Primero conversaciones existentes ordenadas por mensaje más reciente
+      myConvs.forEach((c) => {
+        const peerId = (c.participants || []).find((id) => id !== currentUser?.uid);
+        if (!peerId) return;
+        const u = allUsers.find((x) => x.id === peerId);
+        if (!u) return;
+        seenPeers.add(peerId);
+        wrap.appendChild(buildConvRow(u, c.lastMessage || "Toca para escribir..."));
+      });
+
+      // Luego usuarios compatibles para iniciar chat nuevo
+      const suggested = allUsers.filter((u) => matchesGender(u) && !seenPeers.has(u.id));
+      if (suggested.length) {
+        const lbl = document.createElement("div");
+        lbl.className = "muted";
+        lbl.style.cssText = "font-size:11px;margin:12px 0 6px;font-weight:700;";
+        lbl.textContent = "EMPEZAR CONVERSACIÓN";
+        wrap.appendChild(lbl);
+        suggested.forEach((u) => {
+          wrap.appendChild(buildConvRow(u, isOnline(u) ? "En línea · Toca para saludar" : "Toca para enviar mensaje"));
+        });
+      }
+
+      if (!wrap.children.length) {
+        wrap.innerHTML = `<div class="muted" style="text-align:center;padding:16px 0;">Aún no hay chats ni perfiles compatibles.</div>`;
+      }
+    }
+
+    function buildConvRow(u, subtitle) {
+      const busy = isBusy(u);
+      const online = isOnline(u);
+      const dotClass = busy ? "busy" : online ? "online" : "";
+      const avatarInner = u.photoURL ? `<img src="${u.photoURL}" alt="" />` : escapeHtml(firstChar(u.name));
+      const row = document.createElement("div");
+      row.className = "conv-item";
+      row.innerHTML = `
+        <div class="conv-avatar">${avatarInner}<span class="conv-dot ${dotClass}"></span></div>
+        <div class="conv-meta">
+          <div class="conv-name">${escapeHtml(u.name || "Usuario")}</div>
+          <div class="conv-sub">${escapeHtml(subtitle)}</div>
+        </div>
+        <span class="muted">›</span>
+      `;
+      row.onclick = () => {
+        const convId = [currentUser.uid, u.id].sort().join("_");
+        openConversation(convId, u, u.name || "Usuario");
+      };
+      return row;
     }
 
     function renderPopularGrid() {
@@ -1635,23 +1753,6 @@
       });
     }
 
-    function renderQuickConvList() {
-      const wrap = $("convQuickList");
-      wrap.innerHTML = "";
-      allUsers.filter(matchesGender).slice(0, 8).forEach((u) => {
-        const busy = isBusy(u);
-        const online = isOnline(u);
-        const row = document.createElement("div");
-        row.className = "conv-item";
-        row.innerHTML = `<div class="row"><span class="pill ${busy ? "warn" : online ? "ok" : ""}" style="padding:3px 7px;font-size:10px;">${busy ? "Ocupada" : online ? "En línea" : "Off"}</span><strong>${escapeHtml(u.name || "Usuario")}</strong></div><span class="muted">Abrir ›</span>`;
-        row.onclick = () => {
-          const convId = [currentUser.uid, u.id].sort().join("_");
-          openConversation(convId, u, u.name || "Usuario");
-        };
-        wrap.appendChild(row);
-      });
-    }
-
     $("startMatchBtn").onclick = () => {
       const pool = allUsers.filter((u) => matchesGender(u) && isOnline(u) && !isBusy(u));
       if (!pool.length) return showToast("No hay nadie compatible libre ahora.");
@@ -1669,11 +1770,20 @@
       $("upFollowBtn").className = iFollow ? "btn ok" : "btn";
     }
 
-    function openUserProfileModal(u) {
+    async function openUserProfileModal(u) {
       selectedUser = u;
       const busy = isBusy(u);
       const online = isOnline(u);
-      $("upAvatar").innerHTML = u.photoURL ? `<img src="${u.photoURL}" />` : escapeHtml(firstChar(u.name));
+      const upAv = $("upAvatar");
+      if (u.photoURL) {
+        upAv.innerHTML = `<img src="${u.photoURL}" alt="Foto de perfil" />`;
+        upAv.onclick = () => openLightbox(u.photoURL);
+        $("upAvatarHint").textContent = "Toca la foto para verla en grande";
+      } else {
+        upAv.textContent = firstChar(u.name);
+        upAv.onclick = null;
+        $("upAvatarHint").textContent = "Sin foto de perfil aún";
+      }
       $("upName").textContent = u.name || "Usuario";
       const metaParts = [];
       if (u.country) metaParts.push(`🌍 ${u.country}`);
@@ -1693,12 +1803,29 @@
       if (!userPhotos.length) {
         pGrid.innerHTML = `<span class="muted" style="grid-column:1/-1;font-size:12px;">Aún no ha subido fotos.</span>`;
       } else {
-        userPhotos.forEach((p) => {
+        for (const p of userPhotos) {
+          const canSee = canViewUnlockedMedia(p);
           const cell = document.createElement("div");
           cell.className = "up-photo-cell";
-          cell.innerHTML = `<img src="${p.imageUrl}" />${p.isLocked ? `<div class="up-photo-lock">🔒</div>` : ""}`;
+          const imgEl = document.createElement("img");
+          imgEl.src = p.imageUrl;
+          cell.appendChild(imgEl);
+
+          if (p.isLocked && canSee) {
+            getPrivateImage(p.id).then((orig) => {
+              if (orig) imgEl.src = orig;
+            });
+            cell.onclick = () => openLightbox(imgEl.src);
+          } else if (p.isLocked && !canSee) {
+            const lock = document.createElement("div");
+            lock.className = "up-photo-lock";
+            lock.textContent = "🔒";
+            cell.appendChild(lock);
+          } else {
+            cell.onclick = () => openLightbox(imgEl.src);
+          }
           pGrid.appendChild(cell);
-        });
+        }
       }
       $("userProfileModal").classList.remove("hidden");
     }
@@ -1761,6 +1888,7 @@
         });
         if (privateImg) {
           await setDoc(doc(db, "media_private", ref.id), { ownerId: currentUser.uid, originalImage: privateImg, createdAt: serverTimestamp() });
+          privateImageCache.set(ref.id, privateImg);
         }
         $("postText").value = "";
         $("postFile").value = "";
@@ -1772,30 +1900,72 @@
       const q = query(collection(db, "media"), orderBy("createdAt", "desc"), limit(50));
       onSnapshot(q, (snap) => {
         allMedia = [];
-        const list = $("feedList");
-        list.innerHTML = "";
-        if (snap.empty) {
-          list.innerHTML = `<div class="glass card muted">Todavía no hay Momentos. ¡Publica el primero!</div>`;
-          return;
-        }
         snap.forEach((docSnap) => {
-          const m = docSnap.data();
-          allMedia.push({ id: docSnap.id, ...m });
-          const card = document.createElement("div");
-          card.className = "glass card";
-          let mediaHtml = "";
-          if (m.imageUrl) {
-            mediaHtml = m.isLocked
-              ? `<div class="locked-box"><img class="media-img" src="${m.imageUrl}" /><div class="locked-overlay"><span style="font-size:24px;">🔒</span><strong>Foto bloqueada</strong><span class="pill">💎 ${m.lockPrice}</span></div></div>`
-              : `<img class="media-img" src="${m.imageUrl}" />`;
-          }
-          card.innerHTML = `
-            <div class="row-between"><strong>${escapeHtml(m.ownerName || "Usuario")}</strong><button class="btn sm danger" data-report="${docSnap.id}">Reportar</button></div>
-            ${m.text ? `<p class="mt-8">${escapeHtml(m.text)}</p>` : ""}${mediaHtml}
-          `;
-          card.querySelector("[data-report]").onclick = () => { pendingReportMediaId = docSnap.id; $("reportModal").classList.remove("hidden"); };
-          list.appendChild(card);
+          allMedia.push({ id: docSnap.id, ...docSnap.data() });
         });
+        renderFeedItems();
+      });
+    }
+
+    function renderFeedItems() {
+      const list = $("feedList");
+      list.innerHTML = "";
+      if (!allMedia.length) {
+        list.innerHTML = `<div class="glass card muted">Todavía no hay Momentos. ¡Publica el primero!</div>`;
+        return;
+      }
+      const isAdminUser = userData?.role === "admin";
+      allMedia.forEach((m) => {
+        const isOwner = m.ownerId === currentUser?.uid;
+        const unlockedForMe = canViewUnlockedMedia(m);
+
+        const card = document.createElement("div");
+        card.className = "glass card";
+
+        const header = document.createElement("div");
+        header.className = "row-between";
+        header.innerHTML = `
+          <div class="row">
+            <strong>${escapeHtml(m.ownerName || "Usuario")}</strong>
+            ${isOwner ? `<span class="pill ok" style="padding:2px 7px;font-size:10px;">Tú</span>` : ""}
+            ${!isOwner && isAdminUser && m.isLocked ? `<span class="pill pink" style="padding:2px 7px;font-size:10px;">Admin · ${m.lockPrice} 💎</span>` : ""}
+          </div>
+          <button class="btn sm danger" data-report="${m.id}">Reportar</button>
+        `;
+        card.appendChild(header);
+
+        if (m.text) {
+          const p = document.createElement("p");
+          p.className = "mt-8";
+          p.textContent = m.text;
+          card.appendChild(p);
+        }
+
+        if (m.imageUrl) {
+          if (m.isLocked && !unlockedForMe) {
+            const lockedBox = document.createElement("div");
+            lockedBox.className = "locked-box";
+            lockedBox.innerHTML = `<img class="media-img" src="${m.imageUrl}" /><div class="locked-overlay"><span style="font-size:24px;">🔒</span><strong>Foto bloqueada</strong><span class="pill">💎 ${m.lockPrice}</span></div>`;
+            card.appendChild(lockedBox);
+          } else {
+            const imgEl = document.createElement("img");
+            imgEl.className = "media-img";
+            imgEl.src = m.imageUrl;
+            imgEl.onclick = () => openLightbox(imgEl.src);
+            card.appendChild(imgEl);
+            if (m.isLocked && unlockedForMe) {
+              getPrivateImage(m.id).then((orig) => {
+                if (orig) imgEl.src = orig;
+              });
+            }
+          }
+        }
+
+        card.querySelector("[data-report]").onclick = () => {
+          pendingReportMediaId = m.id;
+          $("reportModal").classList.remove("hidden");
+        };
+        list.appendChild(card);
       });
     }
 
@@ -1841,9 +2011,7 @@
       };
       $("chatEmojiBar").appendChild(cb);
     });
-    $("toggleChatEmojiBtn").onclick = () => {
-      $("chatEmojiBar").classList.toggle("hidden");
-    };
+    $("toggleChatEmojiBtn").onclick = () => $("chatEmojiBar").classList.toggle("hidden");
 
     GIFTS.forEach((g) => {
       const el = document.createElement("div");
@@ -1854,32 +2022,48 @@
     });
     $("openGiftsBtn").onclick = () => $("giftsModal").classList.remove("hidden");
     $("closeGiftsBtn").onclick = () => $("giftsModal").classList.add("hidden");
-    $("joinGlobalBtn").onclick = () => openConversation("global", null, "Global");
     $("callPeerBtn").onclick = () => { if (activePeer) startVideoCall(activePeer); };
 
-    async function openConversation(convId, peerObj = null, title = "Global") {
-      activeConvId = convId; activePeer = peerObj;
-      $("chatHeader").innerHTML = `Sala activa: <strong>${escapeHtml(title)}</strong>`;
-      $("callPeerBtn").classList.toggle("hidden", !peerObj);
+    async function openConversation(convId, peerObj, title) {
+      if (!peerObj) return showChatInbox();
+      activeConvId = convId;
+      activePeer = peerObj;
+
+      $("chatInboxPanel").classList.add("hidden");
+      $("chatThreadPanel").classList.remove("hidden");
+
+      const busy = isBusy(peerObj);
+      const online = isOnline(peerObj);
+      $("threadAvatar").innerHTML = peerObj.photoURL ? `<img src="${peerObj.photoURL}" alt="" />` : escapeHtml(firstChar(peerObj.name));
+      $("threadAvatar").style.cursor = peerObj.photoURL ? "pointer" : "default";
+      $("threadAvatar").onclick = peerObj.photoURL ? () => openLightbox(peerObj.photoURL) : null;
+      $("threadPeerName").textContent = title || peerObj.name || "Usuario";
+      $("threadPeerStatus").textContent = busy ? "● Ocupada" : online ? "● En línea" : "● Desconectado";
+      $("threadPeerStatus").style.color = busy ? "var(--busy)" : online ? "var(--ok)" : "var(--muted)";
+
       if (unsubMsgs) unsubMsgs();
-      if (convId !== "global" && peerObj) {
-        const ref = doc(db, "conversations", convId);
-        if (!(await getDoc(ref)).exists()) await setDoc(ref, { participants: [currentUser.uid, peerObj.id], updatedAt: serverTimestamp() });
+      const ref = doc(db, "conversations", convId);
+      if (!(await getDoc(ref)).exists()) {
+        await setDoc(ref, {
+          participants: [currentUser.uid, peerObj.id],
+          lastMessage: "",
+          updatedAt: serverTimestamp()
+        });
       }
-      const q = query(collection(db, "conversations", convId, "messages"), orderBy("createdAt", "asc"), limit(60));
+      const q = query(collection(db, "conversations", convId, "messages"), orderBy("createdAt", "asc"), limit(80));
       unsubMsgs = onSnapshot(q, (snap) => {
         const box = $("msgList");
         box.innerHTML = "";
-        if (snap.empty) { box.innerHTML = `<div class="muted">No hay mensajes aún en ${escapeHtml(title)}.</div>`; return; }
+        if (snap.empty) {
+          box.innerHTML = `<div class="muted" style="text-align:center;margin-top:20px;">Inicia la conversación con ${escapeHtml(title)}.</div>`;
+          return;
+        }
         snap.forEach((d) => {
           const m = d.data();
           const isMe = m.senderId === currentUser.uid;
           const div = document.createElement("div");
           div.className = "msg" + (isMe ? " me" : "");
-          if (!isMe && convId === "global" && m.senderName) {
-            const s = document.createElement("span"); s.className = "sender"; s.textContent = m.senderName; div.appendChild(s);
-          }
-          const txt = document.createElement("span"); txt.textContent = m.text; div.appendChild(txt);
+          div.textContent = m.text;
           box.appendChild(div);
         });
         box.scrollTop = box.scrollHeight;
@@ -1887,12 +2071,20 @@
     }
 
     async function sendMessage(text) {
+      if (!activeConvId || !activePeer) return;
       const clean = (text || $("msgInput").value).trim();
       if (!clean) return;
       try {
         await addDoc(collection(db, "conversations", activeConvId, "messages"), {
-          senderId: currentUser.uid, senderName: userData.name || "Usuario", text: clean, createdAt: serverTimestamp()
+          senderId: currentUser.uid,
+          senderName: userData.name || "Usuario",
+          text: clean,
+          createdAt: serverTimestamp()
         });
+        await updateDoc(doc(db, "conversations", activeConvId), {
+          lastMessage: clean,
+          updatedAt: serverTimestamp()
+        }).catch(() => {});
         $("msgInput").value = "";
       } catch (err) { showToast("No se pudo enviar: " + err.message); }
     }
@@ -1914,8 +2106,9 @@
       pc.onconnectionstatechange = () => { if (["disconnected", "failed", "closed"].includes(pc.connectionState)) endCall(false); };
     }
     async function startVideoCall(peer) {
-      const rate = Number(peer.pricePerMin ?? DEFAULT_RATE_PER_MIN);
-      if (rate > 0 && Number(userData?.diamonds || 0) < rate) {
+      const callerIsFemale = userData?.gender === "female";
+      const rate = callerIsFemale ? 0 : Number(peer.pricePerMin ?? DEFAULT_RATE_PER_MIN);
+      if (!callerIsFemale && rate > 0 && Number(userData?.diamonds || 0) < rate) {
         showToast(`Necesitas al menos ${rate} 💎 para iniciar esta llamada.`);
         return showView("viewRecharge", "viewProfile");
       }
@@ -1925,7 +2118,7 @@
         const callRef = doc(collection(db, "calls"));
         activeCallId = callRef.id;
         $("callPeerName").textContent = peer.name || "Usuario";
-        $("callStatus").textContent = "Llamando...";
+        $("callStatus").textContent = callerIsFemale ? "Llamando (gratis)..." : "Llamando...";
         $("callOverlay").classList.remove("hidden");
         const offerC = collection(callRef, "offerCandidates");
         const answerC = collection(callRef, "answerCandidates");
@@ -1946,7 +2139,7 @@
           }
           if (!pc.currentRemoteDescription && d.answer) {
             pc.setRemoteDescription(new RTCSessionDescription(d.answer)).catch(() => {});
-            startBilling(peer.id, rate);
+            if (!callerIsFemale) startBilling(peer.id, rate);
           }
         });
         unsubIce = onSnapshot(answerC, (snap) => {
