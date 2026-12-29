@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ORBYA</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1a0930" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="id-1b99-1-image.jpg" />
   <style>
     :root {
       --bg-1: #090412;
@@ -617,6 +622,7 @@
         <textarea id="profBioInput" rows="2" placeholder="Cuéntales algo breve..."></textarea>
         <button id="saveProfileBtn" class="btn primary mt-12">Guardar cambios</button>
         <button id="logoutBtn" class="btn danger mt-8">Cerrar sesión</button>
+        <button id="deleteAccountBtn" class="btn sm mt-12" style="width:100%;color:#ff7c73;border-color:rgba(255,69,58,0.35);background:transparent;">Eliminar mi cuenta permanentemente</button>
       </div>
     </section>
 
@@ -911,7 +917,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
     import {
       getAuth, onAuthStateChanged, signInWithEmailAndPassword,
-      createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut
+      createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut, deleteUser
     } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
     import {
       getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, increment,
@@ -1100,7 +1106,6 @@
     }
 
     async function chargeOneMinute(peerUid, rate) {
-      // Las mujeres NUNCA pagan diamantes al iniciar llamada
       if (userData?.gender === "female") return true;
       if (!rate || rate <= 0) return true;
       const myRef = doc(db, "users", currentUser.uid);
@@ -1399,6 +1404,30 @@
       signOut(auth);
     };
 
+    $("deleteAccountBtn").onclick = async () => {
+      if (!currentUser) return;
+      const ok = confirm("¿Seguro que quieres eliminar tu cuenta? Se borrará tu perfil y no se puede deshacer.");
+      if (!ok) return;
+      try {
+        const uid = currentUser.uid;
+        if (presenceTimer) clearInterval(presenceTimer);
+        await deleteDoc(doc(db, "users", uid)).catch(() => {});
+        await deleteDoc(doc(db, "verifications", uid)).catch(() => {});
+        await deleteUser(currentUser);
+        showToast("Tu cuenta fue eliminada.");
+      } catch (err) {
+        if (err?.code === "auth/requires-recent-login") {
+          showToast("Por seguridad, cierra sesión, vuelve a entrar e inténtalo de nuevo.");
+        } else {
+          showToast("No se pudo eliminar: " + (err?.message || err));
+        }
+      }
+    };
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
     function updateMySocialStats() {
       if (!currentUser) return;
       $("statFollowing").textContent = getFollowingIds(currentUser.uid).length;
@@ -1487,7 +1516,6 @@
       $("mainApp").classList.remove("hidden");
       renderOwnProfile();
 
-      // Si no tiene sexo registrado (por ejemplo, creó cuenta con Google), se lo pide ahí mismo
       if (!userData.gender) {
         $("setupCountry").value = userData.country || "";
         $("setupDob").value = userData.dob || "";
@@ -1644,7 +1672,6 @@
       wrap.innerHTML = "";
       const seenPeers = new Set();
 
-      // Primero conversaciones existentes ordenadas por mensaje más reciente
       myConvs.forEach((c) => {
         const peerId = (c.participants || []).find((id) => id !== currentUser?.uid);
         if (!peerId) return;
@@ -1654,7 +1681,6 @@
         wrap.appendChild(buildConvRow(u, c.lastMessage || "Toca para escribir..."));
       });
 
-      // Luego usuarios compatibles para iniciar chat nuevo
       const suggested = allUsers.filter((u) => matchesGender(u) && !seenPeers.has(u.id));
       if (suggested.length) {
         const lbl = document.createElement("div");
