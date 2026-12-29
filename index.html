@@ -262,6 +262,8 @@
       position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
       background: rgba(0,0,0,0.48); backdrop-filter: blur(6px);
     }
+    .post-preview-wrap { position: relative; margin-top: 8px; }
+    .post-preview-wrap img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px; display: block; border: 1px solid var(--border); }
 
     /* Chat WhatsApp / Messenger style */
     .conv-item {
@@ -332,7 +334,7 @@
     .toast {
       position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
       background: rgba(20, 10, 34, 0.96); border: 1px solid var(--border);
-      padding: 10px 16px; border-radius: 999px; font-size: 13px; z-index: 250; text-align: center;
+      padding: 10px 16px; border-radius: 999px; font-size: 13px; z-index: 280; text-align: center;
     }
 
     .modal-bg {
@@ -341,9 +343,27 @@
     }
     .modal { width: 100%; max-width: 430px; max-height: 90vh; overflow-y: auto; padding: 18px; }
 
-    /* Photo Lightbox */
-    #photoLightbox { z-index: 220; background: rgba(0,0,0,0.92); }
-    #photoLightbox img { max-width: 100%; max-height: 82vh; border-radius: 16px; object-fit: contain; }
+    /* Cropper Modal */
+    #cropModal { z-index: 240; }
+    .crop-stage {
+      width: 280px; height: 280px; margin: 12px auto 0; border-radius: 16px; overflow: hidden;
+      background: #0b0514; border: 1.5px solid rgba(255,255,255,0.28); touch-action: none; position: relative;
+      cursor: grab;
+    }
+    .crop-stage:active { cursor: grabbing; }
+    .crop-stage canvas { width: 100%; height: 100%; display: block; }
+    .range-input { width: 100%; accent-color: var(--pink); margin-top: 4px; }
+
+    /* Photo Lightbox with Zoom */
+    #photoLightbox { z-index: 260; background: rgba(0,0,0,0.94); flex-direction: column; gap: 12px; }
+    .lightbox-stage {
+      width: 100%; height: 74vh; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      touch-action: none;
+    }
+    #lightboxImg {
+      max-width: 100%; max-height: 74vh; border-radius: 14px; object-fit: contain;
+      transform-origin: center center; transition: transform 0.1s ease-out; cursor: grab; user-select: none;
+    }
 
     /* Active Video Call */
     .call-overlay { position: fixed; inset: 0; background: #000; z-index: 100; display: flex; flex-direction: column; justify-content: space-between; }
@@ -416,7 +436,7 @@
     </div>
   </div>
 
-  <!-- ONBOARDING MODAL (OBLIGATORIO SI FALTA SEXO, EJ. AL ENTRAR CON GOOGLE) -->
+  <!-- ONBOARDING MODAL -->
   <div id="genderSetupModal" class="modal-bg hidden" style="z-index: 150;">
     <div class="glass modal">
       <h3 style="text-align:center;">Completa tu cuenta 18+</h3>
@@ -472,6 +492,13 @@
         <div class="row mt-8">
           <input id="postFile" type="file" accept="image/*" class="input" style="padding:8px;" />
         </div>
+        <div id="postPreviewWrap" class="post-preview-wrap hidden">
+          <img id="postPreviewImg" alt="Vista previa" />
+          <div class="row mt-8">
+            <button id="reCropPostBtn" type="button" class="btn sm">✂️ Recortar / Zoom</button>
+            <button id="clearPostImgBtn" type="button" class="btn sm danger">Quitar</button>
+          </div>
+        </div>
         <div class="row mt-8">
           <select id="postLock" style="max-width:155px;">
             <option value="0">Gratis (público)</option>
@@ -499,9 +526,8 @@
       </div>
     </section>
 
-    <!-- 4. CHAT (ESTILO WHATSAPP / MESSENGER, 1 A 1) -->
+    <!-- 4. CHAT -->
     <section id="viewChat" class="hidden">
-      <!-- Lista de chats -->
       <div id="chatInboxPanel" class="glass card">
         <div class="row-between">
           <strong style="font-size:16px;">Chats</strong>
@@ -510,7 +536,6 @@
         <div id="convListWrap" class="mt-12"></div>
       </div>
 
-      <!-- Hilo de conversación privada -->
       <div id="chatThreadPanel" class="glass card hidden">
         <div class="chat-header-bar">
           <div class="row" style="min-width:0;flex:1;">
@@ -537,7 +562,7 @@
       </div>
     </section>
 
-    <!-- 5. PERFIL -->
+    <!-- 5. PERFIL (LIMPIO) -->
     <section id="viewProfile" class="hidden">
       <div class="glass card">
         <div class="row" style="gap:12px;">
@@ -593,9 +618,23 @@
           <span>🪪 Verificación 18+ (Dual-Selfie)</span>
           <span>›</span>
         </div>
+        <div class="menu-row" id="openSettingsRow">
+          <span>⚙️ Ajustes</span>
+          <span>›</span>
+        </div>
         <div class="menu-row hidden" id="openAdminRow">
           <span>🛡️ Panel Admin</span>
           <span>›</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. AJUSTES (EDITAR PERFIL + CUENTA) -->
+    <section id="viewSettings" class="hidden">
+      <div class="glass card">
+        <div class="row-between">
+          <h3>⚙️ Ajustes</h3>
+          <button class="btn sm" id="backFromSettingsBtn">Volver</button>
         </div>
       </div>
 
@@ -610,8 +649,15 @@
           <option value="male">Hombre (veré solo mujeres)</option>
           <option value="female">Mujer (veré solo hombres)</option>
         </select>
-        <label>Foto de perfil (sale en tu tarjeta)</label>
+        <label>Foto de perfil (recorta y haz zoom antes de guardar)</label>
         <input id="profPhotoInput" type="file" accept="image/*" class="input" style="padding:8px;" />
+        <div id="profPhotoPreviewWrap" class="post-preview-wrap hidden">
+          <img id="profPhotoPreviewImg" style="max-height:160px;width:160px;margin:0 auto;border-radius:50%;" alt="Nueva foto" />
+          <div class="row mt-8" style="justify-content:center;">
+            <button id="reCropProfBtn" type="button" class="btn sm">✂️ Recortar / Zoom</button>
+            <button id="clearProfImgBtn" type="button" class="btn sm danger">Quitar</button>
+          </div>
+        </div>
         <label>País</label>
         <input id="profCountryInput" class="input" placeholder="Ej. Perú, Ecuador..." />
         <label>Fecha de nacimiento (para mostrar tu edad)</label>
@@ -621,8 +667,13 @@
         <label>Bio</label>
         <textarea id="profBioInput" rows="2" placeholder="Cuéntales algo breve..."></textarea>
         <button id="saveProfileBtn" class="btn primary mt-12">Guardar cambios</button>
-        <button id="logoutBtn" class="btn danger mt-8">Cerrar sesión</button>
-        <button id="deleteAccountBtn" class="btn sm mt-12" style="width:100%;color:#ff7c73;border-color:rgba(255,69,58,0.35);background:transparent;">Eliminar mi cuenta permanentemente</button>
+      </div>
+
+      <div class="glass card">
+        <strong>Cuenta</strong>
+        <p class="muted mt-8" style="font-size:12px;">Sesión actual: <span id="settingsEmailText">-</span></p>
+        <button id="logoutBtn" class="btn danger mt-12">Cerrar sesión</button>
+        <button id="deleteAccountBtn" class="btn sm mt-8" style="width:100%;color:#ff7c73;border-color:rgba(255,69,58,0.35);background:transparent;">Eliminar mi cuenta permanentemente</button>
       </div>
     </section>
 
@@ -782,6 +833,23 @@
     </nav>
   </div>
 
+  <!-- CROP & ZOOM MODAL (ANTES DE SUBIR FOTO) -->
+  <div id="cropModal" class="modal-bg hidden">
+    <div class="glass modal" style="text-align:center;">
+      <strong id="cropModalTitle">Recortar y ajustar foto</strong>
+      <p class="muted" style="font-size:12px;margin-top:4px;">Arrastra la imagen para encuadrar y usa el zoom.</p>
+      <div id="cropStage" class="crop-stage">
+        <canvas id="cropCanvas" width="560" height="560"></canvas>
+      </div>
+      <label style="text-align:left;margin-top:12px;">Zoom: <span id="cropZoomLabel">1.0x</span></label>
+      <input id="cropZoomRange" class="range-input" type="range" min="1" max="3" step="0.02" value="1" />
+      <div class="row mt-12">
+        <button id="cropCancelBtn" class="btn" type="button">Cancelar</button>
+        <button id="cropConfirmBtn" class="btn primary" type="button">Usar esta foto</button>
+      </div>
+    </div>
+  </div>
+
   <!-- PUBLIC PROFILE MODAL -->
   <div id="userProfileModal" class="modal-bg hidden">
     <div class="glass modal" style="text-align:center;">
@@ -821,10 +889,17 @@
     </div>
   </div>
 
-  <!-- PHOTO LIGHTBOX -->
-  <div id="photoLightbox" class="modal-bg hidden" style="flex-direction:column;gap:12px;">
-    <img id="lightboxImg" src="" alt="Foto" />
-    <button id="closeLightboxBtn" class="btn sm white">Cerrar</button>
+  <!-- PHOTO LIGHTBOX WITH ZOOM -->
+  <div id="photoLightbox" class="modal-bg hidden">
+    <div id="lightboxStage" class="lightbox-stage">
+      <img id="lightboxImg" src="" alt="Foto" />
+    </div>
+    <div class="row" style="justify-content:center;">
+      <button id="lbZoomOutBtn" class="btn sm" type="button">−</button>
+      <button id="lbZoomResetBtn" class="btn sm" type="button">1x</button>
+      <button id="lbZoomInBtn" class="btn sm" type="button">+</button>
+      <button id="closeLightboxBtn" class="btn sm white" type="button">Cerrar</button>
+    </div>
   </div>
 
   <!-- SOCIAL LIST MODAL -->
@@ -981,6 +1056,12 @@
     let activeCallId = null, incomingCall = null;
     let camStream = null, selfieFrontData = "", selfieLeftData = "";
 
+    // Cropped upload states
+    let croppedPostData = "";
+    let croppedPostRawFile = null;
+    let croppedProfData = "";
+    let croppedProfRawFile = null;
+
     const firebaseConfig = {
       apiKey: "AIzaSyC_H9UVN2P_3QDg1A1XRy7DxJ4p9kKY-xI",
       authDomain: "orbya-web.firebaseapp.com",
@@ -1003,13 +1084,185 @@
       setTimeout(() => t.classList.add("hidden"), 3200);
     };
 
+    // === LIGHTBOX WITH ZOOM & PAN ===
+    let lbScale = 1, lbX = 0, lbY = 0, lbDragging = false, lbStartX = 0, lbStartY = 0;
+    function applyLbTransform() {
+      $("lightboxImg").style.transform = `translate(${lbX}px, ${lbY}px) scale(${lbScale})`;
+      $("lbZoomResetBtn").textContent = `${lbScale.toFixed(1).replace(/\.0$/, "")}x`;
+    }
     function openLightbox(src) {
       if (!src) return;
+      lbScale = 1; lbX = 0; lbY = 0;
       $("lightboxImg").src = src;
+      applyLbTransform();
       $("photoLightbox").classList.remove("hidden");
     }
+    $("lbZoomInBtn").onclick = () => { lbScale = Math.min(4, +(lbScale + 0.5).toFixed(2)); applyLbTransform(); };
+    $("lbZoomOutBtn").onclick = () => {
+      lbScale = Math.max(1, +(lbScale - 0.5).toFixed(2));
+      if (lbScale === 1) { lbX = 0; lbY = 0; }
+      applyLbTransform();
+    };
+    $("lbZoomResetBtn").onclick = () => { lbScale = 1; lbX = 0; lbY = 0; applyLbTransform(); };
+    $("lightboxImg").ondblclick = () => {
+      if (lbScale > 1) { lbScale = 1; lbX = 0; lbY = 0; } else { lbScale = 2.2; }
+      applyLbTransform();
+    };
+    $("lightboxStage").addEventListener("pointerdown", (e) => {
+      if (lbScale <= 1) return;
+      lbDragging = true; lbStartX = e.clientX - lbX; lbStartY = e.clientY - lbY;
+      $("lightboxStage").setPointerCapture(e.pointerId);
+    });
+    $("lightboxStage").addEventListener("pointermove", (e) => {
+      if (!lbDragging) return;
+      lbX = e.clientX - lbStartX; lbY = e.clientY - lbStartY;
+      applyLbTransform();
+    });
+    $("lightboxStage").addEventListener("pointerup", () => { lbDragging = false; });
     $("closeLightboxBtn").onclick = () => $("photoLightbox").classList.add("hidden");
     $("photoLightbox").onclick = (e) => { if (e.target === $("photoLightbox")) $("photoLightbox").classList.add("hidden"); };
+
+    // === CROP & ZOOM MODAL (BEFORE UPLOAD) ===
+    const cropCanvas = $("cropCanvas");
+    const cropCtx = cropCanvas.getContext("2d");
+    let cropImg = null, cropZoom = 1, cropOffsetX = 0, cropOffsetY = 0;
+    let cropDragging = false, cropDragX = 0, cropDragY = 0;
+    let cropOutSize = 640, cropCallback = null;
+
+    function drawCropCanvas() {
+      const cw = cropCanvas.width, ch = cropCanvas.height;
+      cropCtx.fillStyle = "#0b0514";
+      cropCtx.fillRect(0, 0, cw, ch);
+      if (!cropImg) return;
+      const baseScale = Math.max(cw / cropImg.width, ch / cropImg.height);
+      const scale = baseScale * cropZoom;
+      const dw = cropImg.width * scale;
+      const dh = cropImg.height * scale;
+      const maxX = Math.max(0, (dw - cw) / 2);
+      const maxY = Math.max(0, (dh - ch) / 2);
+      cropOffsetX = Math.max(-maxX, Math.min(maxX, cropOffsetX));
+      cropOffsetY = Math.max(-maxY, Math.min(maxY, cropOffsetY));
+      const dx = (cw - dw) / 2 + cropOffsetX;
+      const dy = (ch - dh) / 2 + cropOffsetY;
+      cropCtx.drawImage(cropImg, dx, dy, dw, dh);
+    }
+
+    function openCropModal(file, title, outSize, onConfirm) {
+      if (!file) return;
+      cropOutSize = outSize;
+      cropCallback = onConfirm;
+      $("cropModalTitle").textContent = title || "Recortar y ajustar foto";
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          cropImg = img;
+          cropZoom = 1;
+          cropOffsetX = 0;
+          cropOffsetY = 0;
+          $("cropZoomRange").value = "1";
+          $("cropZoomLabel").textContent = "1.0x";
+          drawCropCanvas();
+          $("cropModal").classList.remove("hidden");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    $("cropZoomRange").oninput = () => {
+      cropZoom = Number($("cropZoomRange").value);
+      $("cropZoomLabel").textContent = `${cropZoom.toFixed(1)}x`;
+      drawCropCanvas();
+    };
+    const cropStage = $("cropStage");
+    cropStage.addEventListener("pointerdown", (e) => {
+      cropDragging = true; cropDragX = e.clientX; cropDragY = e.clientY;
+      cropStage.setPointerCapture(e.pointerId);
+    });
+    cropStage.addEventListener("pointermove", (e) => {
+      if (!cropDragging) return;
+      const rect = cropStage.getBoundingClientRect();
+      const ratio = cropCanvas.width / rect.width;
+      cropOffsetX += (e.clientX - cropDragX) * ratio;
+      cropOffsetY += (e.clientY - cropDragY) * ratio;
+      cropDragX = e.clientX; cropDragY = e.clientY;
+      drawCropCanvas();
+    });
+    cropStage.addEventListener("pointerup", () => { cropDragging = false; });
+    cropStage.addEventListener("pointercancel", () => { cropDragging = false; });
+
+    $("cropCancelBtn").onclick = () => { $("cropModal").classList.add("hidden"); };
+    $("cropConfirmBtn").onclick = () => {
+      const out = document.createElement("canvas");
+      out.width = cropOutSize; out.height = cropOutSize;
+      out.getContext("2d").drawImage(cropCanvas, 0, 0, cropOutSize, cropOutSize);
+      const dataUrl = out.toDataURL("image/jpeg", 0.78);
+      $("cropModal").classList.add("hidden");
+      if (cropCallback) cropCallback(dataUrl);
+    };
+
+    function dataUrlToBlurredDataUrl(dataUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          c.width = 48; c.height = 48;
+          const ctx = c.getContext("2d");
+          ctx.filter = "blur(4px)";
+          ctx.drawImage(img, 0, 0, 48, 48);
+          resolve(c.toDataURL("image/jpeg", 0.45));
+        };
+        img.src = dataUrl;
+      });
+    }
+
+    // Input change handlers for Momentos & Profile Photo
+    $("postFile").onchange = () => {
+      const file = $("postFile").files[0];
+      if (!file) return;
+      croppedPostRawFile = file;
+      openCropModal(file, "Recortar foto de Momento", 640, (dataUrl) => {
+        croppedPostData = dataUrl;
+        $("postPreviewImg").src = dataUrl;
+        $("postPreviewWrap").classList.remove("hidden");
+      });
+    };
+    $("reCropPostBtn").onclick = () => {
+      if (croppedPostRawFile) {
+        openCropModal(croppedPostRawFile, "Recortar foto de Momento", 640, (dataUrl) => {
+          croppedPostData = dataUrl;
+          $("postPreviewImg").src = dataUrl;
+        });
+      }
+    };
+    $("clearPostImgBtn").onclick = () => {
+      croppedPostData = ""; croppedPostRawFile = null; $("postFile").value = "";
+      $("postPreviewWrap").classList.add("hidden");
+    };
+
+    $("profPhotoInput").onchange = () => {
+      const file = $("profPhotoInput").files[0];
+      if (!file) return;
+      croppedProfRawFile = file;
+      openCropModal(file, "Recortar foto de perfil", 360, (dataUrl) => {
+        croppedProfData = dataUrl;
+        $("profPhotoPreviewImg").src = dataUrl;
+        $("profPhotoPreviewWrap").classList.remove("hidden");
+      });
+    };
+    $("reCropProfBtn").onclick = () => {
+      if (croppedProfRawFile) {
+        openCropModal(croppedProfRawFile, "Recortar foto de perfil", 360, (dataUrl) => {
+          croppedProfData = dataUrl;
+          $("profPhotoPreviewImg").src = dataUrl;
+        });
+      }
+    };
+    $("clearProfImgBtn").onclick = () => {
+      croppedProfData = ""; croppedProfRawFile = null; $("profPhotoInput").value = "";
+      $("profPhotoPreviewWrap").classList.add("hidden");
+    };
 
     window.addEventListener("load", () => {
       setTimeout(() => {
@@ -1098,10 +1351,7 @@
     let billingStarted = false;
 
     function stopBilling() {
-      if (billingTimer) {
-        clearInterval(billingTimer);
-        billingTimer = null;
-      }
+      if (billingTimer) { clearInterval(billingTimer); billingTimer = null; }
       billingStarted = false;
     }
 
@@ -1129,12 +1379,10 @@
       if (!rate || rate <= 0) return;
       const ok = await chargeOneMinute(peerUid, rate);
       if (!ok) return;
-      billingTimer = setInterval(() => {
-        chargeOneMinute(peerUid, rate);
-      }, 60000);
+      billingTimer = setInterval(() => { chargeOneMinute(peerUid, rate); }, 60000);
     }
 
-    const ALL_VIEWS = ["viewPopular", "viewFeed", "viewMatch", "viewChat", "viewProfile", "viewRecharge", "viewWithdraw", "viewVerify", "viewAdmin"];
+    const ALL_VIEWS = ["viewPopular", "viewFeed", "viewMatch", "viewChat", "viewProfile", "viewSettings", "viewRecharge", "viewWithdraw", "viewVerify", "viewAdmin"];
     function showView(viewId, activeNavId = null) {
       ALL_VIEWS.forEach((id) => $(id).classList.toggle("hidden", id !== viewId));
       if (activeNavId) {
@@ -1158,6 +1406,8 @@
     $("openVerifyRow").onclick = () => showView("viewVerify", "viewProfile");
     $("goVerifyTile").onclick = () => showView("viewVerify", "viewProfile");
     $("backFromVerifyBtn").onclick = () => showView("viewProfile", "viewProfile");
+    $("openSettingsRow").onclick = () => showView("viewSettings", "viewProfile");
+    $("backFromSettingsBtn").onclick = () => showView("viewProfile", "viewProfile");
     $("openAdminRow").onclick = () => showView("viewAdmin", "viewProfile");
     $("backFromAdminBtn").onclick = () => showView("viewProfile", "viewProfile");
 
@@ -1167,10 +1417,7 @@
       catch { showToast("Copia manualmente: " + BINANCE_PAY_ID); }
     };
 
-    $("currencySelect").onchange = () => {
-      activeCurrency = $("currencySelect").value;
-      renderPacks();
-    };
+    $("currencySelect").onchange = () => { activeCurrency = $("currencySelect").value; renderPacks(); };
 
     function renderPacks() {
       const grid = $("packsGrid");
@@ -1203,16 +1450,10 @@
       if (!ref) return showToast("Ingresa el número de operación o comprobante.");
       try {
         await addDoc(collection(db, "recharges"), {
-          uid: currentUser.uid,
-          userName: userData.name || "Usuario",
-          packId: selectedPack.id,
-          diamonds: selectedPack.diamonds,
-          priceUsd: selectedPack.priceUsd,
-          currency: activeCurrency,
-          method: "binance",
-          paymentRef: ref,
-          status: "pending",
-          createdAt: serverTimestamp()
+          uid: currentUser.uid, userName: userData.name || "Usuario",
+          packId: selectedPack.id, diamonds: selectedPack.diamonds, priceUsd: selectedPack.priceUsd,
+          currency: activeCurrency, method: "binance", paymentRef: ref,
+          status: "pending", createdAt: serverTimestamp()
         });
         $("rechargeRefInput").value = "";
         showToast("Solicitud enviada. El admin verificará y acreditará tus 💎.");
@@ -1240,12 +1481,9 @@
       const curr = $("wdCurrencySelect").value;
       if (amount < MIN_WITHDRAW_DIAMONDS) return showToast(`Mínimo ${MIN_WITHDRAW_DIAMONDS} 💎.`);
       if (amount > (userData.diamonds || 0)) return showToast("No tienes suficientes diamantes.");
-
       let payoutDetails = "";
       if (method === "bank") {
-        const b = $("wdBankName").value.trim();
-        const a = $("wdAccountNum").value.trim();
-        const h = $("wdHolderName").value.trim();
+        const b = $("wdBankName").value.trim(), a = $("wdAccountNum").value.trim(), h = $("wdHolderName").value.trim();
         if (!b || !a || !h) return showToast("Completa todos los datos bancarios.");
         payoutDetails = `Banco: ${b} | Cuenta: ${a} | Titular: ${h}`;
       } else {
@@ -1253,20 +1491,12 @@
         if (!dest) return showToast("Ingresa tu Binance Pay ID o correo.");
         payoutDetails = `Binance: ${dest}`;
       }
-
       const usdNet = Number((amount * DIAMOND_BASE_USD * CREATOR_SHARE).toFixed(2));
       try {
         await addDoc(collection(db, "withdrawals"), {
-          uid: currentUser.uid,
-          userName: userData.name || "Usuario",
-          diamonds: amount,
-          usdNet,
-          currency: curr,
-          payoutEstimate: formatMoney(usdNet, curr),
-          method,
-          payoutDetails,
-          status: "pending",
-          createdAt: serverTimestamp()
+          uid: currentUser.uid, userName: userData.name || "Usuario",
+          diamonds: amount, usdNet, currency: curr, payoutEstimate: formatMoney(usdNet, curr),
+          method, payoutDetails, status: "pending", createdAt: serverTimestamp()
         });
         await updateDoc(doc(db, "users", currentUser.uid), { diamonds: increment(-amount) });
         $("wdAmountInput").value = "";
@@ -1277,25 +1507,18 @@
 
     $("tabLogin").onclick = () => {
       isRegisterMode = false;
-      $("tabLogin").classList.add("active");
-      $("tabRegister").classList.remove("active");
-      $("registerFields").classList.add("hidden");
-      $("authTermsWrap").classList.add("hidden");
+      $("tabLogin").classList.add("active"); $("tabRegister").classList.remove("active");
+      $("registerFields").classList.add("hidden"); $("authTermsWrap").classList.add("hidden");
       $("authSubmitBtn").textContent = "Entrar";
     };
     $("tabRegister").onclick = () => {
       isRegisterMode = true;
-      $("tabRegister").classList.add("active");
-      $("tabLogin").classList.remove("active");
-      $("registerFields").classList.remove("hidden");
-      $("authTermsWrap").classList.remove("hidden");
+      $("tabRegister").classList.add("active"); $("tabLogin").classList.remove("active");
+      $("registerFields").classList.remove("hidden"); $("authTermsWrap").classList.remove("hidden");
       $("authSubmitBtn").textContent = "Crear cuenta 18+";
     };
 
-    function isAdult(dobStr) {
-      const age = calcAge(dobStr);
-      return age !== null && age >= 18;
-    }
+    function isAdult(dobStr) { const age = calcAge(dobStr); return age !== null && age >= 18; }
 
     async function ensureUserDoc(user, extra = {}) {
       const ref = doc(db, "users", user.uid);
@@ -1305,21 +1528,10 @@
           uid: user.uid,
           name: extra.name || user.displayName || user.email.split("@")[0],
           email: user.email,
-          gender: extra.gender || "",
-          country: extra.country || "",
-          dob: extra.dob || "",
-          bio: "",
-          photoURL: "",
-          pricePerMin: DEFAULT_RATE_PER_MIN,
-          role: "user",
-          diamonds: 0,
-          ageVerified: false,
-          verificationStatus: "unsubmitted",
-          status: "active",
-          dnd: false,
-          inCall: false,
-          lastSeenMs: Date.now(),
-          createdAt: serverTimestamp()
+          gender: extra.gender || "", country: extra.country || "", dob: extra.dob || "",
+          bio: "", photoURL: "", pricePerMin: DEFAULT_RATE_PER_MIN,
+          role: "user", diamonds: 0, ageVerified: false, verificationStatus: "unsubmitted",
+          status: "active", dnd: false, inCall: false, lastSeenMs: Date.now(), createdAt: serverTimestamp()
         });
       }
       return (await getDoc(ref)).data();
@@ -1345,14 +1557,11 @@
 
     $("authForm").onsubmit = async (e) => {
       e.preventDefault();
-      const email = $("authEmail").value.trim();
-      const pass = $("authPass").value;
+      const email = $("authEmail").value.trim(), pass = $("authPass").value;
       try {
         if (isRegisterMode) {
           const name = Array.from($("regName").value.trim()).slice(0, 32).join("");
-          const gender = $("regGender").value;
-          const country = $("regCountry").value.trim();
-          const dob = $("regDob").value;
+          const gender = $("regGender").value, country = $("regCountry").value.trim(), dob = $("regDob").value;
           if (!gender) return showToast("Selecciona tu sexo (Hombre o Mujer).");
           if (!isAdult(dob)) return showToast("Solo mayores de 18 años.");
           if (!$("auth18Check").checked) return showToast("Confirma que eres 18+.");
@@ -1373,9 +1582,7 @@
     };
 
     $("saveSetupBtn").onclick = async () => {
-      const gender = $("setupGender").value;
-      const country = $("setupCountry").value.trim().slice(0, 32);
-      const dob = $("setupDob").value;
+      const gender = $("setupGender").value, country = $("setupCountry").value.trim().slice(0, 32), dob = $("setupDob").value;
       if (!gender) return showToast("Selecciona tu sexo (Hombre o Mujer).");
       if (dob && !isAdult(dob)) return showToast("Debes ser mayor de 18 años.");
       if (!$("setup18Check").checked) return showToast("Confirma que eres mayor de 18 años.");
@@ -1386,17 +1593,12 @@
         await updateDoc(doc(db, "users", currentUser.uid), upd);
         userData = { ...userData, ...upd };
         $("genderSetupModal").classList.add("hidden");
-        renderOwnProfile();
-        renderPopularGrid();
-        renderChatInbox();
+        renderOwnProfile(); renderPopularGrid(); renderChatInbox();
         showToast("¡Bienvenido a ORBYA!");
       } catch (err) { showToast("Error: " + err.message); }
     };
 
-    $("cancelSetupLogoutBtn").onclick = () => {
-      $("genderSetupModal").classList.add("hidden");
-      signOut(auth);
-    };
+    $("cancelSetupLogoutBtn").onclick = () => { $("genderSetupModal").classList.add("hidden"); signOut(auth); };
 
     $("logoutBtn").onclick = async () => {
       if (presenceTimer) clearInterval(presenceTimer);
@@ -1437,9 +1639,8 @@
 
     function renderOwnProfile() {
       $("profName").textContent = userData.name || "Usuario";
-      if (document.activeElement !== $("profNameInput")) {
-        $("profNameInput").value = userData.name || "";
-      }
+      $("settingsEmailText").textContent = currentUser?.email || userData?.email || "-";
+      if (document.activeElement !== $("profNameInput")) $("profNameInput").value = userData.name || "";
       const age = calcAge(userData.dob);
       const parts = [];
       if (userData.gender === "male") parts.push("Hombre");
@@ -1474,9 +1675,7 @@
         mWrap.innerHTML = img;
       } else {
         const init = firstChar(userData.name);
-        wrap.textContent = init;
-        wrap.onclick = null;
-        mWrap.textContent = init;
+        wrap.textContent = init; wrap.onclick = null; mWrap.textContent = init;
       }
       updateMySocialStats();
     }
@@ -1493,32 +1692,21 @@
       currentUser = user;
       if (!user) {
         if (presenceTimer) clearInterval(presenceTimer);
-        if (unsubUsers) unsubUsers();
-        if (unsubFollows) unsubFollows();
-        if (unsubIncoming) unsubIncoming();
-        if (unsubMe) unsubMe();
-        if (unsubConvs) unsubConvs();
-        if (unsubMsgs) unsubMsgs();
-        stopBilling();
-        activeConvId = null;
-        activePeer = null;
+        if (unsubUsers) unsubUsers(); if (unsubFollows) unsubFollows();
+        if (unsubIncoming) unsubIncoming(); if (unsubMe) unsubMe();
+        if (unsubConvs) unsubConvs(); if (unsubMsgs) unsubMsgs();
+        stopBilling(); activeConvId = null; activePeer = null;
         $("genderSetupModal").classList.add("hidden");
-        $("authScreen").classList.remove("hidden");
-        $("mainApp").classList.add("hidden");
+        $("authScreen").classList.remove("hidden"); $("mainApp").classList.add("hidden");
         return;
       }
       userData = await ensureUserDoc(user);
-      if (userData.status === "suspended") {
-        await signOut(auth);
-        return showToast("Cuenta suspendida.");
-      }
-      $("authScreen").classList.add("hidden");
-      $("mainApp").classList.remove("hidden");
+      if (userData.status === "suspended") { await signOut(auth); return showToast("Cuenta suspendida."); }
+      $("authScreen").classList.add("hidden"); $("mainApp").classList.remove("hidden");
       renderOwnProfile();
 
       if (!userData.gender) {
-        $("setupCountry").value = userData.country || "";
-        $("setupDob").value = userData.dob || "";
+        $("setupCountry").value = userData.country || ""; $("setupDob").value = userData.dob || "";
         $("genderSetupModal").classList.remove("hidden");
       } else {
         $("genderSetupModal").classList.add("hidden");
@@ -1529,8 +1717,7 @@
         if (snap.exists()) {
           const prevRole = userData?.role;
           userData = snap.data();
-          renderOwnProfile();
-          renderPopularGrid();
+          renderOwnProfile(); renderPopularGrid();
           if (prevRole !== userData.role) renderFeedItems();
         }
       });
@@ -1538,12 +1725,7 @@
       sendHeartbeat();
       if (presenceTimer) clearInterval(presenceTimer);
       presenceTimer = setInterval(sendHeartbeat, 25000);
-      loadFeed();
-      listenUsers();
-      listenFollows();
-      listenMyConversations();
-      listenIncomingCalls();
-      showChatInbox();
+      loadFeed(); listenUsers(); listenFollows(); listenMyConversations(); listenIncomingCalls(); showChatInbox();
     });
 
     $("saveProfileBtn").onclick = async () => {
@@ -1554,15 +1736,14 @@
       const dob = $("profDobInput").value;
       const pricePerMin = Math.max(0, Math.min(5000, Number($("profPriceInput").value || 0)));
       const bio = $("profBioInput").value.trim().slice(0, 140);
-      const file = $("profPhotoInput").files[0];
       try {
         const update = { name, gender, country, dob, pricePerMin, bio };
-        if (file) update.photoURL = await fileToCompressedDataUrl(file, false, 360);
+        if (croppedProfData) update.photoURL = croppedProfData;
         await updateDoc(doc(db, "users", currentUser.uid), update);
         userData = { ...userData, ...update };
-        $("profPhotoInput").value = "";
-        renderOwnProfile();
-        renderPopularGrid();
+        croppedProfData = ""; croppedProfRawFile = null; $("profPhotoInput").value = "";
+        $("profPhotoPreviewWrap").classList.add("hidden");
+        renderOwnProfile(); renderPopularGrid();
         showToast("Perfil actualizado.");
       } catch (err) { showToast("Error: " + err.message); }
     };
@@ -1572,8 +1753,7 @@
       unsubFollows = onSnapshot(collection(db, "follows"), (snap) => {
         allFollows = [];
         snap.forEach((d) => allFollows.push({ id: d.id, ...d.data() }));
-        updateMySocialStats();
-        renderPopularGrid();
+        updateMySocialStats(); renderPopularGrid();
         if (selectedUser && !$("userProfileModal").classList.contains("hidden")) updateSelectedUserSocialUI();
       });
     }
@@ -1583,8 +1763,7 @@
       const docId = `${currentUser.uid}_${targetUid}`;
       try {
         if (isFollowing(currentUser.uid, targetUid)) {
-          await deleteDoc(doc(db, "follows", docId));
-          showToast("Dejaste de seguir.");
+          await deleteDoc(doc(db, "follows", docId)); showToast("Dejaste de seguir.");
         } else {
           await setDoc(doc(db, "follows", docId), { followerId: currentUser.uid, targetId: targetUid, createdAt: serverTimestamp() });
           showToast("Ahora sigues a este usuario.");
@@ -1594,8 +1773,7 @@
 
     function openSocialList(title, uids) {
       $("socialListTitle").textContent = title;
-      const body = $("socialListBody");
-      body.innerHTML = "";
+      const body = $("socialListBody"); body.innerHTML = "";
       if (!uids.length) {
         body.innerHTML = `<p class="muted">Todavía no hay usuarios en esta lista.</p>`;
       } else {
@@ -1619,9 +1797,7 @@
     document.querySelectorAll(".sub-tab").forEach((b) => {
       b.onclick = () => {
         document.querySelectorAll(".sub-tab").forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
-        currentFilter = b.dataset.filter;
-        renderPopularGrid();
+        b.classList.add("active"); currentFilter = b.dataset.filter; renderPopularGrid();
       };
     });
 
@@ -1638,8 +1814,7 @@
           const score = (x) => (isOnline(x) && !isBusy(x) ? 2 : isBusy(x) || isOnline(x) ? 1 : 0);
           return score(b) - score(a);
         });
-        renderPopularGrid();
-        renderChatInbox();
+        renderPopularGrid(); renderChatInbox();
       });
     }
 
@@ -1648,30 +1823,23 @@
       const q = query(collection(db, "conversations"), where("participants", "array-contains", currentUser.uid));
       unsubConvs = onSnapshot(q, (snap) => {
         myConvs = [];
-        snap.forEach((d) => {
-          if (d.id === "global") return;
-          myConvs.push({ id: d.id, ...d.data() });
-        });
+        snap.forEach((d) => { if (d.id !== "global") myConvs.push({ id: d.id, ...d.data() }); });
         myConvs.sort((a, b) => (b.updatedAt?.toMillis?.() || 0) - (a.updatedAt?.toMillis?.() || 0));
         renderChatInbox();
       });
     }
 
     function showChatInbox() {
-      activeConvId = null;
-      activePeer = null;
+      activeConvId = null; activePeer = null;
       if (unsubMsgs) { unsubMsgs(); unsubMsgs = null; }
-      $("chatInboxPanel").classList.remove("hidden");
-      $("chatThreadPanel").classList.add("hidden");
+      $("chatInboxPanel").classList.remove("hidden"); $("chatThreadPanel").classList.add("hidden");
       renderChatInbox();
     }
     $("backToInboxBtn").onclick = showChatInbox;
 
     function renderChatInbox() {
-      const wrap = $("convListWrap");
-      wrap.innerHTML = "";
+      const wrap = $("convListWrap"); wrap.innerHTML = "";
       const seenPeers = new Set();
-
       myConvs.forEach((c) => {
         const peerId = (c.participants || []).find((id) => id !== currentUser?.uid);
         if (!peerId) return;
@@ -1680,27 +1848,21 @@
         seenPeers.add(peerId);
         wrap.appendChild(buildConvRow(u, c.lastMessage || "Toca para escribir..."));
       });
-
       const suggested = allUsers.filter((u) => matchesGender(u) && !seenPeers.has(u.id));
       if (suggested.length) {
         const lbl = document.createElement("div");
-        lbl.className = "muted";
-        lbl.style.cssText = "font-size:11px;margin:12px 0 6px;font-weight:700;";
+        lbl.className = "muted"; lbl.style.cssText = "font-size:11px;margin:12px 0 6px;font-weight:700;";
         lbl.textContent = "EMPEZAR CONVERSACIÓN";
         wrap.appendChild(lbl);
-        suggested.forEach((u) => {
-          wrap.appendChild(buildConvRow(u, isOnline(u) ? "En línea · Toca para saludar" : "Toca para enviar mensaje"));
-        });
+        suggested.forEach((u) => wrap.appendChild(buildConvRow(u, isOnline(u) ? "En línea · Toca para saludar" : "Toca para enviar mensaje")));
       }
-
       if (!wrap.children.length) {
         wrap.innerHTML = `<div class="muted" style="text-align:center;padding:16px 0;">Aún no hay chats ni perfiles compatibles.</div>`;
       }
     }
 
     function buildConvRow(u, subtitle) {
-      const busy = isBusy(u);
-      const online = isOnline(u);
+      const busy = isBusy(u), online = isOnline(u);
       const dotClass = busy ? "busy" : online ? "online" : "";
       const avatarInner = u.photoURL ? `<img src="${u.photoURL}" alt="" />` : escapeHtml(firstChar(u.name));
       const row = document.createElement("div");
@@ -1721,35 +1883,28 @@
     }
 
     function renderPopularGrid() {
-      const grid = $("popularGrid");
-      grid.innerHTML = "";
+      const grid = $("popularGrid"); grid.innerHTML = "";
       let list = allUsers.filter(matchesGender);
       $("matchOnlineCount").textContent = list.filter((u) => isOnline(u) && !isBusy(u)).length;
-
       if (currentFilter === "online") list = list.filter((u) => isOnline(u) && !isBusy(u));
       if (currentFilter === "friends") {
         const friendIds = new Set(getFriendIds(currentUser?.uid));
         list = list.filter((u) => friendIds.has(u.id));
       }
       if (currentFilter === "verified") list = list.filter((u) => u.ageVerified);
-
       if (!list.length) {
         grid.innerHTML = `<div class="glass card muted" style="grid-column:1/-1;text-align:center;">Aún no hay perfiles compatibles aquí.</div>`;
         return;
       }
-
       list.forEach((u) => {
-        const busy = isBusy(u);
-        const online = isOnline(u);
+        const busy = isBusy(u), online = isOnline(u);
         const statusClass = busy ? "busy" : online ? "online" : "";
         const statusText = busy ? "Ocupada" : online ? "En línea" : "Off";
         const tagHtml = u.ageVerified ? `<span class="p-tag hot">Popular</span>` : `<span class="p-tag">Nuevo</span>`;
         const media = u.photoURL ? `<img src="${u.photoURL}" alt="" />` : `<div class="p-initial">${escapeHtml(firstChar(u.name))}</div>`;
-        const fabClass = busy ? "chat" : "call";
-        const fabIcon = busy ? "💬" : "📹";
+        const fabClass = busy ? "chat" : "call", fabIcon = busy ? "💬" : "📹";
         const age = calcAge(u.dob);
         const nameAge = age !== null ? `${u.name || "Usuario"}, ${age}` : (u.name || "Usuario");
-
         const card = document.createElement("div");
         card.className = "p-card";
         card.innerHTML = `
@@ -1771,9 +1926,7 @@
             const convId = [currentUser.uid, u.id].sort().join("_");
             openConversation(convId, u, u.name || "Usuario");
             showView("viewChat", "viewChat");
-          } else {
-            startVideoCall(u);
-          }
+          } else { startVideoCall(u); }
         };
         grid.appendChild(card);
       });
@@ -1798,16 +1951,14 @@
 
     async function openUserProfileModal(u) {
       selectedUser = u;
-      const busy = isBusy(u);
-      const online = isOnline(u);
+      const busy = isBusy(u), online = isOnline(u);
       const upAv = $("upAvatar");
       if (u.photoURL) {
         upAv.innerHTML = `<img src="${u.photoURL}" alt="Foto de perfil" />`;
         upAv.onclick = () => openLightbox(u.photoURL);
-        $("upAvatarHint").textContent = "Toca la foto para verla en grande";
+        $("upAvatarHint").textContent = "Toca la foto para verla en grande y hacer zoom";
       } else {
-        upAv.textContent = firstChar(u.name);
-        upAv.onclick = null;
+        upAv.textContent = firstChar(u.name); upAv.onclick = null;
         $("upAvatarHint").textContent = "Sin foto de perfil aún";
       }
       $("upName").textContent = u.name || "Usuario";
@@ -1823,29 +1974,21 @@
       $("upBio").textContent = u.bio || "Sin bio todavía.";
       updateSelectedUserSocialUI();
 
-      const pGrid = $("upPhotosGrid");
-      pGrid.innerHTML = "";
+      const pGrid = $("upPhotosGrid"); pGrid.innerHTML = "";
       const userPhotos = allMedia.filter((m) => m.ownerId === u.id && m.imageUrl);
       if (!userPhotos.length) {
         pGrid.innerHTML = `<span class="muted" style="grid-column:1/-1;font-size:12px;">Aún no ha subido fotos.</span>`;
       } else {
         for (const p of userPhotos) {
           const canSee = canViewUnlockedMedia(p);
-          const cell = document.createElement("div");
-          cell.className = "up-photo-cell";
-          const imgEl = document.createElement("img");
-          imgEl.src = p.imageUrl;
+          const cell = document.createElement("div"); cell.className = "up-photo-cell";
+          const imgEl = document.createElement("img"); imgEl.src = p.imageUrl;
           cell.appendChild(imgEl);
-
           if (p.isLocked && canSee) {
-            getPrivateImage(p.id).then((orig) => {
-              if (orig) imgEl.src = orig;
-            });
+            getPrivateImage(p.id).then((orig) => { if (orig) imgEl.src = orig; });
             cell.onclick = () => openLightbox(imgEl.src);
           } else if (p.isLocked && !canSee) {
-            const lock = document.createElement("div");
-            lock.className = "up-photo-lock";
-            lock.textContent = "🔒";
+            const lock = document.createElement("div"); lock.className = "up-photo-lock"; lock.textContent = "🔒";
             cell.appendChild(lock);
           } else {
             cell.onclick = () => openLightbox(imgEl.src);
@@ -1871,53 +2014,30 @@
       startVideoCall(selectedUser);
     };
 
-    function fileToCompressedDataUrl(file, blur = false, maxW = 640) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxW / img.width);
-            const c = document.createElement("canvas");
-            c.width = blur ? 48 : img.width * scale;
-            c.height = blur ? Math.max(32, Math.round(48 * (img.height / img.width))) : img.height * scale;
-            const ctx = c.getContext("2d");
-            if (blur) ctx.filter = "blur(4px)";
-            ctx.drawImage(img, 0, 0, c.width, c.height);
-            resolve(c.toDataURL("image/jpeg", blur ? 0.45 : 0.72));
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
     $("publishBtn").onclick = async () => {
       const text = $("postText").value.trim();
-      const file = $("postFile").files[0];
       const lockPrice = Number($("postLock").value || 0);
-      if (!text && !file) return showToast("Escribe algo o sube una foto.");
+      if (!text && !croppedPostData) return showToast("Escribe algo o sube una foto.");
       try {
-        let publicImg = "";
-        let privateImg = "";
-        if (file) {
+        let publicImg = "", privateImg = "";
+        if (croppedPostData) {
           if (lockPrice > 0) {
-            publicImg = await fileToCompressedDataUrl(file, true, 120);
-            privateImg = await fileToCompressedDataUrl(file, false, 640);
+            publicImg = await dataUrlToBlurredDataUrl(croppedPostData);
+            privateImg = croppedPostData;
           } else {
-            publicImg = await fileToCompressedDataUrl(file, false, 640);
+            publicImg = croppedPostData;
           }
         }
         const ref = await addDoc(collection(db, "media"), {
           ownerId: currentUser.uid, ownerName: userData.name || "Usuario",
-          text, imageUrl: publicImg, lockPrice, isLocked: lockPrice > 0 && Boolean(file), createdAt: serverTimestamp()
+          text, imageUrl: publicImg, lockPrice, isLocked: lockPrice > 0 && Boolean(croppedPostData), createdAt: serverTimestamp()
         });
         if (privateImg) {
           await setDoc(doc(db, "media_private", ref.id), { ownerId: currentUser.uid, originalImage: privateImg, createdAt: serverTimestamp() });
           privateImageCache.set(ref.id, privateImg);
         }
-        $("postText").value = "";
-        $("postFile").value = "";
+        $("postText").value = ""; croppedPostData = ""; croppedPostRawFile = null; $("postFile").value = "";
+        $("postPreviewWrap").classList.add("hidden");
         showToast("Momento publicado.");
       } catch (err) { showToast("Error: " + err.message); }
     };
@@ -1926,16 +2046,13 @@
       const q = query(collection(db, "media"), orderBy("createdAt", "desc"), limit(50));
       onSnapshot(q, (snap) => {
         allMedia = [];
-        snap.forEach((docSnap) => {
-          allMedia.push({ id: docSnap.id, ...docSnap.data() });
-        });
+        snap.forEach((docSnap) => allMedia.push({ id: docSnap.id, ...docSnap.data() }));
         renderFeedItems();
       });
     }
 
     function renderFeedItems() {
-      const list = $("feedList");
-      list.innerHTML = "";
+      const list = $("feedList"); list.innerHTML = "";
       if (!allMedia.length) {
         list.innerHTML = `<div class="glass card muted">Todavía no hay Momentos. ¡Publica el primero!</div>`;
         return;
@@ -1944,12 +2061,8 @@
       allMedia.forEach((m) => {
         const isOwner = m.ownerId === currentUser?.uid;
         const unlockedForMe = canViewUnlockedMedia(m);
-
-        const card = document.createElement("div");
-        card.className = "glass card";
-
-        const header = document.createElement("div");
-        header.className = "row-between";
+        const card = document.createElement("div"); card.className = "glass card";
+        const header = document.createElement("div"); header.className = "row-between";
         header.innerHTML = `
           <div class="row">
             <strong>${escapeHtml(m.ownerName || "Usuario")}</strong>
@@ -1959,37 +2072,26 @@
           <button class="btn sm danger" data-report="${m.id}">Reportar</button>
         `;
         card.appendChild(header);
-
         if (m.text) {
-          const p = document.createElement("p");
-          p.className = "mt-8";
-          p.textContent = m.text;
+          const p = document.createElement("p"); p.className = "mt-8"; p.textContent = m.text;
           card.appendChild(p);
         }
-
         if (m.imageUrl) {
           if (m.isLocked && !unlockedForMe) {
-            const lockedBox = document.createElement("div");
-            lockedBox.className = "locked-box";
+            const lockedBox = document.createElement("div"); lockedBox.className = "locked-box";
             lockedBox.innerHTML = `<img class="media-img" src="${m.imageUrl}" /><div class="locked-overlay"><span style="font-size:24px;">🔒</span><strong>Foto bloqueada</strong><span class="pill">💎 ${m.lockPrice}</span></div>`;
             card.appendChild(lockedBox);
           } else {
-            const imgEl = document.createElement("img");
-            imgEl.className = "media-img";
-            imgEl.src = m.imageUrl;
+            const imgEl = document.createElement("img"); imgEl.className = "media-img"; imgEl.src = m.imageUrl;
             imgEl.onclick = () => openLightbox(imgEl.src);
             card.appendChild(imgEl);
             if (m.isLocked && unlockedForMe) {
-              getPrivateImage(m.id).then((orig) => {
-                if (orig) imgEl.src = orig;
-              });
+              getPrivateImage(m.id).then((orig) => { if (orig) imgEl.src = orig; });
             }
           }
         }
-
         card.querySelector("[data-report]").onclick = () => {
-          pendingReportMediaId = m.id;
-          $("reportModal").classList.remove("hidden");
+          pendingReportMediaId = m.id; $("reportModal").classList.remove("hidden");
         };
         list.appendChild(card);
       });
@@ -2003,45 +2105,26 @@
           mediaId: pendingReportMediaId, reporterId: currentUser.uid,
           reason: $("reportReason").value, note: $("reportNote").value.trim(), status: "open", createdAt: serverTimestamp()
         });
-        $("reportModal").classList.add("hidden");
-        $("reportNote").value = "";
-        showToast("Reporte enviado.");
+        $("reportModal").classList.add("hidden"); $("reportNote").value = ""; showToast("Reporte enviado.");
       } catch (err) { showToast("Error: " + err.message); }
     };
 
     PRESET_GREETINGS.forEach((txt) => {
-      const b = document.createElement("button");
-      b.className = "chip"; b.textContent = txt; b.onclick = () => sendMessage(txt);
+      const b = document.createElement("button"); b.className = "chip"; b.textContent = txt; b.onclick = () => sendMessage(txt);
       $("presetChips").appendChild(b);
     });
     QUICK_EMOJIS.forEach((em) => {
-      const nb = document.createElement("button");
-      nb.type = "button";
-      nb.className = "chip";
-      nb.textContent = em;
-      nb.onclick = () => {
-        const inp = $("profNameInput");
-        inp.value = Array.from(inp.value + em).slice(0, 32).join("");
-        inp.focus();
-      };
+      const nb = document.createElement("button"); nb.type = "button"; nb.className = "chip"; nb.textContent = em;
+      nb.onclick = () => { const inp = $("profNameInput"); inp.value = Array.from(inp.value + em).slice(0, 32).join(""); inp.focus(); };
       $("nameEmojiBar").appendChild(nb);
-
-      const cb = document.createElement("button");
-      cb.type = "button";
-      cb.className = "chip";
-      cb.textContent = em;
-      cb.onclick = () => {
-        const inp = $("msgInput");
-        inp.value += em;
-        inp.focus();
-      };
+      const cb = document.createElement("button"); cb.type = "button"; cb.className = "chip"; cb.textContent = em;
+      cb.onclick = () => { const inp = $("msgInput"); inp.value += em; inp.focus(); };
       $("chatEmojiBar").appendChild(cb);
     });
     $("toggleChatEmojiBtn").onclick = () => $("chatEmojiBar").classList.toggle("hidden");
 
     GIFTS.forEach((g) => {
-      const el = document.createElement("div");
-      el.className = "gift-item";
+      const el = document.createElement("div"); el.className = "gift-item";
       el.innerHTML = `<span class="emoji">${g.emoji}</span><div>${g.name}</div><div class="muted">💎 ${g.price}</div>`;
       el.onclick = () => { sendMessage(`${g.emoji} Envió el regalo: ${g.name} (${g.price} diamantes)`); $("giftsModal").classList.add("hidden"); };
       $("giftsGrid").appendChild(el);
@@ -2052,45 +2135,31 @@
 
     async function openConversation(convId, peerObj, title) {
       if (!peerObj) return showChatInbox();
-      activeConvId = convId;
-      activePeer = peerObj;
-
-      $("chatInboxPanel").classList.add("hidden");
-      $("chatThreadPanel").classList.remove("hidden");
-
-      const busy = isBusy(peerObj);
-      const online = isOnline(peerObj);
+      activeConvId = convId; activePeer = peerObj;
+      $("chatInboxPanel").classList.add("hidden"); $("chatThreadPanel").classList.remove("hidden");
+      const busy = isBusy(peerObj), online = isOnline(peerObj);
       $("threadAvatar").innerHTML = peerObj.photoURL ? `<img src="${peerObj.photoURL}" alt="" />` : escapeHtml(firstChar(peerObj.name));
       $("threadAvatar").style.cursor = peerObj.photoURL ? "pointer" : "default";
       $("threadAvatar").onclick = peerObj.photoURL ? () => openLightbox(peerObj.photoURL) : null;
       $("threadPeerName").textContent = title || peerObj.name || "Usuario";
       $("threadPeerStatus").textContent = busy ? "● Ocupada" : online ? "● En línea" : "● Desconectado";
       $("threadPeerStatus").style.color = busy ? "var(--busy)" : online ? "var(--ok)" : "var(--muted)";
-
       if (unsubMsgs) unsubMsgs();
       const ref = doc(db, "conversations", convId);
       if (!(await getDoc(ref)).exists()) {
-        await setDoc(ref, {
-          participants: [currentUser.uid, peerObj.id],
-          lastMessage: "",
-          updatedAt: serverTimestamp()
-        });
+        await setDoc(ref, { participants: [currentUser.uid, peerObj.id], lastMessage: "", updatedAt: serverTimestamp() });
       }
       const q = query(collection(db, "conversations", convId, "messages"), orderBy("createdAt", "asc"), limit(80));
       unsubMsgs = onSnapshot(q, (snap) => {
-        const box = $("msgList");
-        box.innerHTML = "";
+        const box = $("msgList"); box.innerHTML = "";
         if (snap.empty) {
           box.innerHTML = `<div class="muted" style="text-align:center;margin-top:20px;">Inicia la conversación con ${escapeHtml(title)}.</div>`;
           return;
         }
         snap.forEach((d) => {
           const m = d.data();
-          const isMe = m.senderId === currentUser.uid;
-          const div = document.createElement("div");
-          div.className = "msg" + (isMe ? " me" : "");
-          div.textContent = m.text;
-          box.appendChild(div);
+          const div = document.createElement("div"); div.className = "msg" + (m.senderId === currentUser.uid ? " me" : "");
+          div.textContent = m.text; box.appendChild(div);
         });
         box.scrollTop = box.scrollHeight;
       });
@@ -2102,15 +2171,9 @@
       if (!clean) return;
       try {
         await addDoc(collection(db, "conversations", activeConvId, "messages"), {
-          senderId: currentUser.uid,
-          senderName: userData.name || "Usuario",
-          text: clean,
-          createdAt: serverTimestamp()
+          senderId: currentUser.uid, senderName: userData.name || "Usuario", text: clean, createdAt: serverTimestamp()
         });
-        await updateDoc(doc(db, "conversations", activeConvId), {
-          lastMessage: clean,
-          updatedAt: serverTimestamp()
-        }).catch(() => {});
+        await updateDoc(doc(db, "conversations", activeConvId), { lastMessage: clean, updatedAt: serverTimestamp() }).catch(() => {});
         $("msgInput").value = "";
       } catch (err) { showToast("No se pudo enviar: " + err.message); }
     }
@@ -2125,8 +2188,7 @@
     }
     function createPC() {
       pc = new RTCPeerConnection(RTC_CONFIG);
-      const remote = new MediaStream();
-      $("remoteVideo").srcObject = remote;
+      const remote = new MediaStream(); $("remoteVideo").srcObject = remote;
       localStream.getTracks().forEach((t) => pc.addTrack(t, localStream));
       pc.ontrack = (e) => { e.streams[0].getTracks().forEach((t) => remote.addTrack(t)); $("callStatus").textContent = "Conectado"; };
       pc.onconnectionstatechange = () => { if (["disconnected", "failed", "closed"].includes(pc.connectionState)) endCall(false); };
@@ -2141,20 +2203,16 @@
       try {
         await setupMedia(); createPC();
         await updateDoc(doc(db, "users", currentUser.uid), { inCall: true }).catch(() => {});
-        const callRef = doc(collection(db, "calls"));
-        activeCallId = callRef.id;
+        const callRef = doc(collection(db, "calls")); activeCallId = callRef.id;
         $("callPeerName").textContent = peer.name || "Usuario";
         $("callStatus").textContent = callerIsFemale ? "Llamando (gratis)..." : "Llamando...";
         $("callOverlay").classList.remove("hidden");
-        const offerC = collection(callRef, "offerCandidates");
-        const answerC = collection(callRef, "answerCandidates");
+        const offerC = collection(callRef, "offerCandidates"), answerC = collection(callRef, "answerCandidates");
         pc.onicecandidate = (e) => { if (e.candidate) addDoc(offerC, e.candidate.toJSON()).catch(() => {}); };
-        const offer = await pc.createOffer();
-        await pc.setLocalDescription(offer);
+        const offer = await pc.createOffer(); await pc.setLocalDescription(offer);
         await setDoc(callRef, {
           callerId: currentUser.uid, callerName: userData.name || "Usuario",
-          calleeId: peer.id, calleeName: peer.name || "Usuario",
-          ratePerMin: rate,
+          calleeId: peer.id, calleeName: peer.name || "Usuario", ratePerMin: rate,
           offer: { type: offer.type, sdp: offer.sdp }, status: "ringing", createdAt: serverTimestamp()
         });
         unsubCallDoc = onSnapshot(callRef, (snap) => {
@@ -2178,10 +2236,8 @@
       const q = query(collection(db, "calls"), where("calleeId", "==", currentUser.uid), where("status", "==", "ringing"));
       unsubIncoming = onSnapshot(q, (snap) => {
         if (activeCallId) return;
-        let found = null;
-        snap.forEach((d) => { found = { id: d.id, ...d.data() }; });
-        incomingCall = found;
-        $("incomingCallModal").classList.toggle("hidden", !found);
+        let found = null; snap.forEach((d) => { found = { id: d.id, ...d.data() }; });
+        incomingCall = found; $("incomingCallModal").classList.toggle("hidden", !found);
         if (found) $("incomingCallerName").textContent = found.callerName || "Usuario";
       });
     }
@@ -2191,26 +2247,20 @@
     };
     $("acceptCallBtn").onclick = async () => {
       if (!incomingCall) return;
-      const callData = incomingCall;
-      $("incomingCallModal").classList.add("hidden");
+      const callData = incomingCall; $("incomingCallModal").classList.add("hidden");
       try {
         await setupMedia(); createPC();
         await updateDoc(doc(db, "users", currentUser.uid), { inCall: true }).catch(() => {});
-        activeCallId = callData.id;
-        $("callPeerName").textContent = callData.callerName || "Usuario";
-        $("callStatus").textContent = "Conectando...";
-        $("callOverlay").classList.remove("hidden");
+        activeCallId = callData.id; $("callPeerName").textContent = callData.callerName || "Usuario";
+        $("callStatus").textContent = "Conectando..."; $("callOverlay").classList.remove("hidden");
         const callRef = doc(db, "calls", activeCallId);
-        const offerC = collection(callRef, "offerCandidates");
-        const answerC = collection(callRef, "answerCandidates");
+        const offerC = collection(callRef, "offerCandidates"), answerC = collection(callRef, "answerCandidates");
         pc.onicecandidate = (e) => { if (e.candidate) addDoc(answerC, e.candidate.toJSON()).catch(() => {}); };
         await pc.setRemoteDescription(new RTCSessionDescription(callData.offer));
-        const ans = await pc.createAnswer();
-        await pc.setLocalDescription(ans);
+        const ans = await pc.createAnswer(); await pc.setLocalDescription(ans);
         await updateDoc(callRef, { answer: { type: ans.type, sdp: ans.sdp }, status: "connected" });
         unsubCallDoc = onSnapshot(callRef, (snap) => {
-          const d = snap.data();
-          if (!d || d.status === "ended") { showToast("Llamada finalizada."); endCall(false); }
+          const d = snap.data(); if (!d || d.status === "ended") { showToast("Llamada finalizada."); endCall(false); }
         });
         unsubIce = onSnapshot(offerC, (snap) => {
           snap.docChanges().forEach((c) => { if (c.type === "added") pc.addIceCandidate(new RTCIceCandidate(c.doc.data())).catch(() => {}); });
@@ -2218,13 +2268,13 @@
       } catch (err) { showToast("Error: " + err.message); endCall(false); }
     };
     $("toggleMicBtn").onclick = () => {
-      if (!localStream) return;
-      micEnabled = !micEnabled; localStream.getAudioTracks().forEach((t) => (t.enabled = micEnabled));
+      if (!localStream) return; micEnabled = !micEnabled;
+      localStream.getAudioTracks().forEach((t) => (t.enabled = micEnabled));
       $("toggleMicBtn").classList.toggle("off", !micEnabled);
     };
     $("toggleCamBtn").onclick = () => {
-      if (!localStream) return;
-      camEnabled = !camEnabled; localStream.getVideoTracks().forEach((t) => (t.enabled = camEnabled));
+      if (!localStream) return; camEnabled = !camEnabled;
+      localStream.getVideoTracks().forEach((t) => (t.enabled = camEnabled));
       $("toggleCamBtn").classList.toggle("off", !camEnabled);
     };
 
@@ -2242,8 +2292,7 @@
     $("startCamBtn").onclick = async () => {
       try {
         camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
-        $("camVideo").srcObject = camStream;
-        $("camVideo").classList.remove("hidden"); $("stopCamBtn").classList.remove("hidden");
+        $("camVideo").srcObject = camStream; $("camVideo").classList.remove("hidden"); $("stopCamBtn").classList.remove("hidden");
         $("capFrontBtn").disabled = false; $("capLeftBtn").disabled = false;
       } catch { showToast("Permite el acceso a la cámara."); }
     };
@@ -2252,8 +2301,7 @@
       $("camVideo").classList.add("hidden"); $("stopCamBtn").classList.add("hidden");
     };
     function grabFrame() {
-      const v = $("camVideo");
-      const c = document.createElement("canvas");
+      const v = $("camVideo"), c = document.createElement("canvas");
       c.width = 360; c.height = Math.round(360 * (v.videoHeight / v.videoWidth || 0.75));
       c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
       return c.toDataURL("image/jpeg", 0.7);
@@ -2272,140 +2320,96 @@
           uid: currentUser.uid, selfieFront: selfieFrontData, selfieLeft: selfieLeftData, status: "pending", submittedAt: serverTimestamp()
         });
         await updateDoc(doc(db, "users", currentUser.uid), { verificationStatus: "pending" });
-        $("verifyStatusText").textContent = "pending";
-        showToast("Verificación enviada.");
+        $("verifyStatusText").textContent = "pending"; showToast("Verificación enviada.");
       } catch (err) { showToast("Error: " + err.message); }
     };
 
     $("refreshAdminBtn").onclick = loadAdmin;
     async function loadAdmin() {
-      const rcWrap = $("adminRecharges");
-      const wdWrap = $("adminWithdrawals");
-      const vWrap = $("adminVerifications");
-      const rWrap = $("adminReports");
+      const rcWrap = $("adminRecharges"), wdWrap = $("adminWithdrawals"), vWrap = $("adminVerifications"), rWrap = $("adminReports");
       rcWrap.innerHTML = wdWrap.innerHTML = vWrap.innerHTML = rWrap.innerHTML = `<span class="muted">Cargando...</span>`;
 
-      const rcSnap = await getDocs(collection(db, "recharges"));
-      rcWrap.innerHTML = "";
+      const rcSnap = await getDocs(collection(db, "recharges")); rcWrap.innerHTML = "";
       rcSnap.forEach((d) => {
-        const x = d.data();
-        if (x.status !== "pending") return;
-        const box = document.createElement("div");
-        box.className = "card glass";
+        const x = d.data(); if (x.status !== "pending") return;
+        const box = document.createElement("div"); box.className = "card glass";
         box.innerHTML = `
           <div><strong>${escapeHtml(x.userName)}</strong> · 💎 ${x.diamonds} ($${x.priceUsd} USD / ${escapeHtml(x.method || "binance")})</div>
           <div class="muted" style="font-size:12px;">Operación / Ref: <code>${escapeHtml(x.paymentRef)}</code></div>
-          <div class="row mt-8">
-            <button class="btn sm ok" data-rc-ok="${d.id}">Aprobar (+💎)</button>
-            <button class="btn sm danger" data-rc-no="${d.id}">Rechazar</button>
-          </div>`;
+          <div class="row mt-8"><button class="btn sm ok" data-rc-ok="${d.id}">Aprobar (+💎)</button><button class="btn sm danger" data-rc-no="${d.id}">Rechazar</button></div>`;
         box.querySelector("[data-rc-ok]").onclick = async () => {
           await updateDoc(doc(db, "users", x.uid), { diamonds: increment(x.diamonds) });
           await updateDoc(doc(db, "recharges", d.id), { status: "approved" });
-          showToast(`Acreditados ${x.diamonds} 💎.`);
-          loadAdmin();
+          showToast(`Acreditados ${x.diamonds} 💎.`); loadAdmin();
         };
         box.querySelector("[data-rc-no]").onclick = async () => {
-          await updateDoc(doc(db, "recharges", d.id), { status: "rejected" });
-          showToast("Recarga rechazada.");
-          loadAdmin();
+          await updateDoc(doc(db, "recharges", d.id), { status: "rejected" }); showToast("Recarga rechazada."); loadAdmin();
         };
         rcWrap.appendChild(box);
       });
       if (!rcWrap.innerHTML) rcWrap.innerHTML = `<span class="muted">Sin recargas pendientes.</span>`;
 
-      const wdSnap = await getDocs(collection(db, "withdrawals"));
-      wdWrap.innerHTML = "";
+      const wdSnap = await getDocs(collection(db, "withdrawals")); wdWrap.innerHTML = "";
       wdSnap.forEach((d) => {
-        const x = d.data();
-        if (x.status !== "pending") return;
-        const box = document.createElement("div");
-        box.className = "card glass";
+        const x = d.data(); if (x.status !== "pending") return;
+        const box = document.createElement("div"); box.className = "card glass";
         box.innerHTML = `
           <div><strong>${escapeHtml(x.userName)}</strong> · 💎 ${x.diamonds} → <strong>${escapeHtml(x.payoutEstimate || ("$" + x.usdNet + " USD"))}</strong></div>
           <div class="muted" style="font-size:12px;">${escapeHtml(x.payoutDetails)}</div>
-          <div class="row mt-8">
-            <button class="btn sm ok" data-wd-ok="${d.id}">Marcar pagado</button>
-            <button class="btn sm danger" data-wd-no="${d.id}">Rechazar (devolver 💎)</button>
-          </div>`;
+          <div class="row mt-8"><button class="btn sm ok" data-wd-ok="${d.id}">Marcar pagado</button><button class="btn sm danger" data-wd-no="${d.id}">Rechazar (devolver 💎)</button></div>`;
         box.querySelector("[data-wd-ok]").onclick = async () => {
-          await updateDoc(doc(db, "withdrawals", d.id), { status: "paid" });
-          showToast("Retiro marcado como pagado.");
-          loadAdmin();
+          await updateDoc(doc(db, "withdrawals", d.id), { status: "paid" }); showToast("Retiro marcado como pagado."); loadAdmin();
         };
         box.querySelector("[data-wd-no]").onclick = async () => {
           await updateDoc(doc(db, "users", x.uid), { diamonds: increment(x.diamonds) });
           await updateDoc(doc(db, "withdrawals", d.id), { status: "rejected" });
-          showToast("Retiro rechazado y diamantes devueltos.");
-          loadAdmin();
+          showToast("Retiro rechazado y diamantes devueltos."); loadAdmin();
         };
         wdWrap.appendChild(box);
       });
       if (!wdWrap.innerHTML) wdWrap.innerHTML = `<span class="muted">Sin retiros pendientes.</span>`;
 
-      const vSnap = await getDocs(collection(db, "verifications"));
-      vWrap.innerHTML = "";
+      const vSnap = await getDocs(collection(db, "verifications")); vWrap.innerHTML = "";
       vSnap.forEach((d) => {
-        const v = d.data();
-        if (v.status !== "pending") return;
-        const box = document.createElement("div");
-        box.className = "card glass";
+        const v = d.data(); if (v.status !== "pending") return;
+        const box = document.createElement("div"); box.className = "card glass";
         box.innerHTML = `
           <div><strong>UID:</strong> ${escapeHtml(d.id)}</div>
-          <div class="selfie-grid">
-            <img src="${v.selfieFront}" style="width:100%;border-radius:10px;" />
-            <img src="${v.selfieLeft}" style="width:100%;border-radius:10px;" />
-          </div>
-          <div class="row mt-8">
-            <button class="btn sm ok" data-app="${d.id}">Aprobar 18+</button>
-            <button class="btn sm danger" data-rej="${d.id}">Rechazar</button>
-          </div>`;
+          <div class="selfie-grid"><img src="${v.selfieFront}" style="width:100%;border-radius:10px;" /><img src="${v.selfieLeft}" style="width:100%;border-radius:10px;" /></div>
+          <div class="row mt-8"><button class="btn sm ok" data-app="${d.id}">Aprobar 18+</button><button class="btn sm danger" data-rej="${d.id}">Rechazar</button></div>`;
         box.querySelector("[data-app]").onclick = async () => {
           await updateDoc(doc(db, "verifications", d.id), { status: "approved" });
           await updateDoc(doc(db, "users", d.id), { ageVerified: true, verificationStatus: "approved" });
           await addDoc(collection(db, "moderation_logs"), { action: "approve_18", target: d.id, admin: currentUser.uid, at: serverTimestamp() });
-          showToast("Aprobado 18+.");
-          loadAdmin();
+          showToast("Aprobado 18+."); loadAdmin();
         };
         box.querySelector("[data-rej]").onclick = async () => {
           await updateDoc(doc(db, "verifications", d.id), { status: "rejected" });
           await updateDoc(doc(db, "users", d.id), { ageVerified: false, verificationStatus: "rejected" });
-          showToast("Rechazado.");
-          loadAdmin();
+          showToast("Rechazado."); loadAdmin();
         };
         vWrap.appendChild(box);
       });
       if (!vWrap.innerHTML) vWrap.innerHTML = `<span class="muted">Sin verificaciones pendientes.</span>`;
 
-      const rSnap = await getDocs(collection(db, "reports"));
-      rWrap.innerHTML = "";
+      const rSnap = await getDocs(collection(db, "reports")); rWrap.innerHTML = "";
       for (const d of rSnap.docs) {
-        const r = d.data();
-        if (r.status !== "open") continue;
+        const r = d.data(); if (r.status !== "open") continue;
         let privImg = "";
-        try {
-          const p = await getDoc(doc(db, "media_private", r.mediaId));
-          if (p.exists()) privImg = p.data().originalImage || "";
-        } catch (_) {}
-        const box = document.createElement("div");
-        box.className = "card glass";
+        try { const p = await getDoc(doc(db, "media_private", r.mediaId)); if (p.exists()) privImg = p.data().originalImage || ""; } catch (_) {}
+        const box = document.createElement("div"); box.className = "card glass";
         box.innerHTML = `
           <div><strong>Motivo:</strong> ${escapeHtml(r.reason)}</div>
           ${privImg ? `<img src="${privImg}" class="media-img" />` : ""}
-          <div class="row mt-8">
-            <button class="btn sm danger" data-del="${r.mediaId}">Borrar</button>
-            <button class="btn sm" data-close="${d.id}">Cerrar</button>
-          </div>`;
+          <div class="row mt-8"><button class="btn sm danger" data-del="${r.mediaId}">Borrar</button><button class="btn sm" data-close="${d.id}">Cerrar</button></div>`;
         box.querySelector("[data-del]").onclick = async () => {
           await deleteDoc(doc(db, "media", r.mediaId));
           await deleteDoc(doc(db, "media_private", r.mediaId)).catch(() => {});
           await updateDoc(doc(db, "reports", d.id), { status: "resolved" });
-          showToast("Media eliminada.");
-          loadAdmin();
+          showToast("Media eliminada."); loadAdmin();
         };
         box.querySelector("[data-close]").onclick = async () => {
-          await updateDoc(doc(db, "reports", d.id), { status: "closed" });
-          loadAdmin();
+          await updateDoc(doc(db, "reports", d.id), { status: "closed" }); loadAdmin();
         };
         rWrap.appendChild(box);
       }
